@@ -1,5 +1,19 @@
 <img src="docs/assets/hero.svg" width="100%" alt="Pallet catalog. Any game server, boxed once, in a microVM of its own.">
 
+<img src="docs/assets/wake.svg" width="100%" alt="Rust needs 500 seconds for a normal start and 0.9 seconds out of a snapshot. Eight more games start in 0.5 to 2.4 seconds.">
+
+<img src="docs/assets/freeze.svg" width="100%" alt="Start a server once, freeze memory and disk, wake it in about a second">
+
+### The microVM
+
+<img src="docs/assets/inside.svg" width="100%" alt="From the ground up: KVM, cloud-hypervisor, a NixOS kernel, our own init, Linux or Wine, the game, your world">
+
+<img src="docs/assets/second.svg" width="100%" alt="Our own init is ready after 0.4 seconds, a usual NixOS VM after 6.5 seconds">
+
+<p align="center"><sub>How it works, how it was measured and what is missing: <a href="docs/microvm.md">docs/microvm.md</a>. The program behind the snapshots, pallet-node, is not public yet.</sub></p>
+
+### The catalog
+
 <img src="docs/assets/belt.svg" width="100%" alt="A link goes into pallet add, one readable file comes out, pallet test turns it into a verified game.">
 
 <p align="center">

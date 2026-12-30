@@ -193,7 +193,7 @@ def hero():
     p.text("Pallet", 160, 138, 76, face="display")
     p.text("Any game server,", 42, 224, 31, face="display")
     p.text("boxed once.", 42, 262, 31, "amber", "display")
-    p.text("Runs in a microVM of its own.", 43, 298, 17.5, "mute")
+    p.text("In a microVM that is up in half a second.", 43, 298, 17.5, "mute")
     p.crate(54, 378, 17)
     x = p.text(f"{ok}", 80, 372, 20, face="display")
     x = p.text("verified", x + 7, 371, 16, "mute")
@@ -399,6 +399,115 @@ def bars():
     p.save("bars")
 
 
+# Measured in October 2026 on one desktop computer with a SATA disk: normal start
+# and start from a memory snapshot, in seconds until the server answers.
+WAKE = [("Rust", 500, 0.9), ("Sons of the Forest", 115, 1.5), ("Project Zomboid", 105, 1.4), ("ARK: Survival Evolved", 80, 2.4),
+        ("7 Days to Die", 60, 2.4), ("Arma Reforger", 46, 0.5), ("Squad", 45, 1.1), ("Unturned", 23.6, 0.5), ("Wreckfest 2", 17.9, 1.0)]
+
+
+def wake():
+    """Normal start against snapshot, on a linear scale."""
+    h = 104 + len(WAKE) * 34 + 30
+    p = Pic(880, h, "Seconds until players can join. " + ", ".join(f"{n}: {a} normally, {b} from a snapshot" for n, a, b in WAKE))
+    p.text("Big servers, awake in seconds", 24, 42, 23, face="display")
+    p.crate(33, 76, 9)
+    x = p.text("out of a snapshot", 48, 74, 14, "mute") + 28
+    p.crate(x, 76, 9, "ghost")
+    p.text("normal start", x + 16, 74, 14, "mute")
+    x0, k = 290, 510 / 500
+    for i, (name, cold, warm) in enumerate(WAKE):
+        y = 96 + i * 34
+        p.text(name, 24, y + 19, 15)
+        p.text(f"{warm:.1f} s", x0 - 18, y + 20, 18, "amber", "display", "end")
+        w = max(cold * k, 14)
+        p.rect(x0, y + 4, w, 20, "ghost_top", None, 2)
+        p.path(f"M{x0} {y + 14}h{w:.1f}", "ghost_seam", 1)
+        p.rect(x0, y + 4, max(warm * k, 3), 20, "top", None, 1)
+        p.text(f"{cold:g} s", x0 + w + 10, y + 19, 14, "mute", "mono")
+    p.text("Linear scale. October 2026, one desktop computer with a SATA disk.", 24, h - 15, 12, "dim")
+    p.save("wake")
+
+
+def inside():
+    """What a microVM is made of, from the ground up."""
+    p = Pic(880, 512, "Layers of a Pallet microVM, from the processor up: KVM, cloud-hypervisor, a NixOS kernel, our own init, Linux or Wine, the game, the world")
+    p.text("Inside the box", 24, 44, 23, face="display")
+    x, d, t = 214, 62, 12
+    layers = [("cloud-hypervisor", "a small program in Rust that runs the VM", "ghost_"), ("NixOS kernel", "every server has its own, version 6.18", "ghost_"),
+              ("Our own init", "a 6 MB start system, nothing else in it", "ghost_"), ("Linux, Wine or Proton", "read-only, shared by all servers", "ghost_"),
+              ("The game", "read-only, one copy for all servers", ""), ("Your world", "the only part that can change", None)]
+    y0, step = 452, 57
+    def label(y, a, b, on=False):
+        p.line(x + 118, y, 380, y, "soft")
+        p.dot(380, y, 3, "amber" if on else "soft")
+        p.text(a, 398, y + 1, 17, "text", "bold")
+        p.text(b, 398, y + 20, 14, "mute")
+    p.pallet(x, y0 + 40, 118)
+    label(y0 + 6, "KVM", "the processor itself keeps the servers apart")
+    for i, (a, b, g) in enumerate(layers):
+        y = y0 - 28 - i * step + 14
+        if g is None:
+            for u, v in ((1, 1), (0, 1), (1, 0), (0, 0)):
+                p.crate(x + (u - v) * 25 * .866, y - 26 - (u + v) * 25 * .5, 24)
+            label(y - 40, a, b, True)
+        else:
+            p.box(x, y, 0, 0, 0, 2 * d, 2 * d, t, g + "top", g + "left", g + "right", g + "seam")
+            label(y - 40, a, b, g == "")
+    p.save("inside")
+
+
+def second():
+    """The same guest with the usual start and with ours, played in real time."""
+    p = Pic(880, 236, "Until the VM can start the game: 6.5 seconds with a normal NixOS system, 0.4 seconds with our own init",
+            css=".a,.b{transform-box:fill-box;transform-origin:0 50%}.a{animation:a 9s linear infinite}.b{animation:b 9s linear infinite}@keyframes a{0%{transform:scaleX(0)}72.2%,100%{transform:scaleX(1)}}@keyframes b{0%{transform:scaleX(0)}4.7%,100%{transform:scaleX(1)}}")
+    p.text("The VM itself takes half a second", 24, 42, 23, face="display")
+    x0, k = 236, 86
+    for v in range(8):
+        p.line(x0 + v * k, 82, x0 + v * k, 196, "line")
+        p.text(f"{v} s", x0 + v * k, 74, 12, "dim", "mono", "middle")
+    for y, name, sub, v, col, cls in ((92, "Pallet", "kernel and our init", .42, "left", "b"), (146, "Usual NixOS VM", "same kernel, systemd", 6.5, "ghost_top", "a")):
+        p.text(name, 24, y + 19, 16, "text", "bold")
+        p.text(sub, 24, y + 37, 13, "mute")
+        p.rect(x0, y + 6, v * k, 30, "none", "soft", 2)
+        p.add(f'<g class="{cls}">')
+        p.rect(x0, y + 6, v * k, 30, col, None, 2)
+        p.add("</g>")
+        p.text(f"{v:.1f} s", x0 + v * k + (12 if v < 5 else -12), y + 27, 17, "amber" if v < 5 else "text", "display", "start" if v < 5 else "end")
+    p.text("Plays in real time. Time until the game can be launched, measured on a small server with 2 virtual cores.", 24, 222, 12, "dim")
+    p.save("second")
+
+
+def freeze():
+    """How a snapshot start works."""
+    p = Pic(880, 312, "Start a server once, freeze its memory and disk, wake it in about a second",
+            css=".z{animation:z 2.4s ease-in-out infinite alternate}@keyframes z{from{transform:translateY(0)}to{transform:translateY(-9px)}}")
+    cols = [("Start it once", ("Rust builds its map.", "That takes 500 seconds."), 24), ("Freeze it", ("Memory and disk are packed.", "12 GB of ARK become 2.2 GB."), 312), ("Wake it", ("The map is already there.", "It answers after 0.9 seconds."), 600)]
+    for i, (a, b, x) in enumerate(cols):
+        p.rect(x, 24, 256, 264, "panel", "amber" if i == 2 else "line", 8)
+        cx = x + 128
+        p.pallet(cx, 178, 92)
+        s, y = 52, 152
+        if i == 0:
+            p.crate(cx, y, s, "ghost")
+            p.add(f'<circle cx="{cx + 74}" cy="66" r="17" fill="none" stroke="{p.c("mute")}" stroke-width="2"/>')
+            p.path(f"M{cx + 74} 56v10l7 5", "mute", 2)
+        elif i == 1:
+            p.crate(cx, y, s, "ghost")
+            q = lambda u, v, z: f"{cx + (u - v) * .866:.1f} {y - (u + v) * .5 - z:.1f}"
+            m, n = -7, s + 7
+            p.path(f"M{q(m, m, m)}L{q(n, m, m)}V{y - (n + m) * .5 - n:.1f}L{q(n, n, n)}L{q(m, n, n)}L{q(m, n, m)}ZM{q(m, m, m)}L{q(m, m, n)}M{q(n, m, n)}L{q(m, m, n)}L{q(m, n, n)}", "text", 1.4, extra=' stroke-dasharray="5 4"')
+        else:
+            p.add('<g class="z">')
+            p.crate(cx, y, s)
+            p.add("</g>")
+        p.text(a, x + 20, 222, 20, face="display")
+        p.text(b[0], x + 20, 247, 14, "mute")
+        p.text(b[1], x + 20, 267, 14, "mute")
+        if i < 2:
+            p.arrow(x + 262, 128, x + 282, 128, "text")
+    p.save("freeze")
+
+
 def host():
     """From an order in a panel to a running server."""
     p = Pic(880, 330, "A hosting panel reads index.json, asks a node over HTTP, the node takes the sealed image from its cache or the store and starts a microVM")
@@ -431,7 +540,7 @@ def host():
 
 
 if __name__ == "__main__":
-    hero(), belt(), anatomy(), bars(), host()
+    hero(), belt(), anatomy(), bars(), host(), wake(), inside(), second(), freeze()
     tile("tile-add", "Paste what you have", "A link is enough for a first draft.", t_add)
     tile("tile-test", "Tested by starting it", "Twice, in a real VM, on the same world.", t_test)
     tile("tile-rootless", "No root needed", "Tests run as your normal user.", t_rootless)
