@@ -1,0 +1,20 @@
+pallet = 1
+name = "Operation: Harsh Doorstop"
+store_app = 736590
+runtime = "steamrt-debian"
+source = { steam = 950900 }
+ports = { game = "udp", query = "udp" }
+
+[options]
+server_name = { default = "Pallet Harsh Doorstop", max = 64 }
+max_players = { default = 32, min = 1, max = 100 }
+map = { default = "AAS-TestMap", word = true }
+
+[launch]
+run = ["./HarshDoorstop/Binaries/Linux/HarshDoorstopServer-Linux-Shipping", "${map}?MaxPlayers=${max_players}", "-log", "-SteamServerName=${server_name}", "-MULTIHOME=0.0.0.0", "-Port=${port.game}", "-QueryPort=${port.query}", "-DisableRCON"]
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

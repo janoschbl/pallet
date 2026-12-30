@@ -1,0 +1,30 @@
+pallet = 1
+name = "Vintage Story"
+runtime = "dotnet-runtime"
+site = "https://www.vintagestory.at"
+
+[source]
+url = "https://cdn.vintagestory.at/gamefiles/stable/vs_server_linux-x64_{version}.tar.gz"
+latest = { url = "https://api.vintagestory.at/stable.json", find = 'vs_server_linux-x64_([0-9.]+)\.tar\.gz' }
+version = "1.22.8"
+sha256 = "e9aad73e0c0e5b545ae141bc9bb6cf046a7ae40e6631fd2d69fbded4802a0789"
+archive = "tar_gz"
+into = "vintage-story"
+
+[ports]
+game = "both"
+
+[options]
+server_name = { default = "Pallet Vintage Story", max = 64 }
+max_players = { default = 16, min = 1, max = 200 }
+
+[launch]
+run = ["dotnet", "VintagestoryServer.dll", "--dataPath", "${root}/data/vintage-story", "--ip", "0.0.0.0", "--port", "${port.game}", "--maxclients", "${max_players}", "--withconfig={ ServerName: \"${server_name|esc}\" }"]
+dir = "vintage-story"
+
+[[prepare]]
+run = ["dotnet", "VintagestoryServer.dll", "--dataPath", "${root}/data/vintage-story", "--genconfig"]
+creates = "data/vintage-story/serverconfig.json"
+
+[stop]
+console = "/stop"

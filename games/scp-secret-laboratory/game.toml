@@ -1,0 +1,27 @@
+pallet = 1
+name = "SCP: Secret Laboratory"
+store_app = 700330
+runtime = "dotnet-steamcmd"
+source = { steam = 996560 }
+ports = { game = { proto = "udp", fixed = 7777 } }
+
+[terms]
+url = "https://scpslgame.com/eula"
+label = "SCP: Secret Laboratory EULA"
+
+[launch]
+run = ["bash", "-c", "if [ -e \"$XDG_CONFIG_HOME/SCP Secret Laboratory/config/localadmin_internal_data.json\" ]; then exec ./LocalAdmin 7777; else (printf 'yes\\n7777\\nkeep\\nthis\\n'; exec cat) | ./LocalAdmin; fi"]
+env = { XDG_CONFIG_HOME = "${root}/data/config" }
+
+[[file]]
+path = "data/config/.keep"
+create = "x"
+
+[ready]
+timeout = 300
+
+[stop]
+signal = "INT"
+
+[size]
+snapshot = true

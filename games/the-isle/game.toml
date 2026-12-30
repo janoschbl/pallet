@@ -1,0 +1,34 @@
+pallet = 1
+name = "The Isle: Evrima"
+store_app = 376210
+runtime = "steamrt-debian"
+needs = "token"
+notes = "Evrima servers need the EOS client ID and secret the publisher posts for server owners."
+source = { steam = 412680, branches = ["public", "evrima"] }
+ports = { game = "udp" }
+
+[options]
+eos_client_id = { required = true, secret = true, label = "EOS client ID" }
+eos_client_secret = { required = true, secret = true, label = "EOS client secret" }
+server_name = { default = "Pallet The Isle Evrima", max = 70 }
+max_players = { default = 100, min = 1, max = 100 }
+
+[launch]
+run = ["./TheIsle/Binaries/Linux/TheIsleServer-Linux-Shipping", "-Port=${port.game}", "-log"]
+lib = ["linux64", "TheIsle/Binaries/Linux"]
+
+[[file]]
+path = "TheIsle/Saved/Config/LinuxServer/Engine.ini"
+section = "EpicOnlineServices"
+set = { DedicatedServerClientId = "${eos_client_id}", DedicatedServerClientSecret = "${eos_client_secret}" }
+
+[[file]]
+path = "TheIsle/Saved/Config/LinuxServer/Game.ini"
+section = "/Script/TheIsle.TIGameSession"
+set = { ServerName = "${server_name}", MaxPlayerCount = "${max_players}" }
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 8192

@@ -1,0 +1,29 @@
+pallet = 1
+name = "Banana Shooter"
+store_app = 1949740
+runtime = "steamrt-debian"
+needs = "steam-account"
+draft = true
+
+[source]
+steam = 2406780
+
+[ports]
+game = "udp"
+
+[options]
+server_name = { default = "Pallet Banana Shooter", max = 64 }
+max_players = { default = 40, min = 2, max = 40 }
+
+[launch]
+run = ["./BSDS.x86_64", "-batchmode", "-nographics", "-logFile", "-", "+Server", "${server_name}", "+maxplayercount", "${max_players}", "+port", "${port.game}"]
+lib = ["linux64"]
+
+[ready]
+timeout = 400
+
+[stop]
+console = "quit"
+
+[size]
+memory = 4096

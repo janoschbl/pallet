@@ -1,0 +1,43 @@
+pallet = 1
+name = "Puck"
+store_app = 2994020
+runtime = "steamrt-debian"
+draft = true
+
+[source]
+steam = 3481440
+
+[ports]
+game = "udp"
+ping = "udp"
+
+[options]
+server_name = { default = "Pallet Puck", max = 64 }
+server_password = { secret = true }
+max_players = { default = 12 }
+
+[launch]
+run = ["./Puck.x86_64"]
+lib = ["linux64"]
+
+[[file]]
+path = "server_configuration.json"
+create = '''
+{
+  "name": "${server_name}",
+  "password": "${server_password}",
+  "maxPlayers": ${max_players},
+  "port": ${port.game},
+  "pingPort": ${port.ping}
+}
+'''
+set = { name = "${server_name}", password = "${server_password}", maxPlayers = "${max_players}", port = "${port.game}", pingPort = "${port.ping}" }
+
+[ready]
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

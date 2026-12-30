@@ -1,0 +1,34 @@
+pallet = 1
+name = "ARK: Survival Ascended"
+store_app = 2399830
+runtime = "proton-ge8"
+source = { steam = 2430930, windows = true }
+ports = { game = "udp", peer = { proto = "udp", offset = 1 }, query = "udp", rcon = "tcp" }
+
+[terms]
+url = "https://survivetheark.com/index.php?/server-hosting/"
+label = "ARK server terms"
+
+[options]
+map = { default = "TheIsland_WP", word = true }
+session_name = { default = "Pallet ARK Ascended", max = 64 }
+max_players = { default = 20, min = 1, max = 127 }
+
+[launch]
+run = ["./ShooterGame/Binaries/Win64/ArkAscendedServer.exe", "${map}?listen?MaxPlayers=${max_players}?SessionName=${session_name}?QueryPort=${port.query}?RCONPort=${port.rcon}?RCONEnabled=True?ServerAdminPassword=${secret.admin}", "-WinLiveMaxPlayers=${max_players}", "-oldconsole", "-servergamelog", "-NoBattlEye", "-port=${port.game}", "-QueryPort=${port.query}", "-log"]
+display = true
+
+[ready]
+port = "rcon"
+timeout = 600
+
+[stop]
+rcon = "DoExit"
+save = "SaveWorld"
+timeout = 120
+
+[size]
+memory = 12288
+cpus = 4
+disk = 40
+snapshot = true

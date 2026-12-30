@@ -1,0 +1,15 @@
+pallet = 1
+name = "Satisfactory"
+store_app = 526870
+runtime = "steamrt-debian"
+source = { steam = 1690800, branches = ["public", "experimental"] }
+ports = { game = "both", reliable = "tcp" }
+
+[launch]
+run = ["./Engine/Binaries/Linux/FactoryServer-Linux-Shipping", "FactoryGame", "-Port=${port.game}", "-ReliablePort=${port.reliable}", "-ExternalReliablePort=${port.reliable}"]
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 3072

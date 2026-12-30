@@ -1,0 +1,28 @@
+pallet = 1
+name = "The Front"
+store_app = 2285150
+runtime = "steamrt-debian"
+source = { steam = 2334200 }
+ports = { game = "udp", beacon = "udp", query = "udp", shutdown = { proto = "tcp", private = true } }
+
+[options]
+server_name = { default = "Pallet The Front", max = 64 }
+server_id = { default = "PalletFront", word = true }
+max_players = { default = 16, min = 1, max = 100 }
+
+[launch]
+run = ["./ProjectWar/Binaries/Linux/TheFrontServer", "ProjectWar_Start?DedicatedServer?MaxPlayers=${max_players}", "-server", "-game", "-log", "-unattended", "-ServerName=${server_name}", "-ConfigServerName=${server_id}", "-Port=${port.game}", "-BeaconPort=${port.beacon}", "-QueryPort=${port.query}", "-ShutDownServicePort=${port.shutdown}", "-UserDir=${root}/data/the-front", "-SaveWorldInterval=300"]
+
+[[file]]
+path = "data/the-front/.keep"
+create = "x"
+
+[ready]
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 8192
+cpus = 4

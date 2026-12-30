@@ -1,0 +1,27 @@
+pallet = 1
+name = "Garry's Mod"
+store_app = 4000
+runtime = "srcds"
+source = { steam = 4020 }
+ports = { game = "both" }
+
+[options]
+gamemode = { default = "sandbox", word = true }
+map = { default = "gm_flatgrass", word = true }
+max_players = { default = 32, min = 1, max = 64 }
+tickrate = { default = 22, min = 10, max = 100 }
+
+[launch]
+run = ["./srcds_run", "-console", "-port", "${port.game}", "+ip", "0.0.0.0", "+gamemode", "${gamemode}", "+map", "${map}", "-strictportbind", "-norestart", "+maxplayers", "${max_players}", "-tickrate", "${tickrate}"]
+
+[[image]]
+mkdir = { path = "garrysmod/cfg" }
+
+[[image]]
+mkdir = { path = "garrysmod/lua/autorun/server" }
+
+[ready]
+query = "game"
+
+[stop]
+console = "quit"

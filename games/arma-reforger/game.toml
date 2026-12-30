@@ -1,0 +1,69 @@
+pallet = 1
+name = "Arma Reforger"
+store_app = 1874880
+runtime = "steamrt-debian"
+source = { steam = 1874900 }
+ports = { game = "udp", query = "udp" }
+
+[options]
+server_name = { default = "Pallet Arma Reforger server", max = 100 }
+max_players = { default = 64, min = 1, max = 128 }
+scenario = { default = "{ECC61978EDCC2B5A}Missions/23_Campaign.conf" }
+
+[launch]
+run = ["./ArmaReforgerServer", "-config", "${root}/data/ServerConfig.json", "-profile", "${root}/data/profile", "-addonDownloadDir", "${root}/data/workshop", "-addonTempDir", "${root}/data/tmp", "-bindPort", "${port.game}", "-a2sIpAddress", "0.0.0.0", "-a2sPort", "${port.query}", "-maxFPS", "60", "-noThrow", "-logTime", "datetime"]
+
+[[file]]
+path = "data/ServerConfig.json"
+create = '''
+{
+  "bindAddress": "",
+  "bindPort": ${port.game},
+  "publicAddress": "",
+  "publicPort": ${port.game},
+  "a2s": { "address": "0.0.0.0", "port": ${port.query} },
+  "game": {
+    "name": "${server_name}",
+    "password": "",
+    "passwordAdmin": "",
+    "admins": [],
+    "scenarioId": "${scenario}",
+    "maxPlayers": ${max_players},
+    "visible": true,
+    "crossPlatform": true,
+    "gameProperties": {
+      "serverMaxViewDistance": 1600,
+      "serverMinGrassDistance": 50,
+      "networkViewDistance": 1500,
+      "disableThirdPerson": false,
+      "fastValidation": true,
+      "battlEye": true
+    },
+    "mods": []
+  },
+  "operating": { "lobbyPlayerSynchronise": true, "playerSaveTime": 120 }
+}
+'''
+
+[[file]]
+path = "data/workshop/.keep"
+create = "x"
+
+[[file]]
+path = "data/tmp/.keep"
+create = "x"
+
+[[file]]
+path = "data/profile/.keep"
+create = "x"
+
+[ready]
+query = "query"
+timeout = 300
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 6144
+snapshot = true

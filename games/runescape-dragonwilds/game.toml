@@ -1,0 +1,43 @@
+pallet = 1
+name = "RuneScape: Dragonwilds"
+store_app = 1374490
+runtime = "steamrt-sniper"
+needs = "token"
+notes = "The owner ID is on the settings screen of the game client."
+source = { steam = 4019830 }
+ports = { game = "udp" }
+
+[options]
+owner_id = { required = true, word = true, max = 128, label = "Owner ID from the game settings" }
+server_name = { default = "Pallet Dragonwilds", max = 64 }
+world_name = { default = "PalletWorld", word = true }
+
+[launch]
+run = ["bash", "${root}/RSDragonwildsServer.sh", "-Port", "${port.game}", "-log", "-NewConsole"]
+dir = "RSDragonwilds"
+lib = ["linux64", "RSDragonwilds/Binaries/Linux"]
+env = { SteamAppId = "4019830" }
+
+[[file]]
+path = "RSDragonwilds/Saved/Config/LinuxServer/DedicatedServer.ini"
+create = '''
+[SectionsToSave]
+bCanSaveAllSections=true
+
+[/Script/Dominion.DedicatedServerSettings]
+AdminPassword=${secret.admin}
+WorldPassword=
+ServerGuid=
+ServerName=${server_name}
+DefaultWorldName=${world_name}
+AdministratorList=()
+OwnerId=${owner_id}
+'''
+section = "/Script/Dominion.DedicatedServerSettings"
+set = { AdminPassword = "${secret.admin}", ServerName = "${server_name}", DefaultWorldName = "${world_name}", OwnerId = "${owner_id}" }
+
+[stop]
+signal = "TERM"
+
+[size]
+memory = 4096

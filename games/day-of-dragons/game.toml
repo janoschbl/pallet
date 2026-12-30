@@ -1,0 +1,27 @@
+pallet = 1
+name = "Day of Dragons"
+store_app = 1088090
+runtime = "steamrt-debian"
+source = { steam = 1088320 }
+ports = { game = "udp", query = "udp" }
+
+[options]
+server_name = { default = "Pallet Day of Dragons", max = 64 }
+max_players = { default = 100, min = 1, max = 100 }
+
+[launch]
+run = ["./DragonsServer.sh", "-MultiHome=0.0.0.0", "-Port=${port.game}", "-QueryPort=${port.query}", "-SteamServerName=${server_name}", "-log"]
+
+[[file]]
+path = "Dragons/Saved/Config/LinuxServer/Game.ini"
+section = "/game/_dev/runtime/classes/dragonsgi.dragonsgi_c"
+set = { iMaxPlayers = "${max_players}", iAutoSaveSeconds = 300 }
+
+[ready]
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 6144

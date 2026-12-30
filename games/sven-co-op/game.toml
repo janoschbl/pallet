@@ -1,0 +1,36 @@
+pallet = 1
+name = "Sven Co-op"
+store_app = 225840
+runtime = "srcds"
+draft = true
+
+[source]
+steam = 276060
+
+[ports]
+game = "both"
+
+[options]
+sc_players = { default = 12, min = 2, max = 32 }
+sc_map = { default = "svencoop1", max = 64 }
+sc_name = { default = "Pallet Sven Co-op", max = 40 }
+sc_password = { secret = true }
+sc_region = { default = 255, min = -1, max = 255 }
+
+[launch]
+run = ["./svends_run", "-console", "-port", "${port.game}", "+maxplayers", "${sc_players}", "+map", "${sc_map}", "+ip", "0.0.0.0", "-strictportbind", "-norestart"]
+
+[[file]]
+path = "svencoop/server.cfg"
+style = "key value"
+set = { hostname = '"${sc_name}"', sv_password = '"${sc_password}"', sv_region = "${sc_region}" }
+
+[ready]
+query = "game"
+timeout = 400
+
+[stop]
+console = "quit"
+
+[size]
+memory = 4096

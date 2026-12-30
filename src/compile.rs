@@ -1,0 +1,337 @@
+//! Turns a manifest into one bash script the guest runs.
+//!
+//! Every value from the outside reaches the script as a quoted variable, never
+//! as code: `${server_name}` becomes `"${SERVER_NAME}"` and all other text is
+//! single-quoted. The fixed half of the script lives in `runner.sh`.
+
+use anyhow::{bail, Context, Result};
+use std::fmt::Write;
+
+use crate::manifest::{opt_var, port_var, FileRule, Game, OptKind, Runtime};
+
+const RUNNER: &str = include_str!("runner.sh");
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum Part {
+    Lit(String),
+    /// A shell variable. `raw` means it can only hold a number or a boolean.
+    Var { name: String, raw: bool, esc: bool },
+}
+
+/// Split a text into literals and variables, refusing names the manifest does not define.
+pub fn parse(g: &Game, _rt: &Runtime, text: &str) -> Result<Vec<Part>> {
+    let mut out = Vec::new();
+    let mut rest = text;
+    while let Some(at) = rest.find("${") {
+        if at > 0 {
+            out.push(Part::Lit(rest[..at].to_string()));
+        }
+        let end = rest[at..].find('}').with_context(|| format!("${{ without }} in {text:?}"))? + at;
+        let inner = &rest[at + 2..end];
+        let (name, esc) = match inner.strip_suffix("|esc") {
+            Some(n) => (n, true),
+            None => (inner, false),
+        };
+        let var = |name: String, raw: bool| Part::Var { name, raw, esc };
+        out.push(if let Some(p) = name.strip_prefix("port.") {
+            if !g.ports.contains_key(p) {
+                bail!("${{{inner}}}: there is no port {p}");
+            }
+            var(port_var(p), true)
+        } else if let Some(r) = name.strip_prefix("read.") {
+            if !g.read.contains_key(r) {
+                bail!("${{{inner}}}: nothing under [read] is called {r}");
+            }
+            var(format!("READ_{}", opt_var(r)), false)
+        } else if let Some(p) = name.strip_prefix("win:") {
+            Part::Lit(format!("Z:\\home\\container{}{}", if p.is_empty() { "" } else { "\\" }, p.replace('/', "\\")))
+        } else {
+            match name {
+                "root" => var("ROOT".into(), false),
+                "memory" => var("SERVER_MEMORY".into(), true),
+                "heap" => var("HEAP_MB".into(), true),
+                "random" => var("RANDOM_HEX".into(), false),
+                "secret.admin" => var("RUNTIME_CONTROL_SECRET".into(), false),
+                "secret.player" => var("RUNTIME_PLAYER_SECRET".into(), false),
+                _ => match g.options.get(name) {
+                    Some(o) => var(opt_var(name), o.kind() != OptKind::Text),
+                    None => bail!("${{{inner}}}: no such option, port or value"),
+                },
+            }
+        });
+        rest = &rest[end + 1..];
+    }
+    if !rest.is_empty() {
+        out.push(Part::Lit(rest.to_string()));
+    }
+    Ok(out)
+}
+
+/// Every text of a manifest that may hold `${...}`.
+pub fn all_texts(g: &Game) -> Vec<String> {
+    let mut v: Vec<String> = g.launch.run.clone();
+    v.extend(g.launch.with.iter().flatten().cloned());
+    v.extend(g.launch.env.values().cloned());
+    v.extend(g.prepare.iter().flat_map(|p| p.run.iter().cloned().chain([p.creates.clone()])));
+    for f in &g.file {
+        v.extend([&f.create, &f.write].into_iter().flatten().cloned());
+        v.push(f.path.clone());
+        v.extend(f.set.values().filter_map(|x| x.as_str().map(str::to_string)));
+    }
+    v.extend([&g.stop.console, &g.stop.rcon, &g.stop.save].into_iter().flatten().cloned());
+    v.extend(g.stop.tcp.iter().cloned());
+    v
+}
+
+pub fn sq(s: &str) -> String {
+    format!("'{}'", s.replace('\'', r"'\''"))
+}
+
+/// One bash word. `escape` runs text variables through `esc` (backslash and quote).
+fn word(parts: &[Part], escape: bool) -> String {
+    let mut s = String::new();
+    for p in parts {
+        match p {
+            Part::Lit(l) => s.push_str(&sq(l)),
+            Part::Var { name, raw, esc } if (escape || *esc) && !raw => {
+                let _ = write!(s, "\"$(esc \"${{{name}}}\")\"");
+            }
+            Part::Var { name, .. } => {
+                let _ = write!(s, "\"${{{name}}}\"");
+            }
+        }
+    }
+    if s.is_empty() {
+        "''".into()
+    } else {
+        s
+    }
+}
+
+struct Ctx<'a> {
+    g: &'a Game,
+    rt: &'a Runtime,
+}
+
+impl Ctx<'_> {
+    fn w(&self, text: &str) -> Result<String> {
+        Ok(word(&parse(self.g, self.rt, text)?, false))
+    }
+
+    fn command(&self, run: &[String]) -> Result<String> {
+        let mut out = Vec::new();
+        if run[0].to_ascii_lowercase().ends_with(".exe") {
+            if self.g.launch.display {
+                out.extend(["xvfb-run", "-a", "-s", "'-screen 0 1024x768x24'", "stdbuf", "-oL", "-eL"].map(String::from));
+            }
+            out.extend(match self.rt.windows.as_deref() {
+                Some("proton") => vec!["proton".to_string(), "run".into()],
+                _ => vec!["wine".to_string()],
+            });
+        }
+        for a in run {
+            out.push(self.w(a)?);
+        }
+        Ok(out.join(" "))
+    }
+
+    /// A value for `edit`: JSON strings are quoted, everything else is as written.
+    fn value(&self, f: &FileRule, v: &toml::Value) -> Result<String> {
+        Ok(match v {
+            toml::Value::String(s) => {
+                let parts = parse(self.g, self.rt, s)?;
+                let bare = matches!(parts.as_slice(), [Part::Var { raw: true, .. }]);
+                if f.is_json() && !bare {
+                    format!("'\"'{}'\"'", word(&parts.iter().map(json_lit).collect::<Vec<_>>(), true))
+                } else {
+                    word(&parts, false)
+                }
+            }
+            toml::Value::Integer(_) | toml::Value::Boolean(_) | toml::Value::Float(_) => sq(&v.to_string()),
+            _ => bail!("file {}: set takes text, numbers and booleans", f.path),
+        })
+    }
+}
+
+fn json_lit(p: &Part) -> Part {
+    match p {
+        Part::Lit(l) => Part::Lit(l.replace('\\', "\\\\").replace('"', "\\\"")),
+        v => v.clone(),
+    }
+}
+
+pub fn script(key: &str, g: &Game, rt: &Runtime) -> Result<String> {
+    let c = Ctx { g, rt };
+    let mut s = String::new();
+    writeln!(s, "#!/usr/bin/env bash\n# {}: generated by `pallet script {key}` from games/{key}/game.toml. Do not edit.", g.name)?;
+    // The runner first: it defines the functions the generated part calls.
+    s.push_str(RUNNER.trim_start_matches("#!/usr/bin/env bash\n"));
+    writeln!(s, "\n# ---- {key} ----")?;
+
+    for (n, p) in &g.ports {
+        let (p, var) = (p.full(), port_var(n));
+        if let Some(f) = p.fixed {
+            writeln!(s, "[[ -v {var} ]] || {var}={f}")?;
+            writeln!(s, "[[ ${var} == {f} ]] || die 'port {n} must be {f}, this game cannot use another one'")?;
+        }
+        if let Some(o) = p.offset {
+            writeln!(s, "[[ -v {var} ]] || {var}=$((SERVER_PORT + {o}))")?;
+            writeln!(s, "(( {var} == SERVER_PORT + {o} )) || die 'port {n} must be the game port plus {o}'")?;
+        }
+        writeln!(s, "need_int {var} 1024 65535")?;
+    }
+    for (n, o) in &g.options {
+        let var = opt_var(n);
+        if o.default.is_some() {
+            writeln!(s, "[[ -v {var} ]] || {var}={}", sq(&o.default_text()))?;
+        } else {
+            writeln!(s, "{var}=\"${{{var}-}}\"")?;
+        }
+        if o.required {
+            let what = o.label.clone().unwrap_or_else(|| n.clone());
+            writeln!(s, "[[ -n ${var} ]] || die {}", sq(&format!("this game needs a value for {n} ({what})")))?;
+        }
+        match o.kind() {
+            OptKind::Int => writeln!(s, "need_int {var} {} {}", o.min.unwrap_or(0), o.max.unwrap_or(i32::MAX as i64))?,
+            OptKind::Bool => writeln!(s, "need_bool {var}")?,
+            OptKind::Text => {
+                writeln!(s, "need_text {var} {} {}", o.max.unwrap_or(200), if o.word { "word" } else { "text" })?;
+                if !o.choices.is_empty() {
+                    writeln!(s, "need_choice {var} {}", o.choices.iter().map(|c| sq(c)).collect::<Vec<_>>().join(" "))?;
+                }
+            }
+        }
+    }
+    for (n, r) in &g.read {
+        writeln!(s, "read_value READ_{} {} {}", opt_var(n), sq(&r.file), sq(&r.find))?;
+    }
+
+    writeln!(s, "export HOME=\"$ROOT\"")?;
+    if !g.launch.lib.is_empty() {
+        let l = g.launch.lib.iter().map(|d| if d == "." { "\"$ROOT\"".to_string() } else { format!("\"$ROOT\"/{}", sq(d)) }).collect::<Vec<_>>().join(":");
+        writeln!(s, "export LD_LIBRARY_PATH={l}\"${{LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}}\"")?;
+    }
+    for (k, v) in &g.launch.env {
+        if !k.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_') {
+            bail!("launch.env: {k:?} is not a variable name");
+        }
+        writeln!(s, "export {k}={}", c.w(v)?)?;
+    }
+    if g.launch.run[0].to_ascii_lowercase().ends_with(".exe") {
+        match rt.windows.as_deref() {
+            Some("proton") => writeln!(s, "proton_setup {}", g.source.steam.context("Proton needs a Steam app")?)?,
+            _ => writeln!(s, "wine_setup")?,
+        }
+    }
+    let dir = g.launch.dir.as_deref().unwrap_or(".");
+    // Files a server only writes on its first start come before the edits to them.
+    for p in &g.prepare {
+        writeln!(s, "prepare {} {} {} {}", sq(dir), c.w(&p.creates)?, p.timeout.unwrap_or(300), c.command(&p.run)?)?;
+    }
+    for f in &g.file {
+        let path = c.w(&f.path)?;
+        if let Some(t) = &f.create {
+            writeln!(s, "put create {path} {}", word(&parse(g, rt, t.trim_end_matches('\n'))?, f.is_json()))?;
+        }
+        if let Some(t) = &f.write {
+            writeln!(s, "put write {path} {}", word(&parse(g, rt, t.trim_end_matches('\n'))?, f.is_json()))?;
+        }
+        if let Some(from) = &f.copy {
+            writeln!(s, "[[ -s {path} ]] || {{ mkdir -p -- \"$(dirname -- {path})\"; cp -- {} {path}; }}", sq(from))?;
+        }
+        if let Some(t) = &f.link {
+            writeln!(s, "mkdir -p -- \"$(dirname -- {path})\"; ln -sfn -- {} {path}", sq(t))?;
+        }
+        if !f.set.is_empty() {
+            let mut line = format!("edit {} {path} {}", sq(f.style()), sq(f.section.as_deref().unwrap_or("")));
+            for (k, v) in &f.set {
+                write!(line, " {} {}", sq(k), c.value(f, v)?)?;
+            }
+            writeln!(s, "{line}")?;
+        }
+    }
+
+    let first = g.ports.keys().next().map(String::as_str).unwrap_or("game");
+    let (mode, arg) = if let Some(l) = &g.ready.log {
+        ("log", sq(l))
+    } else if let Some(q) = &g.ready.query {
+        ("query", format!("\"${}\"", port_var(q)))
+    } else {
+        ("port", format!("\"${}\"", port_var(g.ready.port.as_deref().unwrap_or(first))))
+    };
+    writeln!(s, "READY=({mode} {arg})")?;
+    let st = &g.stop;
+    let timeout = st.timeout.unwrap_or(60);
+    let save = st.save.as_deref().map(|x| c.w(x)).transpose()?.unwrap_or_else(|| "''".into());
+    if let Some(l) = &st.console {
+        writeln!(s, "STOP=(console {} {save} {timeout})", c.w(l)?)?;
+    } else if let Some(l) = &st.signal {
+        writeln!(s, "STOP=(signal {l} {save} {timeout})")?;
+    } else if let Some(l) = &st.rcon {
+        writeln!(s, "STOP=(rcon {} {save} {timeout} \"${}\")", c.w(l)?, port_var(st.port.as_deref().unwrap_or("rcon")))?;
+    } else {
+        let lines = st.tcp.iter().map(|l| c.w(l)).collect::<Result<Vec<_>>>()?.join("$'\\r\\n'");
+        writeln!(s, "STOP=(tcp {lines} {save} {timeout} \"${}\")", port_var(st.port.as_deref().unwrap_or(first)))?;
+    }
+    if let Some(l) = &g.launch.log {
+        writeln!(s, "MIRROR={}", sq(l))?;
+    }
+    if g.launch.tty {
+        writeln!(s, "TTY=1")?;
+    }
+    for w in &g.launch.with {
+        writeln!(s, "also {} {}", sq(dir), c.command(w)?)?;
+    }
+    writeln!(s, "serve {} {}", sq(dir), c.command(&g.launch.run)?)?;
+    Ok(s)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn game() -> Game {
+        toml::from_str(
+            r#"
+pallet = 1
+name = "T"
+runtime = "r"
+source = { steam = 1 }
+ports = { game = "udp" }
+launch = { run = ["./x", "-n=${server_name}", "it's"] }
+stop = { signal = "INT" }
+[options]
+server_name = { default = "a" }
+max = { default = 3 }
+"#,
+        )
+        .unwrap()
+    }
+
+    fn rt() -> Runtime {
+        Runtime { image: String::new(), about: String::new(), windows: None }
+    }
+
+    #[test]
+    fn text_is_never_code() {
+        let g = game();
+        let w = |t: &str| word(&parse(&g, &rt(), t).unwrap(), false);
+        assert_eq!(w("-n=${server_name}"), r#"'-n='"${SERVER_NAME}""#);
+        assert_eq!(w("$(reboot) `x` it's"), r"'$(reboot) `x` it'\''s'");
+        assert_eq!(w(""), "''");
+        assert_eq!(w("${port.game}"), r#""${SERVER_PORT}""#);
+    }
+
+    #[test]
+    fn unknown_names_are_refused() {
+        for t in ["${nope}", "${port.nope}", "${read.x}", "${open"] {
+            assert!(parse(&game(), &rt(), t).is_err(), "{t}");
+        }
+    }
+
+    #[test]
+    fn windows_paths() {
+        let p = parse(&game(), &rt(), "${win:a/b}").unwrap();
+        assert_eq!(p, vec![Part::Lit(r"Z:\home\container\a\b".into())]);
+    }
+}

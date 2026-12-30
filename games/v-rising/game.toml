@@ -1,0 +1,31 @@
+pallet = 1
+name = "V Rising"
+store_app = 1604030
+runtime = "wine"
+draft = true
+
+[source]
+steam = 1829350
+windows = true
+
+[ports]
+game = "udp"
+query = "udp"
+
+[options]
+server_name = { default = "Pallet V Rising", max = 64 }
+
+[launch]
+run = ["./VRisingServer.exe", "-address", "0.0.0.0", "-gamePort", "${port.game}", "-queryPort", "${port.query}", "-serverName", "${server_name}", "-saveName", "world1", "-logFile", "logs/server.log", "-persistentDataPath", "save-data"]
+display = true
+log = "logs/server.log"
+
+[ready]
+query = "query"
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 6144

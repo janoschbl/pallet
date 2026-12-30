@@ -1,0 +1,33 @@
+pallet = 1
+name = "Palworld"
+store_app = 1623730
+runtime = "steamrt-debian"
+source = { steam = 2394010 }
+ports = { game = "udp", rcon = "tcp" }
+
+[options]
+server_name = { default = "Pallet Palworld server", max = 64 }
+max_players = { default = 32, min = 1, max = 32 }
+
+[launch]
+run = ["./Pal/Binaries/Linux/PalServer-Linux-Shipping", "Pal", "-publiclobby", "-useperfthreads", "-NoAsyncLoadingThread", "-UseMultithreadForDS", "-port=${port.game}", "-publicport=${port.game}", "-servername=${server_name}", "-players=${max_players}"]
+
+[[image]]
+copy = { from = "linux64/steamclient.so", to = "Pal/Binaries/Linux/steamclient.so" }
+
+[[image]]
+chmod = { path = "Pal/Binaries/Linux/PalServer-Linux-Shipping", mode = "755" }
+
+[[file]]
+path = "Pal/Saved/Config/LinuxServer/PalWorldSettings.ini"
+create = '''
+[/Script/Pal.PalGameWorldSettings]
+OptionSettings=(RCONEnabled=True,RCONPort=${port.rcon},AdminPassword="${secret.admin}",ServerName="${server_name|esc}",ServerPlayerMaxNum=${max_players})
+'''
+
+[stop]
+rcon = "shutdown 5"
+save = "save"
+
+[size]
+memory = 3072

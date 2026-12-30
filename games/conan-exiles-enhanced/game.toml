@@ -1,0 +1,34 @@
+pallet = 1
+name = "Conan Exiles Enhanced"
+store_app = 440900
+runtime = "steamrt-debian"
+source = { steam = 443030 }
+ports = { game = "udp", pinger = { proto = "udp", offset = 1 }, query = "udp" }
+
+[options]
+server_name = { default = "Pallet Conan Enhanced", max = 64 }
+max_players = { default = 40, min = 1, max = 100 }
+
+[launch]
+run = ["./ConanSandbox/Binaries/Linux/ConanSandboxServer-Linux-Shipping", "ConanSandbox", "/Game/Maps/ConanSandbox/ConanSandbox", "-Port=${port.game}", "-QueryPort=${port.query}", "-MaxPlayers=${max_players}", "-ServerName=${server_name}", "-server", "-console", "-log"]
+lib = ["linux64", "ConanSandbox/Binaries/Linux"]
+env = { SteamAppId = "440900", SteamGameId = "440900" }
+
+[[image]]
+write = { path = "steam_appid.txt", content = "440900\n" }
+
+[[image]]
+write = { path = "ConanSandbox/Binaries/Linux/steam_appid.txt", content = "440900\n" }
+
+[ready]
+query = "query"
+timeout = 900
+
+[stop]
+signal = "TERM"
+timeout = 120
+
+[size]
+memory = 8192
+cpus = 4
+snapshot = true

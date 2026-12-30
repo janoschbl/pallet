@@ -1,0 +1,15 @@
+pallet = 1
+name = "LEAP"
+store_app = 906940
+runtime = "steamrt-debian"
+source = { steam = 906940 }
+ports = { game = "udp", query = "udp" }
+
+[launch]
+run = ["./LEAPServer.sh", "PORT=${port.game}", "QUERYPORT=${port.query}", "-log"]
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 3072

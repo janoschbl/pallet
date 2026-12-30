@@ -1,0 +1,38 @@
+pallet = 1
+name = "Myth of Empires"
+store_app = 1371580
+runtime = "wine"
+draft = true
+
+[source]
+steam = 1794810
+windows = true
+
+[ports]
+game = "udp"
+query = "udp"
+rcon = "tcp"
+
+[options]
+map_name = { default = "LargeTerrain_Central_Main", choices = ["LargeTerrain_Central_Main", "LargeTerrain_Central2_Main"] }
+server_name = { default = "Pallet Myth of Empires", max = 80 }
+pvp = { default = 1, min = 0, max = 1 }
+max_players = { default = 25, min = 1, max = 150 }
+server_id = { default = 100 }
+cluster_id = { default = 1 }
+shutdown_service = { default = 1, min = 0, max = 1 }
+admin_ids = { default = "", max = 128 }
+
+[launch]
+run = ["./MOE/Binaries/Win64/MOEServer.exe", "${map_name}", "-game", "-server", "-DataLocalFile", "-NotCheckServerSteamAuth", "-LOCALLOGTIMES", "-PrivateServer", "-MultiHome=0.0.0.0", "-OutAddress=0.0.0.0", "-SessionName=${server_name}", "-GameServerPVPType=${pvp}", "-MaxPlayers=${max_players}", "-MapDifficultyRate=1", "-UseACE", "-EnableVACBan=1", "-ServerId=${server_id}", "-ClusterId=${cluster_id}", "-Port=${port.game}", "-QueryPort=${port.query}", "-bStartShutDownServiceInPrivateServer=${shutdown_service}", "-ShutDownServiceIP=127.0.0.1", "-ShutDownServicePort=${port.rcon}", "-ShutDownServiceKey=${secret.admin}", "-ServerAdminAccounts=${admin_ids}"]
+display = true
+
+[ready]
+query = "query"
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

@@ -1,0 +1,58 @@
+pallet = 1
+name = "Zombie Survival Game Online"
+store_app = 2268560
+runtime = "wine"
+draft = true
+
+[source]
+steam = 2536350
+windows = true
+
+[ports]
+game = "udp"
+query = "udp"
+
+[options]
+server_name = { default = "Pallet Zombie Survival Game Online", max = 128 }
+world_name = { default = "Zombie Survival Game Online", max = 128 }
+server_password = { secret = true }
+server_map = { default = "MainLevel", max = 64 }
+anti_cheat = { default = true }
+max_players = { default = 4, min = 1, max = 32 }
+lan = { default = false }
+advertise_server = { default = true }
+use_gslt = { default = false }
+gslt_token = { secret = true }
+
+[launch]
+run = ["./ZSGO/Binaries/Win64/ZSGOServer-Win64-Shipping.exe", "-server", "-log", "-port=${port.game}", "-queryport=${port.query}", "-multihome=0.0.0.0"]
+display = true
+log = "ZSGO/Saved/Logs/ZSGO.log"
+
+[[file]]
+path = "ZSGO/Content/DedicatedServer/ServerConfig.json"
+create = '''
+{
+  "ServerName": "${server_name}",
+  "WorldName": "${world_name}",
+  "ServerPassword": "${server_password}",
+  "ServerMap": "${server_map}",
+  "ValveAntiCheat": ${anti_cheat},
+  "MaxPlayers": ${max_players},
+  "LAN": ${lan},
+  "AdvertiseServer": ${advertise_server},
+  "IsGSLTUsed": ${use_gslt},
+  "SteamGSLT": "${gslt_token}"
+}
+'''
+set = { ServerName = "${server_name}", WorldName = "${world_name}", ServerPassword = "${server_password}", ServerMap = "${server_map}", ValveAntiCheat = "${anti_cheat}", MaxPlayers = "${max_players}", LAN = "${lan}", AdvertiseServer = "${advertise_server}", IsGSLTUsed = "${use_gslt}", SteamGSLT = "${gslt_token}" }
+
+[ready]
+query = "query"
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

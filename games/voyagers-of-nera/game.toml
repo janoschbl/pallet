@@ -1,0 +1,19 @@
+pallet = 1
+name = "Voyagers of Nera"
+store_app = 2686630
+runtime = "wine"
+source = { steam = 3937860, windows = true }
+ports = { game = "udp", second = { proto = "udp", offset = 1 } }
+
+[launch]
+run = ["./BoatGameServer.exe", "-Port=${port.game}", "-log", "-LoggingInShippingEnabled=true"]
+
+[ready]
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 8192
+cpus = 4

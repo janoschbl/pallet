@@ -1,0 +1,41 @@
+pallet = 1
+name = "Windrose"
+store_app = 3041230
+runtime = "wine"
+draft = true
+notes = "R5/ServerDescription.json must exist before its values can be set. The egg does not pass the game port to the server, check [ports]."
+
+[source]
+steam = 4129620
+windows = true
+
+[ports]
+game = "udp"
+direct_connection = "udp"
+
+[options]
+server_name = { default = "Pallet Windrose", max = 64 }
+invite_code = { default = "server1", max = 32 }
+is_password_protected = { default = false }
+server_password = { secret = true }
+max_players = { default = 4, min = 1, max = 10 }
+server_region = { default = "", choices = ["", "SEA", "CIS", "EU"] }
+use_direct_connection = { default = false }
+
+[launch]
+run = ["./R5/Binaries/Win64/WindroseServer-Win64-Shipping.exe"]
+display = true
+log = "R5/Saved/Logs/R5.log"
+
+[[file]]
+path = "R5/ServerDescription.json"
+set = { ServerName = "${server_name}", InviteCode = "${invite_code}", IsPasswordProtected = "${is_password_protected}", Password = "${server_password}", MaxPlayerCount = "${max_players}", UserSelectedRegion = "${server_region}", UseDirectConnection = "${use_direct_connection}", DirectConnectionServerPort = "${port.direct_connection}" }
+
+[ready]
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

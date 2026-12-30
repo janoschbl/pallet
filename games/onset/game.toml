@@ -1,0 +1,40 @@
+pallet = 1
+name = "Onset"
+store_app = 1105810
+runtime = "steamrt-debian"
+draft = true
+
+[source]
+steam = 1204170
+
+[ports]
+game = "udp"
+
+[options]
+server_name = { default = "Pallet Onset", max = 64 }
+server_password = { secret = true }
+
+[launch]
+run = ["./OnsetServer", "--noinput"]
+lib = ["linux64"]
+
+[[file]]
+path = "server_config.json"
+create = '''
+{
+  "ipaddress": "0.0.0.0",
+  "port": ${port.game},
+  "servername": "${server_name}",
+  "password": "${server_password}"
+}
+'''
+set = { ipaddress = "0.0.0.0", port = "${port.game}", servername = "${server_name}", password = "${server_password}" }
+
+[ready]
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

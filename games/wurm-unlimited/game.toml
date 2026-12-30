@@ -1,0 +1,38 @@
+pallet = 1
+name = "Wurm Unlimited"
+runtime = "steamrt-debian"
+draft = true
+
+[source]
+steam = 402370
+
+[ports]
+game = "udp"
+query = "udp"
+
+[options]
+server_world = { default = "dist/Adventure", max = 128 }
+max_players = { default = 25 }
+servername = { default = "", max = 64 }
+serverpwd = { secret = true }
+epic = { default = false }
+pvp = { default = true }
+server_clean_logs_on_start = { default = true }
+
+[launch]
+run = ["./WurmServerLauncher", "ip=0.0.0.0", "externalport=${port.game}", "start=${server_world}", "maxplayers=${max_players}", "servername=${servername}", "adminpwd=${secret.admin}", "serverpassword=${serverpwd}", "epicsettings=${epic}", "queryport=${port.query}", "pvp=${pvp}"]
+lib = ["linux64"]
+
+[[file]]
+path = "LaunchConfig.ini"
+set = { CleanLogsOnStart = "${server_clean_logs_on_start}" }
+
+[ready]
+query = "query"
+timeout = 400
+
+[stop]
+console = "shutdown"
+
+[size]
+memory = 4096

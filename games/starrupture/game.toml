@@ -1,0 +1,49 @@
+pallet = 1
+name = "StarRupture"
+store_app = 1631270
+runtime = "wine"
+draft = true
+
+[source]
+steam = 3809400
+windows = true
+
+[ports]
+game = "udp"
+query = "udp"
+
+[options]
+dss_server_name = { default = "Pallet StarRupture", max = 64 }
+dss_save_interval = { default = 300 }
+dss_create_new_game = { default = true }
+dss_load_saved_game = { default = false }
+dss_save_file_name = { default = "AutoSave0.sav", max = 64 }
+
+[launch]
+run = ["./StarRupture/Binaries/Win64/StarRuptureServerEOS-Win64-Shipping.exe", "-Log", "-Port=${port.game}", "-QueryPort=${port.query}", "-RCWebControlDisable", "-RCWebInterfaceDisable"]
+display = true
+log = "StarRupture/Saved/Logs/StarRupture.log"
+
+[[file]]
+path = "DSSettings.txt"
+style = "json"
+create = '''
+{
+  "SessionName": "${dss_server_name}",
+  "SaveGameInterval": ${dss_save_interval},
+  "StartNewGame": ${dss_create_new_game},
+  "LoadSavedGame": ${dss_load_saved_game},
+  "SaveGameName": "${dss_save_file_name}"
+}
+'''
+set = { SessionName = "${dss_server_name}", SaveGameInterval = "${dss_save_interval}", StartNewGame = "${dss_create_new_game}", LoadSavedGame = "${dss_load_saved_game}", SaveGameName = "${dss_save_file_name}" }
+
+[ready]
+query = "query"
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

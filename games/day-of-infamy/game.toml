@@ -1,0 +1,29 @@
+pallet = 1
+name = "Day of Infamy"
+store_app = 447820
+runtime = "srcds"
+source = { steam = 462310 }
+ports = { game = "both" }
+
+[options]
+server_name = { default = "Pallet Day of Infamy server", max = 64 }
+max_players = { default = 32, min = 1, max = 32 }
+map = { default = "bastogne", word = true }
+scenario = { default = "offensive", word = true }
+
+[launch]
+run = ["./srcds_run", "-game", "doi", "-console", "-ip", "0.0.0.0", "-port", "${port.game}", "-strictportbind", "-nohltv", "-norestart", "+sv_lan", "0", "+maxplayers", "${max_players}", "+servercfgfile", "server.cfg", "+map", "${map} ${scenario}"]
+
+[[file]]
+path = "doi/cfg/server.cfg"
+create = '''
+hostname "${server_name|esc}"
+sv_lan 0
+log on
+'''
+
+[ready]
+query = "game"
+
+[stop]
+console = "quit"

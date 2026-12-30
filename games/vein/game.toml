@@ -1,0 +1,23 @@
+pallet = 1
+name = "VEIN"
+store_app = 1857950
+runtime = "steamrt-debian"
+source = { steam = 2131400 }
+ports = { game = "udp", query = "udp" }
+
+[launch]
+run = ["./VeinServer.sh", "-log", "-Port=${port.game}", "-QueryPort=${port.query}"]
+lib = ["Vein/Binaries/Linux", "linux64"]
+
+[[image]]
+copy = { from = ".steam/sdk64/steamclient.so", to = "Vein/Binaries/Linux/steamclient.so" }
+
+[ready]
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 8192
+cpus = 4

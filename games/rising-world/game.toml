@@ -1,0 +1,34 @@
+pallet = 1
+name = "Rising World"
+runtime = "srcds"
+draft = true
+
+[source]
+steam = 339010
+
+[ports]
+game = "udp"
+rcon = "tcp"
+
+[options]
+srv_name = { default = "Pallet Rising World", max = 40 }
+srv_pw = { secret = true }
+game_mode = { default = "Survival", choices = ["", "Survival", "Creative"] }
+world_name = { default = "myworld", max = 20 }
+rcon = { default = false }
+
+[launch]
+run = ["./RisingWorldServer.x64", "+Server_Port=${port.game}"]
+
+[[file]]
+path = "server.properties"
+set = { Server_Name = "${srv_name}", Server_Password = "${srv_pw}", Password = "${srv_pw}", World_GameMode = "${game_mode}", World_Name = "${world_name}", RCON_Enabled = "${rcon}", RCON_Password = "${secret.admin}", RCON_Port = "${port.rcon}" }
+
+[ready]
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

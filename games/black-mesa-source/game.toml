@@ -1,0 +1,32 @@
+pallet = 1
+name = "Black Mesa"
+store_app = 362890
+runtime = "srcds"
+source = { steam = 346680 }
+ports = { game = "both" }
+
+[options]
+server_name = { default = "Pallet Black Mesa", max = 64 }
+max_players = { default = 16, min = 1, max = 32 }
+map = { default = "dm_gasworks", word = true }
+
+[launch]
+run = ["./srcds_run", "-game", "bms", "-console", "-ip", "0.0.0.0", "-port", "${port.game}", "-strictportbind", "-nohltv", "-norestart", "+sv_lan", "0", "+maxplayers", "${max_players}", "+servercfgfile", "server.cfg", "+map", "${map}"]
+
+[[file]]
+path = "bin/dedicated.so"
+link = "dedicated_srv.so"
+
+[[file]]
+path = "bms/cfg/server.cfg"
+create = '''
+hostname "${server_name|esc}"
+sv_lan 0
+log on
+'''
+
+[ready]
+query = "game"
+
+[stop]
+console = "quit"

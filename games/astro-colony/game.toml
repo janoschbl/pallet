@@ -1,0 +1,33 @@
+pallet = 1
+name = "Astro Colony"
+store_app = 1614550
+runtime = "steamrt-debian"
+source = { steam = 2934900 }
+ports = { game = { proto = "udp", fixed = 7777 }, query = "udp" }
+
+[options]
+server_name = { default = "Pallet Astro Colony", max = 64 }
+max_players = { default = 8, min = 1, max = 32 }
+
+[launch]
+run = ["./AstroColony/Binaries/Linux/AstroColonyServer", "-log", "-Port=${port.game}", "-QueryPort=${port.query}", "-SteamServerName=${server_name}"]
+
+[[file]]
+path = "AstroColony/Saved/Config/LinuxServer/ServerSettings.ini"
+create = '''
+[/Script/ACFeature.EHServerSubsystem]
+ServerName=${server_name}
+ServerPassword=
+Seed=7300
+MapName=Pallet
+MaxPlayers=${max_players}
+ShouldLoadLatestSavegame=1
+AutosaveInterval=10.0
+AutosavesCount=5
+'''
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

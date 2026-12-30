@@ -1,0 +1,53 @@
+pallet = 1
+name = "Factorio"
+store_app = 427520
+runtime = "steamrt-debian"
+site = "https://factorio.com"
+
+[source]
+url = "https://factorio.com/get-download/{version}/headless/linux64"
+latest = { url = "https://factorio.com/api/latest-releases", find = '"stable":.*"headless":"([0-9.]+)"' }
+version = "2.1.28"
+sha256 = "5f207455970c4cfb9eee40c258c08122c7544a2b1f2bcf9d02bb94d901c33cbb"
+archive = "tar_xz"
+into = "factorio-stable"
+
+[ports]
+game = "udp"
+
+[options]
+server_name = { default = "Pallet Factorio server", max = 100 }
+max_players = { default = 20, min = 1, max = 500 }
+world_name = { default = "world", word = true }
+
+[launch]
+run = ["./bin/x64/factorio", "--start-server", "${root}/factorio-stable/saves/${world_name}.zip", "--server-settings", "${root}/factorio-stable/config/server-settings.json", "--port", "${port.game}"]
+dir = "factorio-stable"
+
+[[prepare]]
+run = ["./bin/x64/factorio", "--create", "${root}/factorio-stable/saves/${world_name}.zip"]
+creates = "factorio-stable/saves/${world_name}.zip"
+
+[[file]]
+path = "factorio-stable/config/server-settings.json"
+create = '''
+{
+  "name": "${server_name}",
+  "description": "",
+  "max_players": ${max_players},
+  "visibility": { "public": false, "lan": false },
+  "game_password": "",
+  "require_user_verification": false,
+  "allow_commands": "admins-only",
+  "autosave_interval": 10,
+  "autosave_slots": 5,
+  "auto_pause": true,
+  "only_admins_can_pause_the_game": true
+}
+'''
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 1536

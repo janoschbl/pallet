@@ -1,0 +1,57 @@
+pallet = 1
+name = "Terraria"
+store_app = 105600
+runtime = "steamrt-debian"
+
+[source]
+url = "https://terraria.org/api/download/pc-dedicated-server/terraria-server-{version}.zip"
+latest = { url = "https://terraria.org/api/get/dedicated-servers-names", find = 'terraria-server-([0-9]+)\.zip' }
+version = "1462"
+sha256 = "51a1f96c9f2c781cfaa28bd2467d4d11427fad3da90c3e6d21984ba6278deb80"
+archive = "zip"
+into = "terraria-server"
+
+[ports]
+game = "tcp"
+
+[options]
+motd = { default = "Pallet Terraria server", max = 100 }
+world_name = { default = "world", word = true }
+max_players = { default = 8, min = 1, max = 255 }
+difficulty = { default = 0, min = 0, max = 3 }
+world_size = { default = 1, min = 1, max = 3 }
+
+[launch]
+run = ["./TerrariaServer.bin.x86_64", "-config", "${root}/data/terraria/serverconfig.txt"]
+dir = "terraria-server"
+
+[[image]]
+move = { from = "terraria-server", to = ".terraria-zip" }
+
+[[image]]
+move = { from = ".terraria-zip/Linux", to = "terraria-server" }
+
+[[image]]
+remove = { path = ".terraria-zip" }
+
+[[image]]
+chmod = { path = "terraria-server/TerrariaServer.bin.x86_64", mode = "755" }
+
+[[file]]
+path = "data/terraria/worlds/.keep"
+create = "x"
+
+[[file]]
+path = "data/terraria/serverconfig.txt"
+create = '''
+password=
+secure=1
+upnp=0
+'''
+set = { world = "${root}/data/terraria/worlds/${world_name}.wld", worldpath = "${root}/data/terraria/worlds", autocreate = "${world_size}", worldname = "${world_name}", difficulty = "${difficulty}", maxplayers = "${max_players}", port = "${port.game}", motd = "${motd}", banlist = "${root}/data/terraria/banlist.txt" }
+
+[ready]
+timeout = 300
+
+[stop]
+console = "exit"

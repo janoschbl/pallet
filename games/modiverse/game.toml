@@ -1,0 +1,30 @@
+pallet = 1
+name = "Modiverse"
+store_app = 1281150
+runtime = "steamrt-debian"
+draft = true
+
+[source]
+steam = 1549820
+
+[ports]
+game = "udp"
+query = "udp"
+
+[options]
+hostname = { default = "Pallet Modiverse", max = 32 }
+max_players = { default = 128, min = 2, max = 128 }
+
+[launch]
+run = ["./KJMod/Binaries/Linux/KJModServer", "-port=${port.game}", "-queryport=${port.query}", "-SteamServerName=${hostname}", "-KJModBaseUGCFolder=ServerData", "-DoNotRestartOnEmpty", "-InitUGCs", "-maxplayers=${max_players}"]
+lib = ["linux64"]
+
+[ready]
+query = "query"
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

@@ -1,0 +1,33 @@
+pallet = 1
+name = "Plains of Pain"
+store_app = 2218970
+runtime = "steamrt-debian"
+draft = true
+
+[source]
+steam = 2227360
+
+[ports]
+game = "udp"
+query = "udp"
+
+[options]
+server_name = { default = "Pallet Plains of Pain", max = 64 }
+max_players = { default = 10, min = 1, max = 200 }
+difficulty = { default = 1 }
+world_size = { default = 21 }
+server_password = { secret = true }
+
+[launch]
+run = ["./PlainsOfPain.x86_64", "-nographics", "-batchmode", "-ignorecompilererror", "-servername", "${server_name}", "-maxPlayers", "${max_players}", "-port", "${port.game}", "-queryPort", "${port.query}", "-difficulty", "${difficulty}", "-worldSize", "${world_size}", "-cc", "-password", "${server_password}"]
+lib = ["linux64"]
+
+[ready]
+query = "query"
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

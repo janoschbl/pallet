@@ -1,0 +1,30 @@
+pallet = 1
+name = "Colony Survival"
+store_app = 366090
+runtime = "steamrt-debian"
+draft = true
+
+[source]
+steam = 748090
+
+[ports]
+game = "udp"
+steam = "udp"
+
+[options]
+world_name = { default = "world", max = 32 }
+server_name = { default = "Pallet Colony Survival", max = 32 }
+max_players = { default = 10, min = 1, max = 64 }
+
+[launch]
+run = ["./colonyserver.x86_64", "-batchmode", "-nographics", "+server.world", "${world_name}", "+server.networktype", "SteamOnline", "+server.name", "${server_name}", "+server.maxplayers", "${max_players}", "+server.gameport", "${port.game}", "+server.ip", "0.0.0.0", "+server.steamport", "${port.steam}"]
+lib = ["linux64"]
+
+[ready]
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

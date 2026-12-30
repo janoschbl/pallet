@@ -1,0 +1,27 @@
+pallet = 1
+name = "Left 4 Dead"
+store_app = 500
+runtime = "srcds"
+draft = true
+
+[source]
+steam = 222840
+
+[ports]
+game = "both"
+
+[options]
+srcds_map = { default = "l4d_hospital01_apartment", max = 40 }
+
+[launch]
+run = ["./srcds_run", "-game", "left4dead", "-console", "-port", "${port.game}", "+map", "${srcds_map}", "+ip", "0.0.0.0", "-strictportbind", "-norestart"]
+
+[ready]
+query = "game"
+timeout = 400
+
+[stop]
+console = "quit"
+
+[size]
+memory = 4096

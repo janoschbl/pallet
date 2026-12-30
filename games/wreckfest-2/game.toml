@@ -1,0 +1,25 @@
+pallet = 1
+name = "Wreckfest 2"
+store_app = 1203190
+runtime = "wine"
+source = { steam = 3519390, windows = true }
+ports = { game = "udp" }
+
+[launch]
+run = ["./Wreckfest2.exe", "--server", "--save-dir=${win:wf2-state}\\"]
+display = true
+env = { SteamAppId = "1203190" }
+
+[[image]]
+write = { path = "steam_appid.txt", content = "1203190\n" }
+
+[[prepare]]
+run = ["./Wreckfest2.exe", "--server", "--save-dir=${win:wf2-state}\\"]
+creates = "wf2-state/server_config.scnf"
+
+[stop]
+console = "shutdown"
+
+[size]
+memory = 4096
+snapshot = true

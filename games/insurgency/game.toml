@@ -1,0 +1,28 @@
+pallet = 1
+name = "Insurgency"
+store_app = 222880
+runtime = "srcds"
+source = { steam = 237410 }
+ports = { game = "both" }
+
+[options]
+server_name = { default = "Pallet Insurgency server", max = 64 }
+max_players = { default = 20, min = 1, max = 32 }
+map = { default = "ministry", word = true }
+
+[launch]
+run = ["./srcds_run", "-game", "insurgency", "-console", "-ip", "0.0.0.0", "-port", "${port.game}", "-strictportbind", "-nohltv", "-norestart", "+sv_lan", "0", "+maxplayers", "${max_players}", "+servercfgfile", "server.cfg", "+map", "${map}"]
+
+[[file]]
+path = "insurgency/cfg/server.cfg"
+create = '''
+hostname "${server_name|esc}"
+sv_lan 0
+log on
+'''
+
+[ready]
+query = "game"
+
+[stop]
+console = "quit"

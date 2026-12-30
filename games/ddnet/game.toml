@@ -1,0 +1,35 @@
+pallet = 1
+name = "DDNet"
+store_app = 412220
+runtime = "steamrt-debian"
+draft = true
+
+[source]
+steam = 412220
+
+[ports]
+game = "udp"
+
+[options]
+server_name = { default = "Pallet DDNet", max = 64 }
+server_map = { default = "Sunny Side Up", max = 64 }
+public_server = { default = 0, min = 0, max = 1 }
+max_players = { default = 64, min = 1 }
+
+[launch]
+run = ["./ddnet/DDNet-Server"]
+lib = ["linux64"]
+
+[[file]]
+path = "ddnet/data/autoexec_server.cfg"
+style = "key value"
+set = { sv_name = '"${server_name}"', sv_map = '"${server_map}"', sv_register = "${public_server}", sv_max_clients = "${max_players}" }
+
+[ready]
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

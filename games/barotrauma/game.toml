@@ -1,0 +1,18 @@
+pallet = 1
+name = "Barotrauma"
+store_app = 602960
+runtime = "steamrt-debian"
+source = { steam = 1026340 }
+ports = { game = "udp", query = { proto = "udp", offset = 1 } }
+
+[options]
+server_name = { default = "Pallet Barotrauma server", max = 64 }
+max_players = { default = 10, min = 1, max = 32 }
+public = { default = false }
+
+[launch]
+run = ["./DedicatedServer", "-name", "${server_name}", "-port", "${port.game}", "-queryport", "${port.query}", "-public", "${public}", "-password", "${secret.player}", "-maxplayers", "${max_players}"]
+tty = true
+
+[stop]
+console = "quit"

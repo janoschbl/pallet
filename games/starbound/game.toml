@@ -1,0 +1,35 @@
+pallet = 1
+name = "Starbound"
+store_app = 211820
+runtime = "steamrt-debian"
+needs = "steam-account"
+source = { steam = 533830 }
+ports = { game = "tcp" }
+
+[options]
+server_name = { default = "Pallet Starbound server", max = 64 }
+max_players = { default = 8, min = 1, max = 32 }
+
+[launch]
+run = ["./starbound_server"]
+dir = "linux"
+lib = ["linux"]
+
+[[file]]
+path = "storage/starbound_server.config"
+style = "json"
+create = '''
+{
+  "allowAdminCommands": false,
+  "allowAnonymousConnections": true,
+  "anonymousConnectionsAreAdmin": false,
+  "gameServerPort": ${port.game},
+  "maxPlayers": ${max_players},
+  "serverName": "${server_name}",
+  "serverUsers": {}
+}
+'''
+set = { gameServerPort = "${port.game}" }
+
+[stop]
+signal = "INT"

@@ -1,0 +1,23 @@
+pallet = 1
+name = "Killing Floor 2"
+store_app = 232090
+runtime = "steamrt-debian"
+source = { steam = 232130 }
+ports = { game = { proto = "udp", fixed = 7777 }, query = { proto = "udp", fixed = 27015 }, steam = { proto = "udp", fixed = 20560 } }
+
+[options]
+difficulty = { default = 0, min = 0, max = 5 }
+
+[launch]
+run = ["./Binaries/Win64/KFGameSteamServer.bin.x86_64", "kf-bioticslab?Port=${port.game}?QueryPort=${port.query}?Difficulty=${difficulty}", "-log"]
+
+[ready]
+query = "query"
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096
+disk = 40
+snapshot = true

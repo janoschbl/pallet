@@ -1,0 +1,39 @@
+pallet = 1
+name = "Risk of Rain 2"
+store_app = 632360
+runtime = "wine"
+draft = true
+
+[source]
+steam = 1180760
+windows = true
+
+[ports]
+game = "udp"
+query = "udp"
+steam = "udp"
+
+[options]
+password = { secret = true }
+advertise = { default = 1, min = 0, max = 1 }
+hostname = { default = "Pallet Risk of Rain 2", max = 40 }
+players = { default = 4 }
+
+[launch]
+run = ["./Risk of Rain 2.exe"]
+display = true
+
+[[file]]
+path = "Risk of Rain 2_Data/Config/server.cfg"
+style = "key value"
+set = { sv_password = '"${password}";', steam_server_heartbeat_enabled = "${advertise};", sv_hostname = '"${hostname}";', sv_port = "${port.game};", steam_server_query_port = "${port.query};", steam_server_steam_port = "${port.steam};", sv_maxplayers = "${players};", host = "" }
+
+[ready]
+query = "query"
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

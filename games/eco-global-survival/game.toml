@@ -1,0 +1,30 @@
+pallet = 1
+name = "Eco"
+store_app = 382310
+runtime = "dotnet-steamcmd"
+source = { steam = 739590 }
+ports = { game = "udp", web = "tcp" }
+
+[options]
+server_name = { default = "Pallet Eco", max = 50 }
+
+[launch]
+run = ["./EcoServer", "-offline"]
+env = { DOTNET_BUNDLE_EXTRACT_BASE_DIR = "${root}/data/dotnet-bundle" }
+
+[[file]]
+path = "Configs/Network.eco"
+copy = "Configs/Network.eco.template"
+set = { IPAddress = "0.0.0.0", GameServerPort = "${port.game}", WebServerPort = "${port.web}", PublicServer = false, UPnPEnabled = false, Name = "${server_name}" }
+
+[ready]
+port = "web"
+timeout = 600
+
+[stop]
+signal = "TERM"
+timeout = 90
+
+[size]
+memory = 6144
+cpus = 4

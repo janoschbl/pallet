@@ -1,0 +1,64 @@
+pallet = 1
+name = "Sons of the Forest"
+store_app = 1326470
+runtime = "wine"
+source = { steam = 2465200, windows = true }
+ports = { game = "udp", query = "udp", blob_sync = "udp" }
+
+[options]
+server_name = { default = "Pallet Sons of the Forest", max = 64 }
+max_players = { default = 8, min = 1, max = 8 }
+
+[launch]
+run = ["./SonsOfTheForestDS.exe", "-userdatapath", "${win:data/sons-of-the-forest}", "-dedicatedserver.IpAddress", "0.0.0.0", "-dedicatedserver.GamePort", "${port.game}", "-dedicatedserver.QueryPort", "${port.query}", "-dedicatedserver.BlobSyncPort", "${port.blob_sync}", "-verboseLogging"]
+display = true
+env = { SteamAppId = "1326470", SteamGameId = "1326470" }
+
+[[image]]
+write = { path = "steam_appid.txt", content = "1326470\n" }
+
+[[file]]
+path = "data/sons-of-the-forest/ownerswhitelist.txt"
+create = "# one Steam ID per line"
+
+[[file]]
+path = "data/sons-of-the-forest/dedicatedserver.cfg"
+style = "json"
+create = '''
+{
+  "IpAddress": "0.0.0.0",
+  "GamePort": ${port.game},
+  "QueryPort": ${port.query},
+  "BlobSyncPort": ${port.blob_sync},
+  "ServerName": "${server_name}",
+  "MaxPlayers": ${max_players},
+  "Password": "${secret.player}",
+  "LanOnly": false,
+  "SaveSlot": 1,
+  "SaveMode": "Continue",
+  "GameMode": "Normal",
+  "SaveInterval": 600,
+  "IdleDayCycleSpeed": 0.0,
+  "IdleTargetFramerate": 5,
+  "ActiveTargetFramerate": 60,
+  "LogFilesEnabled": true,
+  "TimestampLogFilenames": true,
+  "TimestampLogEntries": true,
+  "SkipNetworkAccessibilityTest": true,
+  "GameSettings": {},
+  "CustomGameModeSettings": {}
+}
+'''
+set = { GamePort = "${port.game}", QueryPort = "${port.query}", BlobSyncPort = "${port.blob_sync}", ServerName = "${server_name}", MaxPlayers = "${max_players}", Password = "${secret.player}" }
+
+[ready]
+query = "query"
+timeout = 600
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 8192
+cpus = 4
+snapshot = true

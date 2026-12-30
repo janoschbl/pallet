@@ -1,0 +1,46 @@
+pallet = 1
+name = "Skyrim Together Reborn"
+store_app = 489830
+runtime = "steamrt-debian"
+notes = "Exits with code 139 after /quit. That is the publisher's build, the world is saved by then."
+
+[source]
+url = "https://registry-1.docker.io/v2/tiltedphoques/st-reborn-server/blobs/sha256:f86a62c496b4f471986bfa29ca59aaa965699cc539065c77728c75f841b40256"
+version = "1.8.0"
+sha256 = "f86a62c496b4f471986bfa29ca59aaa965699cc539065c77728c75f841b40256"
+archive = "oci_layer_tar_gz"
+into = "skyrim-together-reborn"
+
+[ports]
+game = "udp"
+
+[options]
+server_name = { default = "Pallet Skyrim Together", max = 64 }
+max_players = { default = 8, min = 1, max = 64 }
+
+[launch]
+run = ["./SkyrimTogetherServer"]
+dir = "skyrim-together-reborn"
+lib = ["skyrim-together-reborn"]
+
+[[file]]
+path = "skyrim-together-reborn/config/STServer.ini"
+create = '''
+
+[general]
+bConsole=true
+sLogLevel=info
+
+[GameServer]
+sPassword=
+sAdminPassword=
+bPremiumMode=true
+
+[LiveServices]
+bAnnounceServer=false
+'''
+section = "GameServer"
+set = { sServerName = "${server_name}", uMaxPlayerCount = "${max_players}", uPort = "${port.game}" }
+
+[stop]
+console = "/quit"

@@ -1,0 +1,21 @@
+pallet = 1
+name = "SCP: 5K"
+store_app = 1745800
+runtime = "steamrt-debian"
+source = { steam = 884110 }
+ports = { game = "udp", query = "udp" }
+
+[options]
+server_name = { default = "Pallet SCP 5K", max = 64 }
+
+[launch]
+run = ["./LinuxServer/PandemicServer.sh", "M_ServerDefault", "-ServerName=${server_name}", "-SteamServerName=${server_name}", "-maprotation=Area12", "-port=${port.game}", "-queryport=${port.query}", "-ConfigFileName=ServerConfig.ini", "-force_steamclient_link", "-noasyncloadingthread", "-useperfthreads", "-log"]
+
+[ready]
+timeout = 300
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 6144

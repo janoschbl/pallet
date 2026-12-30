@@ -1,0 +1,25 @@
+pallet = 1
+name = "7 Days to Die"
+store_app = 251570
+runtime = "steamrt-debian"
+source = { steam = 294420 }
+ports = { game = "both", telnet = "tcp" }
+
+[options]
+max_players = { default = 8, min = 1, max = 64 }
+difficulty = { default = 2, min = 0, max = 5 }
+
+[launch]
+run = ["./7DaysToDieServer.x86_64", "-configfile=serverconfig.xml", "-quit", "-batchmode", "-nographics", "-dedicated", "-ServerPort=${port.game}", "-ServerMaxPlayerCount=${max_players}", "-GameDifficulty=${difficulty}", "-ControlPanelEnabled=false", "-TelnetEnabled=true", "-TelnetPort=${port.telnet}", "-TelnetPassword=${secret.admin}", "-logfile", "-"]
+
+[ready]
+query = "game"
+timeout = 300
+
+[stop]
+tcp = ["${secret.admin}", "shutdown"]
+port = "telnet"
+
+[size]
+memory = 6144
+snapshot = true

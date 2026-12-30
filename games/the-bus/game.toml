@@ -1,0 +1,44 @@
+pallet = 1
+name = "The Bus"
+store_app = 491540
+runtime = "steamrt-debian"
+draft = true
+
+[source]
+steam = 507320
+
+[ports]
+game = "udp"
+
+[options]
+server_name = { default = "Pallet The Bus", max = 64 }
+server_password = { secret = true }
+server_list = { default = 0, min = 0, max = 1 }
+max_players = { default = 20 }
+
+[launch]
+run = ["./TheBus/Binaries/Linux/TheBusServer_Linux", "-log", "-newconsole", "-useperfthreads", "-port=${port.game}"]
+lib = ["linux64"]
+
+[[file]]
+path = "TheBus/Settings/ServerSettings.cfg"
+style = "json"
+create = '''
+{
+  "serverName": "${server_name}",
+  "serverPassword": "${server_password}",
+  "adminPassword": "${secret.admin}",
+  "listServerAsPublic": ${server_list},
+  "maxPlayerCount": ${max_players}
+}
+'''
+set = { serverName = "${server_name}", serverPassword = "${server_password}", adminPassword = "${secret.admin}", listServerAsPublic = "${server_list}", maxPlayerCount = "${max_players}" }
+
+[ready]
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

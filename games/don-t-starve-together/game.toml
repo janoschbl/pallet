@@ -1,0 +1,77 @@
+pallet = 1
+name = "Don't Starve Together"
+store_app = 322330
+runtime = "steamrt-debian"
+needs = "token"
+notes = "Every server needs a cluster token from https://accounts.klei.com."
+source = { steam = 343050 }
+ports = { game = "udp", caves = "udp" }
+
+[options]
+cluster_token = { required = true, secret = true, label = "Klei cluster token" }
+server_name = { default = "Pallet Don't Starve Together", max = 64 }
+max_players = { default = 6, min = 1, max = 64 }
+
+[launch]
+run = ["./dontstarve_dedicated_server_nullrenderer_x64", "-persistent_storage_root", "${root}/data", "-conf_dir", "klei", "-cluster", "Cluster_1", "-shard", "Master", "-port", "${port.game}"]
+with = [["./dontstarve_dedicated_server_nullrenderer_x64", "-persistent_storage_root", "${root}/data", "-conf_dir", "klei", "-cluster", "Cluster_1", "-shard", "Caves", "-port", "${port.caves}"]]
+dir = "bin64"
+lib = ["bin64", "linux64"]
+
+[[file]]
+path = "data/klei/Cluster_1/cluster_token.txt"
+write = "${cluster_token}"
+
+[[file]]
+path = "data/klei/Cluster_1/cluster.ini"
+create = '''
+[GAMEPLAY]
+game_mode = survival
+max_players = ${max_players}
+pvp = false
+pause_when_empty = true
+
+[NETWORK]
+cluster_name = ${server_name}
+cluster_intention = cooperative
+cluster_password =
+
+[MISC]
+console_enabled = true
+max_snapshots = 6
+
+[SHARD]
+shard_enabled = true
+bind_ip = 127.0.0.1
+master_ip = 127.0.0.1
+master_port = 10888
+cluster_key = ${random}
+'''
+
+[[file]]
+path = "data/klei/Cluster_1/Master/server.ini"
+create = '''
+[SHARD]
+is_master = true
+'''
+
+[[file]]
+path = "data/klei/Cluster_1/Caves/server.ini"
+create = '''
+[SHARD]
+is_master = false
+name = Caves
+
+[STEAM]
+master_server_port = 27017
+authentication_port = 8767
+'''
+
+[[file]]
+path = "data/klei/Cluster_1/Caves/worldgenoverride.lua"
+create = '''
+return { override_enabled = true, preset = "DST_CAVE" }
+'''
+
+[stop]
+signal = "INT"

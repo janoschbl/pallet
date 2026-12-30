@@ -1,0 +1,24 @@
+pallet = 1
+name = "Solace Crafting"
+store_app = 670260
+runtime = "srcds"
+draft = true
+notes = "The egg does not pass the game port to the server, check [ports]."
+
+[source]
+steam = 1086950
+
+[ports]
+game = "udp"
+
+[launch]
+run = ["./Solace Crafting.x86_64"]
+
+[ready]
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

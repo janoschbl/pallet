@@ -1,0 +1,25 @@
+pallet = 1
+name = "Valheim"
+store_app = 892970
+runtime = "steamrt-debian"
+source = { steam = 896660, branches = ["public", "public-test"] }
+ports = { game = "udp", query = { proto = "udp", offset = 1 } }
+
+[options]
+server_name = { default = "Pallet Valheim server", max = 64 }
+world_name = { default = "pallet", word = true }
+public = { default = 1, min = 0, max = 1 }
+
+[launch]
+run = ["./valheim_server.x86_64", "-name", "${server_name}", "-port", "${port.game}", "-world", "${world_name}", "-password", "${secret.player}", "-savedir", "${root}/data/valheim", "-public", "${public}"]
+lib = ["linux64"]
+env = { SteamAppId = "892970" }
+
+[ready]
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

@@ -1,0 +1,33 @@
+pallet = 1
+name = "Minecraft: Java Edition"
+runtime = "java-25"
+site = "https://www.minecraft.net"
+notes = "The branch picks type and version: paper-1.21.1, forge-1.20.1, vanilla-1.8.9 and about 1,200 more. The matching Java comes with it."
+source = { minecraft = "paper-1.21.11" }
+ports = { game = "tcp" }
+
+[terms]
+url = "https://aka.ms/MinecraftEULA"
+label = "Minecraft EULA"
+
+[options]
+motd = { default = "Pallet Minecraft server", max = 100 }
+max_players = { default = 20, min = 1, max = 1000 }
+
+[launch]
+run = ["java", "-Xms128M", "-Xmx${heap}M", "-jar", "server.jar", "nogui"]
+dir = "minecraft-java"
+
+[[file]]
+path = "minecraft-java/eula.txt"
+write = "eula=true"
+
+[[file]]
+path = "minecraft-java/server.properties"
+set = { server-ip = "", server-port = "${port.game}", max-players = "${max_players}", motd = "${motd}" }
+
+[ready]
+timeout = 300
+
+[stop]
+console = "stop"

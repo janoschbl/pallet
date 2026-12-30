@@ -1,0 +1,32 @@
+pallet = 1
+name = "GROUND BRANCH"
+store_app = 16900
+runtime = "wine"
+notes = "Opens only Steam sockets. Ready means the query port is open, which happens about 3 s after launch."
+source = { steam = 476400, windows = true }
+ports = { game = "udp", query = "udp" }
+
+[options]
+server_name = { default = "Pallet Ground Branch", max = 64 }
+max_players = { default = 16, min = 1, max = 32 }
+
+[launch]
+run = ["./GroundBranch/Binaries/Win64/GroundBranchServer-Win64-Shipping.exe", "MultiHome=0.0.0.0", "Port=${port.game}", "QueryPort=${port.query}", "-nohomedir", "-stdout", "-FullStdOutLogOutput", "-log"]
+
+[[file]]
+path = "GroundBranch/ServerConfig/Server.ini"
+create = '''
+[/Script/RBZooKeeper.ZKServer]
+ServerName=${server_name}
+MaxPlayers=${max_players}
+'''
+
+[ready]
+port = "query"
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 6144
+snapshot = true

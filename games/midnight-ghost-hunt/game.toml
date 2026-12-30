@@ -1,0 +1,37 @@
+pallet = 1
+name = "Midnight Ghost Hunt"
+store_app = 915810
+runtime = "wine"
+draft = true
+
+[source]
+steam = 1118810
+windows = true
+
+[ports]
+game = "udp"
+query = "udp"
+beacon = "udp"
+
+[options]
+map = { default = "Asylum", max = 64 }
+game_name = { default = "Dedicated_Server_01", max = 64 }
+game_mode = { default = "4v4 Hunt", max = 64 }
+region = { default = "Eastern Europe", max = 64 }
+b_difficulty = { default = "Auto", max = 64 }
+password = { secret = true }
+
+[launch]
+run = ["./MidnightGhostHunt/Binaries/Win64/MidnightGhostHuntServer-Win64-Shipping.exe", "-server", "-log", "-port=${port.game}", "-queryport=${port.query}", "-BeaconPort=${port.beacon}", "-multihome=0.0.0.0", "-Map=${map}", "-Gamename=${game_name}", "-Gamemode=${game_mode}", "-Region=${region}", "-BotDifficulty=${b_difficulty}", "-password=${password}"]
+display = true
+log = "MidnightGhostHunt/Saved/Logs/MidnightGhostHunt.log"
+
+[ready]
+query = "query"
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

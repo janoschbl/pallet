@@ -1,0 +1,33 @@
+pallet = 1
+name = "Longvinter"
+store_app = 1635450
+runtime = "steamrt-debian"
+source = { steam = 1639880 }
+ports = { game = "udp", listing = { proto = "both", fixed = 27016 } }
+
+[options]
+server_name = { default = "Pallet Longvinter server", max = 64 }
+max_players = { default = 32, min = 1, max = 64 }
+
+[launch]
+run = ["./LongvinterServer.sh", "-port=${port.game}"]
+
+[[file]]
+path = "Longvinter/Saved/Config/LinuxServer/Game.ini"
+create = '''
+[/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C]
+ServerName=${server_name}
+ServerMOTD=Welcome to Longvinter Island!
+MaxPlayers=${max_players}
+Password=
+
+[/Game/Blueprints/Server/GM_Longvinter.GM_Longvinter_C]
+PVP=true
+SaveBackups=true
+'''
+
+[ready]
+timeout = 300
+
+[stop]
+signal = "TERM"

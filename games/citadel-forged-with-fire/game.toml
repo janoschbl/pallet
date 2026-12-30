@@ -1,0 +1,40 @@
+pallet = 1
+name = "Citadel: Forged with Fire"
+store_app = 487120
+runtime = "srcds"
+source = { steam = 489650 }
+ports = { game = "udp", query = "udp" }
+
+[options]
+server_name = { default = "Pallet Citadel", max = 64 }
+max_players = { default = 20, min = 1, max = 100 }
+
+[launch]
+run = ["./CitadelServer.sh", "-port=${port.game}", "-queryport=${port.query}"]
+
+[[image]]
+copy = { from = "linux64/steamclient.so", to = "Citadel/Plugins/UWorks/Source/ThirdParty/Linux/steamclient.so" }
+
+[[file]]
+path = "Config/Game.ini"
+create = '''
+[UWorks]
+ConnectionPort=${port.game}
+QueryPort=${port.query}
+
+[/Script/Citadel.CitadelGameInstance]
+WorldCreationSettings=(ServerName="${server_name|esc}",Password="",ServerType=PVE,PlayerLimit=${max_players},bPrivate=true)
+'''
+section = "UWorks"
+set = { ConnectionPort = "${port.game}", QueryPort = "${port.query}" }
+
+[[file]]
+path = "Citadel/Saved/Config/LinuxServer"
+link = "../../../Config"
+
+[[file]]
+path = "Engine/Saved/Config/LinuxServer"
+link = "../../../Config"
+
+[stop]
+signal = "TERM"

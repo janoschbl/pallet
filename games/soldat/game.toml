@@ -1,0 +1,34 @@
+pallet = 1
+name = "Soldat"
+store_app = 638490
+runtime = "steamrt-debian"
+draft = true
+
+[source]
+steam = 638500
+
+[ports]
+game = "udp"
+
+[options]
+max_players = { default = 10, min = 1, max = 20 }
+srv_pwd = { secret = true }
+srv_name = { default = "Pallet Soldat", max = 100 }
+
+[launch]
+run = ["./soldatserver"]
+lib = ["linux64"]
+
+[[file]]
+path = "soldat.ini"
+section = "NETWORK"
+set = { Port = "${port.game}", Max_Players = "${max_players}", Game_Password = "${srv_pwd}", Admin_Password = "${secret.admin}", Server_Name = "${srv_name}" }
+
+[ready]
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

@@ -1,0 +1,30 @@
+pallet = 1
+name = "Squad"
+store_app = 393380
+runtime = "steamrt-debian"
+source = { steam = 403240 }
+ports = { game = "udp", raw = { proto = "udp", offset = 1 }, query = "both", query2 = "both", beacon = "both" }
+
+[options]
+server_name = { default = "Pallet Squad", max = 80 }
+max_players = { default = 80, min = 1, max = 100 }
+
+[launch]
+run = ["./SquadGame/Binaries/Linux/SquadGameServer", "SquadGame", "Port=${port.game}", "QueryPort=${port.query}", "beaconport=${port.beacon}", "FIXEDMAXPLAYERS=${max_players}", "RANDOM=NONE", "-log"]
+lib = ["linux64", "SquadGame/Binaries/Linux"]
+
+[[file]]
+path = "SquadGame/ServerConfig/Server.cfg"
+set = { ServerName = '"${server_name|esc}"', MaxPlayers = "${max_players}", IsLANMatch = "false", ShouldAdvertise = "true", ServerPassword = "" }
+
+[ready]
+log = "\\(Engine Initialization\\) Total time"
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 8192
+cpus = 4
+snapshot = true

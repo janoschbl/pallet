@@ -1,0 +1,45 @@
+pallet = 1
+name = "Craftopia"
+store_app = 1307550
+runtime = "steamrt-debian"
+source = { steam = 1670340 }
+ports = { game = "udp" }
+
+[options]
+world_name = { default = "PalletWorld", word = true }
+max_players = { default = 8, min = 1, max = 64 }
+
+[launch]
+run = ["./Craftopia.x86_64"]
+
+[[file]]
+path = "ServerSetting.ini"
+create = '''
+[GameWorld]
+name=${world_name}
+difficulty=1
+gameMode=1
+
+[Host]
+isUseSteamLobby=1
+port=${port.game}
+maxPlayerNumber=${max_players}
+usePassword=0
+serverPassword=
+
+[Save]
+autoSaveSec=300
+savePath=${root}/DedicatedServerSave/
+'''
+section = "Host"
+set = { port = "${port.game}" }
+
+[[file]]
+path = "DedicatedServerSave/.keep"
+create = "x"
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

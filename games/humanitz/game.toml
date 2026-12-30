@@ -1,0 +1,27 @@
+pallet = 1
+name = "HumanitZ"
+store_app = 1766060
+runtime = "steamrt-debian"
+source = { steam = 2728330 }
+ports = { game = "udp", query = "udp", rcon = "tcp" }
+
+[options]
+server_name = { default = "Pallet HumanitZ", max = 64 }
+max_players = { default = 16, min = 1, max = 100 }
+
+[launch]
+run = ["./HumanitZServer.sh", "-log", "-port=${port.game}", "-queryport=${port.query}", "-steamservername=${server_name}"]
+
+[[file]]
+path = "HumanitZServer/GameServerSettings.ini"
+copy = "HumanitZServer/REF_GameServerSettings.ini"
+set = { ServerName = '"${server_name|esc}"', MaxPlayers = "${max_players}", RCONEnabled = "true", RConPort = "${port.rcon}", RCONPass = '"${secret.admin}"' }
+
+[ready]
+timeout = 300
+
+[stop]
+rcon = "shutdown"
+
+[size]
+memory = 6144

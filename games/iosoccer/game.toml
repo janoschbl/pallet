@@ -1,0 +1,31 @@
+pallet = 1
+name = "IOSoccer"
+store_app = 673560
+runtime = "srcds"
+draft = true
+
+[source]
+steam = 673990
+
+[ports]
+game = "both"
+rcon = "tcp"
+
+[options]
+slots = { default = 32 }
+max_fps = { default = 500 }
+tickrate = { default = 100 }
+map = { default = "8v8_vienna", max = 32 }
+
+[launch]
+run = ["./srcds_run", "-console", "-game", "iosoccer", "-condebug", "-port", "${port.game}", "+maxplayers", "${slots}", "+fps_max", "${max_fps}", "-tickrate", "${tickrate}", "+map", "${map}", "${port.rcon}", "+ip", "0.0.0.0"]
+
+[ready]
+query = "game"
+timeout = 400
+
+[stop]
+console = "quit"
+
+[size]
+memory = 4096

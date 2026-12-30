@@ -1,0 +1,28 @@
+pallet = 1
+name = "Half-Life 2: Deathmatch"
+store_app = 320
+runtime = "srcds"
+source = { steam = 232370 }
+ports = { game = "both" }
+
+[options]
+server_name = { default = "Pallet Half-Life 2 Deathmatch", max = 64 }
+max_players = { default = 16, min = 1, max = 32 }
+map = { default = "dm_lockdown", word = true }
+
+[launch]
+run = ["./srcds_run", "-game", "hl2mp", "-console", "-ip", "0.0.0.0", "-port", "${port.game}", "-strictportbind", "-nohltv", "-norestart", "+sv_lan", "0", "+maxplayers", "${max_players}", "+servercfgfile", "server.cfg", "+map", "${map}"]
+
+[[file]]
+path = "hl2mp/cfg/server.cfg"
+create = '''
+hostname "${server_name|esc}"
+sv_lan 0
+log on
+'''
+
+[ready]
+query = "game"
+
+[stop]
+console = "quit"

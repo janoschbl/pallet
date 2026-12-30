@@ -1,0 +1,29 @@
+pallet = 1
+name = "Avorion"
+store_app = 445220
+runtime = "steamrt-debian"
+source = { steam = 565060 }
+ports = { game = "both", query = { proto = "udp", offset = 1 }, steam_query = { proto = "udp", offset = 2 }, steam_master = { proto = "udp", offset = 3 } }
+
+[options]
+server_name = { default = "Pallet Avorion server", max = 64 }
+galaxy = { default = "pallet", word = true }
+listed = { default = false }
+vac = { default = false }
+
+[launch]
+run = ["./bin/AvorionServer", "--galaxy-name", "${galaxy}", "--datapath", "${root}/data/avorion", "--server-name", "${server_name}", "--port", "${port.game}", "--query-port", "${port.query}", "--steam-query-port", "${port.steam_query}", "--steam-master-port", "${port.steam_master}", "--multiplayer", "true", "--listed", "${listed}", "--vac-secure", "${vac}", "--use-steam-networking", "true", "--send-crash-reports", "false"]
+lib = ["linux64"]
+
+[[file]]
+path = "data/avorion/.keep"
+create = "x"
+
+# With Steam networking the game port stays closed, only the query port opens.
+[ready]
+port = "query"
+timeout = 300
+
+[stop]
+console = "/stop"
+save = "/save"

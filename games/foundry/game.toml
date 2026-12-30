@@ -1,0 +1,42 @@
+pallet = 1
+name = "FOUNDRY"
+store_app = 983870
+runtime = "wine"
+draft = true
+
+[source]
+steam = 2915550
+windows = true
+
+[ports]
+game = "udp"
+query = "udp"
+
+[options]
+server_name = { default = "Pallet FOUNDRY", max = 40 }
+srv_pw = { secret = true }
+world_name = { default = "MyFoundry", max = 20 }
+max_players = { default = 32 }
+pause_server = { default = true }
+autosave_interval = { default = 300 }
+public_server = { default = true }
+save_path = { default = "/home/container/serverfiles", max = 64 }
+map_seed = { default = 42938743982 }
+
+[launch]
+run = ["./FoundryDedicatedServer.exe", "-log"]
+display = true
+
+[[file]]
+path = "App.cfg"
+set = { server_name = "${server_name}", server_password = "${srv_pw}", server_world_name = "${world_name}", server_max_players = "${max_players}", server_port = "${port.game}", server_query_port = "${port.query}", pause_server_when_empty = "${pause_server}", autosave_interval = "${autosave_interval}", server_is_public = "${public_server}", server_persistent_data_override_folder = "${save_path}", map_seed = "${map_seed}" }
+
+[ready]
+query = "query"
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

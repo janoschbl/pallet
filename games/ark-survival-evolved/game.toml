@@ -1,0 +1,31 @@
+pallet = 1
+name = "ARK: Survival Evolved"
+store_app = 346110
+runtime = "steamrt-debian"
+source = { steam = 376030 }
+ports = { game = "udp", query = "udp", rcon = "tcp" }
+
+[options]
+map = { default = "TheIsland", word = true }
+session_name = { default = "Pallet ARK server", max = 128 }
+max_players = { default = 20, min = 1, max = 200 }
+
+[launch]
+run = ["./ShooterGame/Binaries/Linux/ShooterGameServer", "${map}?listen?SessionName=${session_name}?ServerAdminPassword=${secret.admin}?Port=${port.game}?QueryPort=${port.query}?RCONPort=${port.rcon}?RCONEnabled=True?MaxPlayers=${max_players}", "-server", "-log"]
+
+[[image]]
+mkdir = { path = "Engine/Binaries/ThirdParty/SteamCMD/Linux" }
+
+[ready]
+port = "rcon"
+timeout = 600
+
+[stop]
+rcon = "DoExit"
+save = "saveworld"
+timeout = 120
+
+[size]
+memory = 8192
+cpus = 4
+snapshot = true

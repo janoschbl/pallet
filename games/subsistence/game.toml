@@ -1,0 +1,52 @@
+pallet = 1
+name = "Subsistence"
+store_app = 418030
+runtime = "wine"
+draft = true
+
+[source]
+steam = 1362640
+windows = true
+
+[ports]
+game = "udp"
+query = "udp"
+
+[options]
+profile_id = { default = 1, min = 1 }
+server_name = { default = "Pallet Subsistence", max = 64 }
+server_description = { default = "A Subsistence dedicated server", max = 256 }
+hosted_by = { default = "Pelican", max = 64 }
+server_password = { secret = true }
+max_players = { default = 32, min = 1, max = 32 }
+difficulty = { default = "normal", choices = ["easy", "normal", "hardcore"] }
+hunters_enabled = { default = true }
+hunter_attacks = { default = 0 }
+days_per_year = { default = 36 }
+month_override = { default = "-1", max = 64 }
+pvp_damage = { default = true }
+pvp_base_damage = { default = true }
+offline_base_protection = { default = true }
+enemy_base_access = { default = true }
+base_decay_hours = { default = 0, min = 0 }
+mods = { default = "", max = 512 }
+
+[launch]
+run = ["./Binaries/Win64/UDK.exe", "server", "coldmap1?steamsockets", "-log", "-FORCELOGFLUSH", "-Port=${port.game}", "-ini:UDKEngine:OnlineSubsystemSteamworks.OnlineSubsystemSteamworks.QueryPort=${port.query}"]
+display = true
+log = "UDKGame/Logs/Launch.log"
+
+[[file]]
+path = "UDKGame/Config/UDKDedServerSettings.ini"
+section = "ColdGame.ColdDedServerSettings"
+set = { ProfileId = "${profile_id}", ServerName = "${server_name}", ServerDescription = "${server_description}", HostedByName = "${hosted_by}", Password = "${server_password}", AdminPassword = "${secret.admin}", MaxPlayers = "${max_players}", Difficulty = "${difficulty}", HuntersEnabled = "${hunters_enabled}", HunterAttacks = "${hunter_attacks}", DaysPerYear = "${days_per_year}", MonthOverride = "${month_override}", PvPDamage = "${pvp_damage}", PlayersCanDamagePlayerBases = "${pvp_base_damage}", OfflineBaseProtection = "${offline_base_protection}", PlayersCanAccessEnemyPlayerBaseItems = "${enemy_base_access}", NumPlayerOfflineHoursBeforeBaseDecay = "${base_decay_hours}", Mods = "${mods}" }
+
+[ready]
+query = "query"
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

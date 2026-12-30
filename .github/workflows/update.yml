@@ -1,0 +1,28 @@
+# Looks for new versions of downloads once a week and opens a pull request.
+name: update
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo run --release -- update
+      - run: cargo run --release -- check && cargo run --release -- index
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C update-versions
+          git commit -am "Update pinned versions"
+          git push -f origin update-versions
+          gh pr view update-versions --json state -q .state | grep -q OPEN ||
+            gh pr create --title "Update pinned versions" --body "Run \`pallet test\` on the changed games before merging."

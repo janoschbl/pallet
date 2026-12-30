@@ -1,0 +1,20 @@
+pallet = 1
+name = "Necesse"
+store_app = 1169040
+runtime = "steamrt-debian"
+source = { steam = 1169370 }
+ports = { game = "udp" }
+
+[options]
+world_name = { default = "pallet", word = true }
+max_players = { default = 20, min = 1, max = 250 }
+
+[launch]
+run = ["./jre/bin/java", "-jar", "Server.jar", "-nogui", "-world", "${world_name}", "-port", "${port.game}", "-slots", "${max_players}", "-datadir", "${root}/data/necesse", "-ip", "0.0.0.0", "-pausewhenempty", "1", "-logging", "1", "-logs", "${root}/data/necesse/logs", "-zipsaves", "1"]
+
+[[file]]
+path = "data/necesse/logs/.keep"
+create = "x"
+
+[stop]
+console = "quit"

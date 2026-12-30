@@ -1,0 +1,28 @@
+pallet = 1
+name = "Fistful of Frags"
+store_app = 265630
+runtime = "srcds"
+draft = true
+
+[source]
+steam = 295230
+
+[ports]
+game = "both"
+
+[options]
+srcds_game = { default = "fof", max = 64 }
+srcds_map = { default = "fof_revenge", max = 64 }
+
+[launch]
+run = ["./srcds_run", "-game", "${srcds_game}", "-console", "-port", "${port.game}", "+map", "${srcds_map}", "+ip", "0.0.0.0", "-strictportbind", "-norestart"]
+
+[ready]
+query = "game"
+timeout = 400
+
+[stop]
+console = "quit"
+
+[size]
+memory = 4096

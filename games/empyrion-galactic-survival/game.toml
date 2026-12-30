@@ -1,0 +1,40 @@
+pallet = 1
+name = "Empyrion - Galactic Survival"
+store_app = 383120
+runtime = "wine"
+draft = true
+notes = "The egg stops this server over telnet or RCON, check [stop]."
+
+[source]
+steam = 530870
+windows = true
+
+[ports]
+game = "udp"
+telnet = "tcp"
+
+[options]
+srv_name = { default = "Pallet Empyrion - Galactic Survival", max = 34 }
+srv_pwd = { secret = true }
+max_players = { default = 20 }
+telnet_enabled = { default = true }
+srv_desc = { default = "Empyrion Galactic Survival Dedicated Server", max = 127 }
+seed = { default = 1011345, min = 1 }
+
+[launch]
+run = ["./DedicatedServer/EmpyrionDedicated.exe", "-batchmode", "-log", "-logFile", "./logs/current.log"]
+dir = "empyrion"
+display = true
+
+[[file]]
+path = "empyrion/dedicated.yaml"
+set = { Srv_Port = "${port.game}", Srv_Name = "${srv_name}", Srv_Password = "${srv_pwd}", Srv_MaxPlayers = "${max_players}", Tel_Enabled = "${telnet_enabled}", Tel_Port = "${port.telnet}", Srv_Description = "${srv_desc}", Seed = "${seed}" }
+
+[ready]
+timeout = 400
+
+[stop]
+console = "saveandexit 0"
+
+[size]
+memory = 4096

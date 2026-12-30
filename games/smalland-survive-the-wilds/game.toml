@@ -1,0 +1,28 @@
+pallet = 1
+name = "Smalland: Survive the Wilds"
+store_app = 768200
+runtime = "steamrt-debian"
+source = { steam = 808040 }
+ports = { game = "udp" }
+
+[options]
+server_name = { default = "Pallet Smalland", max = 32 }
+world_name = { default = "PalletWorld", word = true }
+
+[launch]
+run = ["./SMALLAND/Binaries/Linux/SMALLANDServer-Linux-Shipping", "SMALLAND", "/Game/Maps/WorldGame/WorldGame_Smalland?SERVERNAME=${server_name}?WORLDNAME=${world_name}", "-ini:Engine:[EpicOnlineServices]:DeploymentId=${read.deployment}", "-ini:Engine:[EpicOnlineServices]:DedicatedServerClientId=${read.client_id}", "-ini:Engine:[EpicOnlineServices]:DedicatedServerClientSecret=${read.client_secret}", "-ini:Engine:[EpicOnlineServices]:DedicatedServerPrivateKey=${read.private_key}", "-port=${port.game}", "-NOSTEAM", "-log"]
+
+[read]
+deployment = { file = "start-server.sh", find = '^DEPLOYMENTID="([^"]*)"' }
+client_id = { file = "start-server.sh", find = '^CLIENTID="([^"]*)"' }
+client_secret = { file = "start-server.sh", find = '^CLIENTSECRET="([^"]*)"' }
+private_key = { file = "start-server.sh", find = '^PRIVATEKEY="([^"]*)"' }
+
+[ready]
+timeout = 300
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 3072

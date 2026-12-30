@@ -1,0 +1,27 @@
+pallet = 1
+name = "Quake Live"
+store_app = 282440
+runtime = "steamrt-debian"
+source = { steam = 349090 }
+ports = { game = "udp" }
+
+[options]
+server_name = { default = "Pallet Quake Live server", max = 64 }
+max_players = { default = 16, min = 1, max = 64 }
+
+[launch]
+run = ["./run_server_x64.sh", "+set", "net_strict", "1", "+set", "net_ip", "0.0.0.0", "+set", "net_port", "${port.game}", "+set", "fs_homepath", "${root}/data/quake-live", "+set", "sv_hostname", "${server_name}", "+set", "sv_serverType", "2", "+set", "sv_maxClients", "${max_players}", "+set", "zmq_rcon_enable", "0", "+set", "zmq_stats_enable", "0", "+exec", "server.cfg"]
+
+[[file]]
+path = "data/quake-live/baseq3/server.cfg"
+create = '''
+set sv_hostname "${server_name|esc}"
+set sv_serverType "2"
+set sv_maxClients "${max_players}"
+set g_password ""
+set zmq_rcon_enable "0"
+set zmq_stats_enable "0"
+'''
+
+[stop]
+console = "quit"

@@ -1,0 +1,52 @@
+pallet = 1
+name = "No One Survived"
+store_app = 1963370
+runtime = "wine"
+draft = true
+
+[source]
+steam = 2329680
+windows = true
+
+[ports]
+game = "udp"
+query = "udp"
+
+[options]
+steam_networking = { default = "False", choices = ["False", "True"] }
+server_save_name = { default = "Pallet No One Survived", max = 32 }
+server_name = { default = "Pallet No One Survived", max = 32 }
+server_need_password = { default = "False", choices = ["False", "True"] }
+server_password = { secret = true }
+server_players = { default = 50, min = 1, max = 100 }
+server_num_zombies = { default = 50, min = 25, max = 100 }
+server_region = { default = "All", choices = ["All", "AF", "AS", "EU", "NA", "OC", "SA"] }
+
+[launch]
+run = ["./WRSHServer.exe", "-server", "-log", "-Port=${port.game}", "-QueryPort=${port.query}"]
+display = true
+
+[[file]]
+path = "WRSH/Saved/Config/WindowsServer/Engine.ini"
+section = "URL"
+set = { Port = "${port.game}" }
+
+[[file]]
+path = "WRSH/Saved/Config/WindowsServer/Engine.ini"
+section = "OnlineSubsystemSteam"
+set = { bUseSteamNetworking = "${steam_networking}", GameServerQueryPort = "${port.query}" }
+
+[[file]]
+path = "WRSH/Saved/Config/WindowsServer/Game.ini"
+section = "ServerSetting"
+set = { SaveName = "${server_save_name}", ServerName = "${server_name}", NeedPassword = "${server_need_password}", Password = "${server_password}", MaxPlayers = "${server_players}", NumOfZombieSpawn = "${server_num_zombies}", Region = "${server_region}", AdminPassword = "${secret.admin}" }
+
+[ready]
+query = "query"
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

@@ -1,0 +1,31 @@
+pallet = 1
+name = "No Love Lost"
+store_app = 1873120
+runtime = "wine"
+draft = true
+
+[source]
+steam = 2833050
+windows = true
+
+[ports]
+game = "udp"
+query = "udp"
+
+[options]
+server_name = { default = "Pallet No Love Lost", max = 64 }
+
+[launch]
+run = ["./NoLoveLost/Binaries/Win64/NoLoveLostServer-Win64-Shipping.exe", "-port=${port.game}", "-queryport=${port.query}", "-servername=${server_name}", "-log"]
+display = true
+log = "NoLoveLost/Saved/Logs/NoLoveLost.log"
+
+[ready]
+query = "query"
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

@@ -1,0 +1,31 @@
+pallet = 1
+name = "The Lord of the Rings: Return to Moria"
+store_app = 2933130
+runtime = "wine"
+source = { steam = 3349480, windows = true }
+ports = { game = "both" }
+
+[options]
+worker_threads = { default = 4, min = 1, max = 4 }
+
+[launch]
+run = ["./MoriaServer.exe", "-NumServerWorkerThreads=${worker_threads}"]
+log = "Moria/Saved/Logs/Moria.log"
+
+[[prepare]]
+run = ["./MoriaServer.exe", "-NumServerWorkerThreads=${worker_threads}"]
+creates = "MoriaServerConfig.ini"
+
+[[file]]
+path = "MoriaServerConfig.ini"
+set = { ListenPort = "${port.game}" }
+
+[ready]
+timeout = 300
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 6144
+snapshot = true

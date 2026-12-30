@@ -1,0 +1,42 @@
+pallet = 1
+name = "The Forest"
+store_app = 242760
+runtime = "wine"
+draft = true
+
+[source]
+steam = 556450
+windows = true
+
+[ports]
+game = "udp"
+steam = "udp"
+query = "udp"
+
+[options]
+init_type = { default = "New", choices = ["New", "Continue"] }
+server_name = { default = "Pallet The Forest", max = 64 }
+max_players = { default = 10 }
+server_pass = { secret = true }
+steam_acc = { default = "", max = 64 }
+vac = { default = "off", max = 3 }
+server_difficulty = { default = "Normal", choices = ["Peaceful", "Normal", "Hard"] }
+
+[launch]
+run = ["./TheForestDedicatedServer.exe", "-batchmode", "-nographics", "-serverPasswordAdmin", "${secret.admin}", "-inittype", "${init_type}", "-nosteamclient", "-savefolderpath", "${root}/TheForestDedicatedServer_Data", "-configfilepath", "${root}/TheForestDedicatedServer_Data/forest/config/config.cfg"]
+display = true
+
+[[file]]
+path = "TheForestDedicatedServer_Data/forest/config/config.cfg"
+style = "key value"
+set = { serverIP = "0.0.0.0", serverSteamPort = "${port.steam}", serverGamePort = "${port.game}", serverQueryPort = "${port.query}", serverName = "${server_name}", serverPlayers = "${max_players}", serverPassword = "${server_pass}", serverSteamAccount = "${steam_acc}", enableVAC = "${vac}", initType = "${init_type}", difficulty = "${server_difficulty}" }
+
+[ready]
+query = "query"
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

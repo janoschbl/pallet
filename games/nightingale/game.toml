@@ -1,0 +1,25 @@
+pallet = 1
+name = "Nightingale"
+store_app = 1928980
+runtime = "steamrt-debian"
+source = { steam = 3796810 }
+ports = { game = "udp", status = { proto = "tcp", private = true } }
+
+[options]
+max_players = { default = 6, min = 1, max = 6 }
+
+[launch]
+run = ["./NWXServer.sh", "-log", "-port=${port.game}", "-multihome=0.0.0.0", "-statusPort=${port.status}", "-ini:Engine:[HTTPServer.Listeners]:+ListenerOverrides=(Port=${port.status},BindAddress=127.0.0.1)", "-ini:Game:[/Script/Engine.GameSession]:MaxPlayers=${max_players}"]
+
+[[file]]
+path = "NWX/Config/ServerSettings.ini"
+copy = "NWX/Config/ExampleServerSettings.ini"
+
+[ready]
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 8192

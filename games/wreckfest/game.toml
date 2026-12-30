@@ -1,0 +1,34 @@
+pallet = 1
+name = "Wreckfest"
+store_app = 228380
+runtime = "wine"
+draft = true
+
+[source]
+steam = 361580
+windows = true
+
+[ports]
+game = "udp"
+query = "udp"
+steam = "udp"
+
+[options]
+config_path = { default = "server_config.cfg", max = 64 }
+server_name = { default = "Pallet Wreckfest", max = 63 }
+server_password = { secret = true }
+
+[launch]
+run = ["./Wreckfest_x64.exe", "-s", "server_config=${config_path}", "-server_set", "game_port=${port.game}", "-server_set", "query_port=${port.query}", "-server_set", "steam_port=${port.steam}", "-s", "server_name=${server_name}", "-s", "password=${server_password}", "-server_set", "log=server_console.log"]
+display = true
+log = "server_console.log"
+
+[ready]
+query = "query"
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

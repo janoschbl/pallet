@@ -1,0 +1,30 @@
+pallet = 1
+name = "ARK: Survival of the Fittest"
+store_app = 407530
+runtime = "steamrt-debian"
+source = { steam = 445400 }
+ports = { game = "udp", raw = { proto = "udp", offset = 1 }, query = "udp", rcon = "tcp" }
+
+[options]
+session_name = { default = "Pallet ARK SOTF", max = 80 }
+max_players = { default = 40, min = 1, max = 200 }
+
+[launch]
+run = ["./ShooterGame/Binaries/Linux/ShooterGameServer", "TheIsland_SOTF?listen?SessionName=${session_name}?ServerAdminPassword=${secret.admin}?Port=${port.game}?QueryPort=${port.query}?RCONPort=${port.rcon}?RCONEnabled=True?MaxPlayers=${max_players}", "-server", "-UseBattlEye", "-log", "-OutputGameReport", "-gameplaylogging"]
+
+[[file]]
+path = "ShooterGame/Saved/Config/LinuxServer/GameUserSettings.ini"
+section = "TSOTF"
+set = { MinTribesToStartMatch = 2, MaxPlayersPerTribe = 1, TimeToStartMatch = 120, MinPlayersToQuickStartMatch = 32, TimeToQuickStartMatch = 20 }
+
+[ready]
+query = "query"
+timeout = 600
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 8192
+cpus = 4
+snapshot = true

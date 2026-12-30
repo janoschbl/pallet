@@ -1,0 +1,35 @@
+pallet = 1
+name = "Military Conflict: Vietnam"
+store_app = 1012110
+runtime = "srcds"
+draft = true
+
+[source]
+steam = 1136190
+
+[ports]
+game = "both"
+
+[options]
+players = { default = 24, min = 1, max = 64 }
+start_map = { default = "mcv_bunkerhill", max = 64 }
+server_hostname = { default = "Pallet Military Conflict: Vietnam", max = 64 }
+password = { secret = true }
+
+[launch]
+run = ["./srcds_run_x64", "-game", "vietnam", "-console", "-port", "${port.game}", "+ip", "0.0.0.0", "-strictportbind", "-norestart", "-maxplayers_override", "${players}", "+map", "${start_map}"]
+
+[[file]]
+path = "vietnam/cfg/server.cfg"
+style = "key value"
+set = { hostname = '"${server_hostname}";', sv_password = '"${password}";', rcon_password = '"${secret.admin}";' }
+
+[ready]
+query = "game"
+timeout = 400
+
+[stop]
+console = "quit"
+
+[size]
+memory = 4096

@@ -1,0 +1,30 @@
+pallet = 1
+name = "Mount & Blade II: Bannerlord"
+store_app = 261550
+runtime = "wine"
+needs = "token"
+draft = true
+
+[source]
+steam = 1863440
+windows = true
+
+[ports]
+game = "udp"
+
+[options]
+auth_token = { required = true, secret = true, label = "Auth token" }
+
+[launch]
+run = ["./DedicatedCustomServer.Starter.exe", "/port", "${port.game}", "/dedicatedcustomserverauthtoken", "${auth_token}", "/dedicatedcustomserverconfigfile", "tdm_config.txt", "_MODULES_*Native*Multiplayer*DedicatedCustomServerHelper*_MODULES_"]
+dir = "bin/Win64_Shipping_Server"
+display = true
+
+[ready]
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

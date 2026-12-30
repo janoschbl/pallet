@@ -1,0 +1,41 @@
+pallet = 1
+name = "TerraTech Worlds"
+store_app = 2313330
+runtime = "wine"
+draft = true
+
+[source]
+steam = 2533070
+windows = true
+
+[ports]
+game = "udp"
+
+[options]
+server_password = { secret = true }
+max_players = { default = 6, min = 1 }
+
+[launch]
+run = ["./TT2/Binaries/Win64/TT2Server-Win64-Shipping.exe", "-log"]
+display = true
+log = "TT2/Saved/Logs/TT2.log"
+
+[[file]]
+path = "dedicated_server_config.json"
+create = '''
+{
+  "Port": ${port.game},
+  "Password": "${server_password}",
+  "SlotCount": ${max_players}
+}
+'''
+set = { Port = "${port.game}", Password = "${server_password}", SlotCount = "${max_players}" }
+
+[ready]
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

@@ -1,0 +1,27 @@
+pallet = 1
+name = "Soulmask"
+store_app = 2646460
+runtime = "steamrt-debian"
+source = { steam = 3017300 }
+ports = { game = "udp", query = "udp", echo = { proto = "tcp", private = true } }
+
+[options]
+server_name = { default = "Pallet Soulmask", max = 64 }
+max_players = { default = 20, min = 1, max = 100 }
+mode = { default = "pve", choices = ["pve", "pvp"] }
+
+[launch]
+run = ["./WS/Binaries/Linux/WSServer-Linux-Shipping", "WS", "Level01_Main", "-server", "-log", "-UTF8Output", "-MULTIHOME=0.0.0.0", "-Port=${port.game}", "-QueryPort=${port.query}", "-EchoPort=${port.echo}", "-forcepassthrough", "-SteamServerName=${server_name}", "-MaxPlayers=${max_players}", "-${mode}", "-saving=300", "-backup=900"]
+lib = ["linux64", "WS/Binaries/Linux"]
+
+[ready]
+timeout = 600
+
+[stop]
+tcp = ["quit 5"]
+port = "echo"
+timeout = 75
+
+[size]
+memory = 8192
+cpus = 4

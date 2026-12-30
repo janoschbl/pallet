@@ -1,0 +1,26 @@
+pallet = 1
+name = "Stormworks: Build and Rescue"
+store_app = 573090
+runtime = "wine"
+draft = true
+notes = "The egg does not pass the game port to the server, check [ports]."
+
+[source]
+steam = 1247090
+windows = true
+
+[ports]
+game = "udp"
+
+[launch]
+run = ["./server64.exe", "+server_dir", "${root}/server_data"]
+display = true
+
+[ready]
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

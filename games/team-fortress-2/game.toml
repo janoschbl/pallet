@@ -1,0 +1,28 @@
+pallet = 1
+name = "Team Fortress 2"
+store_app = 440
+runtime = "srcds"
+source = { steam = 232250 }
+ports = { game = "both", client = "udp", tv = "udp" }
+
+[options]
+map = { default = "ctf_2fort", word = true }
+max_players = { default = 24, min = 1, max = 100 }
+server_name = { default = "Pallet Team Fortress 2", max = 64 }
+
+[launch]
+run = ["./srcds_run", "-game", "tf", "-strictportbind", "-ip", "0.0.0.0", "-port", "${port.game}", "+clientport", "${port.client}", "+tv_port", "${port.tv}", "+map", "${map}", "+servercfgfile", "server.cfg", "-maxplayers", "${max_players}"]
+
+[[file]]
+path = "tf/cfg/server.cfg"
+create = '''
+hostname "${server_name|esc}"
+sv_lan 0
+log on
+'''
+
+[ready]
+query = "game"
+
+[stop]
+console = "quit"

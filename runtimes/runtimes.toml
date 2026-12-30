@@ -1,0 +1,60 @@
+# Userlands a game can ask for with `runtime = "<id>"`.
+# `image` is the OCI image the read-only runtime layer is flattened from.
+
+[steamrt-debian]
+image = "ghcr.io/ptero-eggs/steamcmd:debian"
+about = "Debian with the Steam libraries. The default for native Linux servers."
+
+[steamrt-ubuntu]
+image = "ghcr.io/ptero-eggs/steamcmd:ubuntu"
+about = "Ubuntu, for servers built against a newer glibc."
+
+[steamrt-sniper]
+image = "ghcr.io/ptero-eggs/steamcmd:sniper"
+about = "Steam Runtime 3, needed by Source 2."
+
+[srcds]
+image = "ghcr.io/pterodactyl/games:source"
+about = "32-bit libraries for Source and GoldSrc servers."
+
+[rust]
+image = "ghcr.io/pterodactyl/games:rust"
+about = "Facepunch Rust."
+
+[java-8]
+image = "ghcr.io/ptero-eggs/yolks:java_8@sha256:5fc84009960f84852876144fccc4fc70393d6cbdc810f911deefaa8a0dc9552b"
+about = "Temurin 8, Minecraft up to 1.16."
+
+[java-17]
+image = "ghcr.io/ptero-eggs/yolks:java_17@sha256:5b1e61c81e8b6330af2a5dfcc829aaeb47bf5bad3a194b3d171d74a74d97d10d"
+about = "Temurin 17, Minecraft 1.17 to 1.20.4."
+
+[java-21]
+image = "ghcr.io/ptero-eggs/yolks:java_21@sha256:8ca6ecdf8faf38df3bad36e8a652e21500d5075ea9872108ee38a1fb6aa38aa8"
+about = "Temurin 21, Minecraft 1.20.5 and later."
+
+[java-25]
+image = "ghcr.io/pterodactyl/yolks:java_25@sha256:8d9108c10e27fff43db23b37fe4396a0189e4cd9987e3e5fec161d462a40def8"
+about = "Temurin 25, current Minecraft."
+
+[dotnet-6]
+image = "ghcr.io/pelican-eggs/yolks:dotnet_6@sha256:65d660dc547b04031d56256b61fa68d567dfe3f5e3450981862bab312d406a04"
+about = ".NET 6."
+
+[dotnet-steamcmd]
+image = "ghcr.io/ptero-eggs/steamcmd:dotnet@sha256:7facd2f6c4294f8a337b68510b741cc6b91a49ddb93604530ada4a484d5ae78c"
+about = ".NET with the Steam libraries."
+
+[dotnet-runtime]
+image = "mcr.microsoft.com/dotnet/runtime@sha256:a365ce6a50b09176855d085c69da3fc1204a48432e36087e9a208f6e5860e235"
+about = "Microsoft's .NET runtime image."
+
+[wine]
+image = "ghcr.io/ptero-eggs/yolks:wine_latest@sha256:c4a568368180fc9eb88e1a2db847ec157b90e3e849e04239ee26f4a62e02c1e3"
+about = "Wine with a virtual display, for servers that only exist for Windows."
+windows = "wine"
+
+[proton-ge8]
+image = "ghcr.io/ptero-eggs/steamcmd:proton_8@sha256:9d087531cbc1a75d783d707a0b16c0cf030a320770eb941fff1afa054e9e3dc4"
+about = "GE-Proton 8, for Windows servers that plain Wine cannot run."
+windows = "proton"

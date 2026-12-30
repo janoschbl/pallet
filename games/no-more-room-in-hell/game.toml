@@ -1,0 +1,28 @@
+pallet = 1
+name = "No More Room in Hell"
+store_app = 224260
+runtime = "srcds"
+draft = true
+
+[source]
+steam = 317670
+
+[ports]
+game = "both"
+
+[options]
+srcds_game = { default = "nmrih", max = 64 }
+srcds_map = { default = "nms_northway", max = 64 }
+
+[launch]
+run = ["./srcds_run", "-game", "${srcds_game}", "-console", "-port", "${port.game}", "+map", "${srcds_map}", "+ip", "0.0.0.0", "-strictportbind", "-norestart"]
+
+[ready]
+query = "game"
+timeout = 400
+
+[stop]
+console = "quit"
+
+[size]
+memory = 4096

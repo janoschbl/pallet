@@ -1,0 +1,108 @@
+pallet = 1
+name = "Enshrouded"
+store_app = 1203620
+runtime = "wine"
+draft = true
+
+[source]
+steam = 2278520
+windows = true
+
+[ports]
+game = "udp"
+
+[options]
+srv_name = { default = "Pallet Enshrouded", max = 64 }
+max_players = { default = 24 }
+difficult_preset = { default = "Default", choices = ["Default", "Relaxed", "Hard", "Survival", "Custom"] }
+
+[launch]
+run = ["./enshrouded_server.exe"]
+display = true
+log = "logs/enshrouded_server.log"
+
+[[file]]
+path = "enshrouded_server.json"
+create = '''
+{
+	"name": "Enshrouded Server",
+	"saveDirectory": "./savegame",
+	"logDirectory": "./logs",
+	"ip": "0.0.0.0",
+	"queryPort": 15637,
+	"slotCount": 16,
+	"gameSettingsPreset": "Default",
+	"gameSettings": {
+		"playerHealthFactor": 1,
+		"playerManaFactor": 1,
+		"playerStaminaFactor": 1,
+		"enableDurability": true,
+		"enableStarvingDebuff": false,
+		"foodBuffDurationFactor": 1,
+		"fromHungerToStarving": 30000000000,
+		"shroudTimeFactor": 1,
+		"tombstoneMode": "AddBackpackMaterials",
+		"miningDamageFactor": 1,
+		"plantGrowthSpeedFactor": 1,
+		"resourceDropStackAmountFactor": 1,
+		"factoryProductionSpeedFactor": 1,
+		"perkUpgradeRecyclingFactor": 0.100000,
+		"perkCostFactor": 1,
+		"experienceCombatFactor": 1,
+		"experienceMiningFactor": 1,
+		"experienceExplorationQuestsFactor": 1,
+		"randomSpawnerAmount": "Normal",
+		"aggroPoolAmount": "Normal",
+		"enemyDamageFactor": 1,
+		"enemyHealthFactor": 1,
+		"enemyStaminaFactor": 1,
+		"enemyPerceptionRangeFactor": 1,
+		"bossDamageFactor": 1,
+		"bossHealthFactor": 1,
+		"threatBonus": 1,
+		"pacifyAllEnemies": false,
+		"dayTimeDuration": 1800000000000,
+		"nightTimeDuration": 720000000000
+	},
+	"userGroups": [
+		{
+			"name": "Admin",
+			"password": "${secret.admin}",
+			"canKickBan": true,
+			"canAccessInventories": true,
+			"canEditBase": true,
+			"canExtendBase": true,
+			"reservedSlots": 0
+		},
+		{
+			"name": "Friend",
+			"password": "${secret.admin}",
+			"canKickBan": false,
+			"canAccessInventories": true,
+			"canEditBase": true,
+			"canExtendBase": false,
+			"reservedSlots": 0
+		},
+		{
+			"name": "Guest",
+			"password": "${secret.admin}",
+			"canKickBan": false,
+			"canAccessInventories": false,
+			"canEditBase": false,
+			"canExtendBase": false,
+			"reservedSlots": 0
+		}
+	]
+}
+'''
+set = { name = "${srv_name}", slotCount = "${max_players}", queryPort = "${port.game}", gameSettingsPreset = "${difficult_preset}" }
+
+[ready]
+query = "game"
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 6144

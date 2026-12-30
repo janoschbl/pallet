@@ -1,0 +1,29 @@
+pallet = 1
+name = "Stationeers"
+store_app = 544550
+runtime = "steamrt-debian"
+source = { steam = 600760 }
+ports = { game = "udp", update = "udp" }
+
+[options]
+server_name = { default = "Pallet Stationeers", max = 64 }
+world_name = { default = "PalletStation", word = true }
+level = { default = "Lunar", word = true }
+max_players = { default = 6, min = 1, max = 32 }
+save_interval = { default = 300, min = 30, max = 3600 }
+
+[launch]
+run = ["./rocketstation_DedicatedServer.x86_64", "-file", "start", "${world_name}", "${level}", "-logFile", "-", "-settings", "StartLocalHost", "true", "ServerVisible", "true", "GamePort", "${port.game}", "UpdatePort", "${port.update}", "UPNPEnabled", "false", "UseSteamP2P", "false", "LocalIpAddress", "0.0.0.0", "ServerName", "${server_name}", "ServerMaxPlayers", "${max_players}", "ServerAuthSecret", "${secret.admin}", "AutoSave", "true", "SaveInterval", "${save_interval}", "AutoPauseServer", "true"]
+
+[[file]]
+path = "saves/.keep"
+create = "x"
+
+[ready]
+timeout = 300
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

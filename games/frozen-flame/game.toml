@@ -1,0 +1,18 @@
+pallet = 1
+name = "Frozen Flame"
+store_app = 715400
+runtime = "steamrt-debian"
+source = { steam = 1348640 }
+ports = { game = "udp", query = "udp" }
+
+[options]
+server_name = { default = "Pallet Frozen Flame", max = 64 }
+
+[launch]
+run = ["./FrozenFlameServer.sh", "-log", "-LOCALLOGTIMES", "-MetaGameServerName=${server_name}", "-ip=0.0.0.0", "-Port=${port.game}", "-queryPort=${port.query}"]
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 3072

@@ -1,0 +1,18 @@
+{
+  "status": "verified",
+  "spec": "a0d334a9743c",
+  "date": "2026-12-30",
+  "build": "2.1.28",
+  "files": 3883,
+  "bytes": 293151271,
+  "first_start": 24.018895489,
+  "second_start": 5.006996784,
+  "stop": 0.903426585,
+  "memory_mb": 434,
+  "data_mb": 140,
+  "ready": "port 30010 is open",
+  "sockets": [
+    "udp/30010"
+  ],
+  "query": null
+}

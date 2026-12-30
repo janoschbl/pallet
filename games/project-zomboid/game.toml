@@ -1,0 +1,27 @@
+pallet = 1
+name = "Project Zomboid"
+store_app = 108600
+runtime = "steamrt-debian"
+source = { steam = 380870 }
+ports = { game = "udp", steam = "udp" }
+
+[options]
+server_name = { default = "pallet", word = true }
+admin_user = { default = "admin", word = true }
+
+[launch]
+run = ["./ProjectZomboid64", "-port", "${port.game}", "-udpport", "${port.steam}", "-cachedir=${root}/.cache", "-servername", "${server_name}", "-adminusername", "${admin_user}", "-adminpassword", "${secret.admin}"]
+lib = ["linux64", "natives", ".", "jre64/lib/amd64"]
+env = { LD_PRELOAD = "libjsig.so" }
+
+[ready]
+query = "game"
+timeout = 600
+
+[stop]
+console = "quit"
+
+[size]
+memory = 12288
+cpus = 4
+snapshot = true

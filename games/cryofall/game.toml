@@ -1,0 +1,19 @@
+pallet = 1
+name = "CryoFall"
+store_app = 829590
+runtime = "dotnet-6"
+source = { steam = 1061710 }
+ports = { game = { proto = "udp", fixed = 6000 } }
+
+[launch]
+run = ["dotnet", "CryoFall_Server.dll", "loadOrNew"]
+dir = "Binaries/Server"
+
+[ready]
+timeout = 600
+
+[stop]
+console = "stop 0"
+
+[size]
+memory = 4096

@@ -1,0 +1,26 @@
+pallet = 1
+name = "Space Engineers"
+store_app = 244850
+runtime = "wine"
+draft = true
+notes = "config/SpaceEngineers-Dedicated.cfg is XML and has to be edited by hand. config/Saves/World/Sandbox.sbc is XML and has to be edited by hand. config/Saves/World/Sandbox_config.sbc is XML and has to be edited by hand. The egg does not pass the game port to the server, check [ports]."
+
+[source]
+steam = 298740
+windows = true
+
+[ports]
+game = "udp"
+
+[launch]
+run = ["./DedicatedServer64/SpaceEngineersDedicated.exe", "-path", 'Z:\home\container\config', "-console", "-ignorelastsession"]
+display = true
+
+[ready]
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

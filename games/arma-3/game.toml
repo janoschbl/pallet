@@ -1,0 +1,45 @@
+pallet = 1
+name = "Arma 3"
+store_app = 107410
+runtime = "steamrt-debian"
+needs = "steam-account"
+source = { steam = 233780 }
+ports = { game = "udp", query = { proto = "udp", offset = 1 }, steam = { proto = "udp", offset = 2 }, voice = { proto = "udp", offset = 3 }, battleye = { proto = "udp", offset = 4 } }
+
+[options]
+server_name = { default = "Pallet Arma 3 server", max = 64 }
+max_players = { default = 40, min = 1, max = 128 }
+mission = { default = "MP_COOP_m01.Stratis", word = true }
+
+[launch]
+run = ["./arma3server_x64", "-port=${port.game}", "-name=server", "-config=${root}/data/server.cfg", "-world=empty", "-autoInit"]
+lib = [".", "linux64"]
+
+[[file]]
+path = "data/server.cfg"
+create = '''
+hostname = "${server_name|esc}";
+password = "";
+passwordAdmin = "${secret.admin}";
+maxPlayers = ${max_players};
+persistent = 1;
+verifySignatures = 2;
+kickDuplicate = 1;
+allowedFilePatching = 0;
+BattlEye = 1;
+
+class Missions
+{
+  class Main
+  {
+    template = "${mission}";
+    difficulty = "Regular";
+  };
+};
+'''
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 6144

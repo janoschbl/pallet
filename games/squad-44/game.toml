@@ -1,0 +1,28 @@
+pallet = 1
+name = "Squad 44"
+store_app = 736220
+runtime = "steamrt-debian"
+source = { steam = 746200 }
+ports = { game = "both", raw = { proto = "both", offset = 1 }, query = "both", query2 = "both" }
+
+[options]
+server_name = { default = "Pallet Squad 44", max = 80 }
+max_players = { default = 80, min = 1, max = 100 }
+
+[launch]
+run = ["./PostScriptum/Binaries/Linux/PostScriptumServer", "Port=${port.game}", "QueryPort=${port.query}", "FIXEDMAXPLAYERS=${max_players}", "-fullcrashdump", "-log"]
+lib = ["linux64", "PostScriptum/Binaries/Linux"]
+
+[[file]]
+path = "PostScriptum/ServerConfig/Server.cfg"
+set = { ServerName = '"${server_name|esc}"', MaxPlayers = "${max_players}", IsLANMatch = "false", ShouldAdvertise = "true", ServerPassword = "" }
+
+[ready]
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 8192
+cpus = 4

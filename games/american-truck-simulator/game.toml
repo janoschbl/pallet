@@ -1,0 +1,25 @@
+pallet = 1
+name = "American Truck Simulator"
+store_app = 270880
+runtime = "steamrt-debian"
+needs = "client-files"
+notes = "Export server_packages.sii and server_packages.dat from the game client (console: export_server_packages) and upload them to 'data/scs-ats/American Truck Simulator'."
+source = { steam = 2239530 }
+ports = { game = "both", query = { proto = "both", offset = 1 } }
+
+[launch]
+run = ["./amtrucks_server"]
+dir = "bin/linux_x64"
+lib = ["linux64"]
+env = { XDG_DATA_HOME = "${root}/data/scs-ats" }
+
+[[prepare]]
+run = ["./amtrucks_server"]
+creates = "data/scs-ats/American Truck Simulator/server_config.sii"
+
+[[file]]
+path = "data/scs-ats/American Truck Simulator/server_config.sii"
+set = { connection_virtual_port = 100, query_virtual_port = 101, connection_dedicated_port = "${port.game}", query_dedicated_port = "${port.query}" }
+
+[stop]
+signal = "INT"

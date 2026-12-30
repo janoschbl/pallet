@@ -1,0 +1,31 @@
+pallet = 1
+name = "Unturned"
+store_app = 304930
+runtime = "steamrt-debian"
+source = { steam = 1110390 }
+ports = { game = "udp", query = { proto = "udp", offset = 1 }, steam = { proto = "udp", offset = 2 } }
+
+[options]
+server_name = { default = "Pallet Unturned server", max = 50 }
+server_id = { default = "pallet", word = true }
+
+[launch]
+run = ["./Unturned_Headless.x86_64", "-batchmode", "-nographics", "-bind", "0.0.0.0", "-port", "${port.game}", "-Name", "${server_name}", "+InternetServer/${server_id}"]
+lib = ["Unturned_Headless_Data/Plugins/x86_64"]
+
+[[image]]
+copy = { from = ".steam/sdk64/steamclient.so", to = "Unturned_Headless_Data/Plugins/x86_64/steamclient.so" }
+
+[[file]]
+path = "Servers/${server_id}/Config.txt"
+create = "Version 1"
+
+[ready]
+query = "game"
+timeout = 300
+
+[stop]
+console = "shutdown"
+
+[size]
+snapshot = true

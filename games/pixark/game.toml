@@ -1,0 +1,26 @@
+pallet = 1
+name = "PixARK"
+store_app = 593600
+runtime = "wine"
+notes = "Loads for about a minute, then exits because it cannot open assets that are in the image. Unsolved."
+source = { steam = 824360, windows = true }
+ports = { game = "udp", query = "udp", rcon = "tcp", cube = "tcp" }
+
+[options]
+server_name = { default = "Pallet PixARK", max = 64 }
+world_name = { default = "PalletWorld", word = true }
+max_players = { default = 20, min = 1, max = 70 }
+
+[launch]
+run = ["./ShooterGame/Binaries/Win64/PixARKServer.exe", "CubeWorld_Light?listen?DelayRegisterServer=True?bRawSockets=True?SessionName=${server_name}?AltSaveDirectoryName=${world_name}?ServerAdminPassword=${secret.admin}?MaxPlayers=${max_players}?RCONEnabled=True?RCONPort=${port.rcon}", "-ConfigsUseAltDir", "-server", "-gameplaylogging", "-log", "-CULTUREFORCOOKING=en", "-NoBattlEye", "-QueryPort=${port.query}", "-Port=${port.game}", "-CubePort=${port.cube}", "-cubeworld=${world_name}", "-nosteamclient", "-NoHangDetection"]
+
+[ready]
+query = "query"
+timeout = 600
+
+[stop]
+rcon = "DoExit"
+save = "saveworld"
+
+[size]
+memory = 6144

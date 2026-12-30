@@ -1,0 +1,48 @@
+pallet = 1
+name = "Echoes of Elysium"
+store_app = 2644050
+runtime = "steamrt-debian"
+source = { steam = 2915100 }
+ports = { game = "udp", master = { proto = "udp", offset = 1 } }
+
+[options]
+server_name = { default = "Pallet Echoes of Elysium", max = 64 }
+
+[launch]
+run = ["./ElysiumServer", "--config", "${root}/data/config.json"]
+lib = [".", "linux64"]
+env = { SteamAppId = "2644050", HOME = "${root}/data" }
+
+[[file]]
+path = "data/config.json"
+write = '''
+{
+  "address": "0.0.0.0",
+  "port": ${port.game},
+  "name": "${server_name}",
+  "password": "${secret.player}",
+  "gameDataDir": "${root}/GameData/",
+  "worldDataDir": "${root}/data/world/",
+  "logsDir": "${root}/data/logs/",
+  "offlineOnly": false,
+  "saveFreqMins": 5,
+  "maxSaves": 5,
+  "enableTelemetry": false,
+  "enableProfiling": false,
+  "allPlayersAdmin": false
+}
+'''
+
+[[file]]
+path = "data/world/.keep"
+create = "x"
+
+[[file]]
+path = "data/logs/.keep"
+create = "x"
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096

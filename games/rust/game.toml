@@ -1,0 +1,38 @@
+pallet = 1
+name = "Rust"
+store_app = 252490
+runtime = "rust"
+notes = "The first start generates the map, which takes several minutes. A snapshot skips it."
+source = { steam = 258550 }
+ports = { game = "udp", query = "udp", rcon = "tcp", app = "tcp" }
+
+[options]
+server_name = { default = "Pallet Rust server", max = 60 }
+max_players = { default = 50, min = 1, max = 500 }
+identity = { default = "rust", word = true }
+level = { default = "Procedural Map", max = 32 }
+world_size = { default = 3000, min = 1000, max = 6000 }
+world_seed = { default = "" , word = true }
+save_interval = { default = 60, min = 30, max = 3600 }
+
+[launch]
+run = ["./RustDedicated", "-batchmode", "+server.port", "${port.game}", "+server.identity", "${identity}", "+server.queryport", "${port.query}", "+rcon.port", "${port.rcon}", "+app.port", "${port.app}", "+server.hostname", "${server_name}", "+server.level", "${level}", "+server.worldsize", "${world_size}", "+server.seed", "${world_seed}", "+server.maxplayers", "${max_players}", "+server.saveinterval", "${save_interval}"]
+lib = ["RustDedicated_Data/Plugins/x86_64", "."]
+
+[[file]]
+path = "server/${identity}/cfg/server.cfg"
+style = "key value"
+set = { "rcon.password" = '"${secret.admin}"', "rcon.web" = "true", "rcon.ip" = "0.0.0.0" }
+
+[ready]
+query = "query"
+timeout = 900
+
+[stop]
+console = "quit"
+timeout = 120
+
+[size]
+memory = 10240
+cpus = 4
+snapshot = true

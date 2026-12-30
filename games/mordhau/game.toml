@@ -1,0 +1,35 @@
+pallet = 1
+name = "MORDHAU"
+store_app = 629760
+runtime = "steamrt-debian"
+source = { steam = 629800 }
+ports = { game = "both", query = "both", beacon = "both" }
+
+[options]
+server_name = { default = "Pallet Mordhau", max = 40 }
+max_players = { default = 48, min = 1, max = 60 }
+map = { default = "FFA_Cortile", word = true }
+
+[launch]
+run = ["./Mordhau/Binaries/Linux/MordhauServer-Linux-Shipping", "/Game/Mordhau/Maps/${map}", "-MaxSlots=${max_players}", "-USEALLAVAILABLECORES", "-Port=${port.game}", "-QueryPort=${port.query}", "-BeaconPort=${port.beacon}", "-log"]
+lib = ["linux64", "Mordhau/Binaries/Linux"]
+
+[[file]]
+path = "Mordhau/Saved/Config/LinuxServer/Game.ini"
+create = '''
+[/Script/Mordhau.MordhauGameSession]
+ServerName="${server_name|esc}"
+ServerPassword=
+AdminPassword=
+RconPassword=
+RconPort=0
+MaxSlots=${max_players}
+bAdvertiseServerViaSteam=True
+'''
+set = { ServerName = '"${server_name|esc}"', MaxSlots = "${max_players}" }
+
+[ready]
+timeout = 300
+
+[stop]
+signal = "INT"
