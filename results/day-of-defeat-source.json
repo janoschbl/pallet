@@ -1,0 +1,25 @@
+{
+  "status": "verified",
+  "spec": "22420fc24100",
+  "date": "2026-12-30",
+  "build": "27426658",
+  "files": 1099,
+  "bytes": 1852527490,
+  "first_start": 11.25765509,
+  "second_start": 35.274102882,
+  "stop": 27.323147414,
+  "memory_mb": 141,
+  "data_mb": 140,
+  "ready": "answers queries on 30010",
+  "sockets": [
+    "tcp/30010",
+    "udp/27005",
+    "udp/30010"
+  ],
+  "query": {
+    "name": "Pallet Day of Defeat: Source",
+    "map": "dod_donner",
+    "players": 0,
+    "max_players": 20
+  }
+}

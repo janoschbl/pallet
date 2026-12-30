@@ -15,6 +15,7 @@ srcds_game = { default = "fof", max = 64 }
 srcds_map = { default = "fof_revenge", max = 64 }
 
 [launch]
+tty = true
 run = ["./srcds_run", "-game", "${srcds_game}", "-console", "-port", "${port.game}", "+map", "${srcds_map}", "+ip", "0.0.0.0", "-strictportbind", "-norestart"]
 
 [ready]

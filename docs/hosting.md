@@ -1,9 +1,6 @@
 # Hosting with a small budget
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/host-light.svg">
-  <img src="assets/host-dark.svg" width="100%" alt="A panel reads index.json, asks a node over HTTP, and the node starts a microVM from its image cache or the store.">
-</picture>
+<img src="assets/host.svg" width="100%" alt="A panel reads index.json, asks a node over HTTP, and the node starts a microVM from its image cache or the store.">
 
 This page is a design for one to a few nodes and an existing shop or panel. The catalog, the store and the VM side exist. The parts marked as open do not.
 

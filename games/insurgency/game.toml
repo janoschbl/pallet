@@ -11,6 +11,7 @@ max_players = { default = 20, min = 1, max = 32 }
 map = { default = "ministry", word = true }
 
 [launch]
+tty = true
 run = ["./srcds_run", "-game", "insurgency", "-console", "-ip", "0.0.0.0", "-port", "${port.game}", "-strictportbind", "-nohltv", "-norestart", "+sv_lan", "0", "+maxplayers", "${max_players}", "+servercfgfile", "server.cfg", "+map", "${map}"]
 
 [[file]]

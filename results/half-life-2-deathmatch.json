@@ -1,0 +1,25 @@
+{
+  "status": "verified",
+  "spec": "18fb3279cb26",
+  "date": "2026-12-30",
+  "build": "27426654",
+  "files": 1083,
+  "bytes": 905613875,
+  "first_start": 31.272082827,
+  "second_start": null,
+  "stop": 61.056564013,
+  "memory_mb": 120,
+  "data_mb": 140,
+  "ready": "port 30010 is open",
+  "sockets": [
+    "tcp/30010",
+    "udp/27005",
+    "udp/30010"
+  ],
+  "query": {
+    "name": "Pallet Half-Life 2 Deathmatch",
+    "map": "dm_lockdown",
+    "players": 0,
+    "max_players": 16
+  }
+}

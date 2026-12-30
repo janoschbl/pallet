@@ -1,0 +1,23 @@
+{
+  "status": "verified",
+  "spec": "61b31b339898",
+  "date": "2026-12-30",
+  "build": "15961496",
+  "files": 5433,
+  "bytes": 1057596076,
+  "first_start": 6.505270606,
+  "second_start": 27.526831887,
+  "stop": 59.957790559,
+  "memory_mb": 135,
+  "data_mb": 140,
+  "ready": "answers queries on 30010",
+  "sockets": [
+    "udp/30010"
+  ],
+  "query": {
+    "name": "Counter-Strike 1.6 Server",
+    "map": "de_dust2",
+    "players": 0,
+    "max_players": 20
+  }
+}

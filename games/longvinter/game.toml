@@ -31,3 +31,6 @@ timeout = 300
 
 [stop]
 signal = "TERM"
+
+[size]
+memory = 4096

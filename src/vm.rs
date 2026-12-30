@@ -201,6 +201,16 @@ impl Settings<'_> {
     }
 
     fn start(&self, n: u32) -> Result<Run> {
+        self.boot(n).map_err(|e| {
+            let text = std::fs::read(self.dir.join(format!("console-{n}.log"))).unwrap_or_default();
+            if String::from_utf8_lossy(&text).contains("Out of memory: Killed") {
+                return anyhow::anyhow!("start {n}: {} MB of memory are not enough, raise size.memory\n{e:#}", self.memory.unwrap_or(self.game.size.memory));
+            }
+            e
+        })
+    }
+
+    fn boot(&self, n: u32) -> Result<Run> {
         let guest: serde_json::Value = serde_json::from_slice(&std::fs::read(&self.guest).with_context(|| format!("reading {}", self.guest.display()))?)?;
         let g = |k: &str| guest[k].as_str().map(str::to_string).with_context(|| format!("{} has no {k}", self.guest.display()));
         let console = self.dir.join(format!("console-{n}.log"));

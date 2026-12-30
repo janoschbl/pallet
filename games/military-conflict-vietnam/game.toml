@@ -17,6 +17,7 @@ server_hostname = { default = "Pallet Military Conflict: Vietnam", max = 64 }
 password = { secret = true }
 
 [launch]
+tty = true
 run = ["./srcds_run_x64", "-game", "vietnam", "-console", "-port", "${port.game}", "+ip", "0.0.0.0", "-strictportbind", "-norestart", "-maxplayers_override", "${players}", "+map", "${start_map}"]
 
 [[file]]

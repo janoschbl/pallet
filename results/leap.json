@@ -1,0 +1,24 @@
+{
+  "status": "verified",
+  "spec": "2d64a2288226",
+  "date": "2026-12-30",
+  "build": "11405738",
+  "files": 50,
+  "bytes": 1438235986,
+  "first_start": 17.282958156,
+  "second_start": 16.269610795,
+  "stop": 3.305762153,
+  "memory_mb": 404,
+  "data_mb": 262,
+  "ready": "port 30010 is open",
+  "sockets": [
+    "udp/30011",
+    "udp/30010"
+  ],
+  "query": {
+    "name": "90300807760063497",
+    "map": "43",
+    "players": 0,
+    "max_players": 60
+  }
+}

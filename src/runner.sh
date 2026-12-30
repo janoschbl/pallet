@@ -165,12 +165,16 @@ rcon() { # PORT COMMAND
 }
 tcp_send() { { exec 9<>"/dev/tcp/127.0.0.1/$1"; } 2>/dev/null && { printf '%s\r\n' "$2" >&9; sleep 1; exec 9>&-; }; }
 queried() { # true when something answers a Steam query on UDP port $1
-  local got
-  { exec 8<>"/dev/udp/127.0.0.1/$1"; } 2>/dev/null || return 1
-  printf '\xff\xff\xff\xffTSource Engine Query\x00' >&8 2>/dev/null
-  got="$(timeout 1 dd bs=1400 count=1 <&8 2>/dev/null | od -An -N5 -tx1 | tr -d ' \n')"
-  exec 8>&-
-  [[ $got == ffffffff4[19] ]]
+  local got host own="${PALLET_IP%%/*}"
+  # Source servers do not answer the loopback address, so ask the VM's own address too.
+  for host in 127.0.0.1 $own; do
+    { exec 8<>"/dev/udp/$host/$1"; } 2>/dev/null || continue
+    printf '\xff\xff\xff\xffTSource Engine Query\x00' >&8 2>/dev/null
+    got="$(timeout 1 dd bs=1400 count=1 <&8 2>/dev/null | od -An -N5 -tx1 | tr -d ' \n')"
+    exec 8>&-
+    [[ $got == ffffffff4[19] ]] && return 0
+  done
+  return 1
 }
 sockets() { # "udp/8211" per open port
   awk 'FNR > 1 { p = FILENAME ~ /udp/ ? "udp" : "tcp"

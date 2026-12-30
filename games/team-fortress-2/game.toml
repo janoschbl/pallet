@@ -11,6 +11,7 @@ max_players = { default = 24, min = 1, max = 100 }
 server_name = { default = "Pallet Team Fortress 2", max = 64 }
 
 [launch]
+tty = true
 run = ["./srcds_run", "-game", "tf", "-strictportbind", "-ip", "0.0.0.0", "-port", "${port.game}", "+clientport", "${port.client}", "+tv_port", "${port.tv}", "+map", "${map}", "+servercfgfile", "server.cfg", "-maxplayers", "${max_players}"]
 
 [[file]]

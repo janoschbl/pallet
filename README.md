@@ -1,20 +1,14 @@
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-light.svg">
-  <img src="docs/assets/hero-dark.svg" width="100%" alt="Pallet catalog. Describe a game server once, run it in a microVM everywhere.">
-</picture>
+<img src="docs/assets/hero.svg" width="100%" alt="Pallet catalog. Any game server, boxed once, in a microVM of its own.">
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/belt-light.svg">
-  <img src="docs/assets/belt-dark.svg" width="100%" alt="A link goes into pallet add, one readable file comes out, pallet test turns it into a verified game.">
-</picture>
+<img src="docs/assets/belt.svg" width="100%" alt="A link goes into pallet add, one readable file comes out, pallet test turns it into a verified game.">
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: light)" srcset="docs/assets/tile-add-light.svg"><img src="docs/assets/tile-add-dark.svg" width="49%" alt="Paste what you have. A link is enough for a first draft."></picture>
-<picture><source media="(prefers-color-scheme: light)" srcset="docs/assets/tile-test-light.svg"><img src="docs/assets/tile-test-dark.svg" width="49%" alt="Tested by starting it twice in a real VM on the same world."></picture>
-<picture><source media="(prefers-color-scheme: light)" srcset="docs/assets/tile-rootless-light.svg"><img src="docs/assets/tile-rootless-dark.svg" width="49%" alt="No root needed. Tests run as your normal user."></picture>
-<picture><source media="(prefers-color-scheme: light)" srcset="docs/assets/tile-windows-light.svg"><img src="docs/assets/tile-windows-dark.svg" width="49%" alt="Windows servers too. Wine or Proton comes with the runtime."></picture>
-<picture><source media="(prefers-color-scheme: light)" srcset="docs/assets/tile-config-light.svg"><img src="docs/assets/tile-config-dark.svg" width="49%" alt="Settings without code. Panels build the form from the options."></picture>
-<picture><source media="(prefers-color-scheme: light)" srcset="docs/assets/tile-cache-light.svg"><img src="docs/assets/tile-cache-dark.svg" width="49%" alt="Made for small disks. Fetch on demand, share, drop the oldest."></picture>
+<img src="docs/assets/tile-add.svg" width="49%" alt="Paste what you have. A link is enough for a first draft.">
+<img src="docs/assets/tile-test.svg" width="49%" alt="Tested by starting it twice in a real VM on the same world.">
+<img src="docs/assets/tile-rootless.svg" width="49%" alt="No root needed. Tests run as your normal user.">
+<img src="docs/assets/tile-windows.svg" width="49%" alt="Windows servers too. Wine or Proton comes with the runtime.">
+<img src="docs/assets/tile-config.svg" width="49%" alt="Settings without code. Panels build the form from the options.">
+<img src="docs/assets/tile-cache.svg" width="49%" alt="Made for small disks. Fetch on demand, share, drop the oldest.">
 </p>
 
 ### Add a game
@@ -29,33 +23,21 @@ pallet add ~/servers/my-server                         # a folder that already w
 pallet test enshrouded
 ```
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/anatomy-light.svg">
-  <img src="docs/assets/anatomy-dark.svg" width="100%" alt="The parts of a game.toml: source, ports, options, launch, ready and stop.">
-</picture>
+<img src="docs/assets/anatomy.svg" width="100%" alt="The parts of a game.toml: source, ports, options, launch, ready and stop.">
 
 <p align="center"><sub>The whole format is on one page: <a href="docs/format.md">docs/format.md</a></sub></p>
 
 ### On the shelf
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/bars-light.svg">
-  <img src="docs/assets/bars-dark.svg" width="100%" alt="Start times of the verified games">
-</picture>
+<img src="docs/assets/bars.svg" width="100%" alt="Start times of the verified games">
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/wall-light.svg">
-  <img src="docs/assets/wall-dark.svg" width="100%" alt="Every game in the catalog with its state">
-</picture>
+<img src="docs/assets/wall.svg" width="100%" alt="Every game in the catalog with its state">
 
 <p align="center"><sub>Drawn from <a href="index.json">index.json</a>. A game is verified when it started, stopped and started again on the same data in a VM, with exactly this manifest.</sub></p>
 
 ### Host with it
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/host-light.svg">
-  <img src="docs/assets/host-dark.svg" width="100%" alt="A panel reads index.json, asks a node over HTTP, and the node starts a microVM from its image cache or the store.">
-</picture>
+<img src="docs/assets/host.svg" width="100%" alt="A panel reads index.json, asks a node over HTTP, and the node starts a microVM from its image cache or the store.">
 
 <p align="center"><sub>How a small hoster runs this: <a href="docs/hosting.md">docs/hosting.md</a></sub></p>
 

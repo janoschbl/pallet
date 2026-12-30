@@ -14,6 +14,7 @@ game = "both"
 srcds_map = { default = "l4d_hospital01_apartment", max = 40 }
 
 [launch]
+tty = true
 run = ["./srcds_run", "-game", "left4dead", "-console", "-port", "${port.game}", "+map", "${srcds_map}", "+ip", "0.0.0.0", "-strictportbind", "-norestart"]
 
 [ready]
