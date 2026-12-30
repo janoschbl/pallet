@@ -164,6 +164,19 @@ rcon() { # PORT COMMAND
   exec 9>&-
 }
 tcp_send() { { exec 9<>"/dev/tcp/127.0.0.1/$1"; } 2>/dev/null && { printf '%s\r\n' "$2" >&9; sleep 1; exec 9>&-; }; }
+unix_script() { # scripts saved with Windows line endings do not start on Linux
+  local dir="$1" f first; shift
+  for f in "$@"; do
+    # The arguments count too: with a terminal or Wine, the script is not the first word.
+    for f in $f; do
+      [[ $f == ./* ]] || continue
+      [[ -f $dir/$f ]] || continue
+      IFS= read -r first < <(head -c 200 -- "$dir/$f" | tr -d '\0') || true
+      [[ $first == '#!'*$'\r' ]] && { sed -i 's/\r$//' -- "$dir/$f"; say "fixed the line endings of $f"; }
+    done
+  done
+  return 0
+}
 queried() { # true when something answers a Steam query on UDP port $1
   local got host own="${PALLET_IP%%/*}"
   # Source servers do not answer the loopback address, so ask the VM's own address too.
@@ -256,6 +269,7 @@ serve() { # DIR COMMAND...
   if [[ ${STOP[0]} == console ]]; then
     in="$(mktemp -u /tmp/pallet-in.XXXXXX)"; mkfifo -m 600 "$in"; exec 4<>"$in"
   fi
+  unix_script "$dir" "$@"
   # Job control gives the server its own process group and keeps SIGINT deliverable.
   set -m
   if [[ ${READY[0]} == log ]]; then

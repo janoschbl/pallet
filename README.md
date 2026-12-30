@@ -65,4 +65,4 @@ python3 docs/assets/site.py
 
 </details>
 
-<sub>The tool is under the MIT license. The games belong to their makers, this repository holds descriptions and no game files. The fonts in the pictures are Funnel and JetBrains Mono under the Open Font License.</sub>
+<sub>The tool is under the MIT license. The games belong to their makers, this repository holds descriptions and no game files. Some drafts were mapped from the community eggs of <a href="https://github.com/pelican-eggs">pelican-eggs</a>. The fonts in the pictures are Funnel and JetBrains Mono under the Open Font License.</sub>
