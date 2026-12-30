@@ -5,6 +5,9 @@ runtime = "srcds"
 source = { steam = 237410 }
 ports = { game = "both" }
 
+[[image]]
+copy = { from = ".steam/sdk32/steamclient.so", to = "bin/steamclient.so" }
+
 [options]
 server_name = { default = "Pallet Insurgency server", max = 64 }
 max_players = { default = 20, min = 1, max = 32 }

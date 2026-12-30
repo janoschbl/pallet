@@ -1,0 +1,206 @@
+diff --git i/vmm/src/config.rs w/vmm/src/config.rs
+index 900fd31..8fb4d72 100644
+--- i/vmm/src/config.rs
++++ w/vmm/src/config.rs
+@@ -2782,6 +2782,13 @@ pub enum MemoryRestoreMode {
+     Copy,
+     /// Restore lazily by faulting snapshot pages into guest RAM on demand.
+     OnDemand,
++    /// Map the snapshot file copy-on-write as guest RAM: nothing is copied,
++    /// pages come from the host page cache on first touch and are shared by
++    /// every VM restored from the same file until written.
++    Mmap,
++    /// Hand guest RAM to an external pager: it gets a userfaultfd over
++    /// `uffd.sock` in the snapshot directory and fills pages while the guest runs.
++    External,
+ }
+ 
+ #[derive(Debug, Error)]
+@@ -2797,6 +2804,8 @@ impl FromStr for MemoryRestoreMode {
+         match s.to_lowercase().as_str() {
+             "copy" => Ok(Self::Copy),
+             "ondemand" => Ok(Self::OnDemand),
++            "mmap" => Ok(Self::Mmap),
++            "external" => Ok(Self::External),
+             _ => Err(MemoryRestoreModeParseError::InvalidValue(s.to_owned())),
+         }
+     }
+diff --git i/vmm/src/memory_manager.rs w/vmm/src/memory_manager.rs
+index d04fcbb..63180bb 100644
+--- i/vmm/src/memory_manager.rs
++++ w/vmm/src/memory_manager.rs
+@@ -926,6 +926,120 @@ impl MemoryManager {
+     /// The handler thread keeps the snapshot file open while lazy restore
+     /// is active. The file must remain available until the VM is shut down or
+     /// all faulted pages have been served.
++    /// Map each saved range of the snapshot file MAP_PRIVATE | MAP_FIXED over
++    /// the guest RAM just created for it. The host addresses stay the same, so
++    /// the KVM memory slots keep pointing at them; KVM's MMU notifier drops
++    /// any mapping of the replaced anonymous pages.
++    fn restore_by_mmap(
++        &mut self,
++        file_path: &Path,
++        saved_regions: &MemoryRangeTable,
++    ) -> Result<(), Error> {
++        if saved_regions.is_empty() {
++            return Ok(());
++        }
++        let file = File::open(file_path).map_err(Error::SnapshotOpen)?;
++        let guest_memory = self.guest_memory.memory();
++        let mut file_offset: u64 = 0;
++        let mut mapped = 0usize;
++        for range in saved_regions.regions() {
++            let addr = GuestAddress(range.gpa);
++            let region = guest_memory
++                .find_region(addr)
++                .filter(|r| range.gpa + range.length <= r.start_addr().raw_value() + r.len())
++                .ok_or_else(|| {
++                    Error::SnapshotRead(io::Error::other(format!(
++                        "snapshot range {:#x}+{:#x} is not inside one RAM region",
++                        range.gpa, range.length
++                    )))
++                })?;
++            let host = region
++                .get_host_address(region.to_region_addr(addr).unwrap())
++                .map_err(Error::SnapshotCopy)?;
++            // Map only the file's data extents: holes stay anonymous zero
++            // memory, so reading them allocates nothing (a hole of a tmpfs file
++            // would get a real page on every read fault). Without SEEK_DATA
++            // support, map the whole range.
++            let end = file_offset + range.length;
++            let mut extents = Vec::new();
++            match next_data_extent(file.as_fd(), file_offset, end) {
++                Ok(mut next) => {
++                    while let Some((data_off, len)) = next {
++                        extents.push((data_off, len));
++                        next = next_data_extent(file.as_fd(), data_off + len, end)
++                            .map_err(Error::SnapshotRead)?;
++                    }
++                }
++                Err(_) => extents.push((file_offset, range.length)),
++            }
++            for (data_off, len) in extents {
++                // SAFETY: the extent lies inside host..host+length, guest RAM
++                // owned by this memory manager; MAP_FIXED replaces that mapping
++                // with the file at the same address, valid for the region's lifetime.
++                let ret = unsafe {
++                    libc::mmap(
++                        host.add((data_off - file_offset) as usize).cast::<libc::c_void>(),
++                        len as usize,
++                        libc::PROT_READ | libc::PROT_WRITE,
++                        libc::MAP_PRIVATE | libc::MAP_FIXED | libc::MAP_NORESERVE,
++                        file.as_raw_fd(),
++                        data_off as libc::off_t,
++                    )
++                };
++                if ret == libc::MAP_FAILED {
++                    return Err(Error::SnapshotRead(io::Error::last_os_error()));
++                }
++                mapped += 1;
++            }
++            file_offset = end;
++        }
++        info!("mmap restore: {mapped} extents mapped copy-on-write");
++        Ok(())
++    }
++
++    /// Register guest RAM with a userfaultfd and pass it, with the range
++    /// table, to the pager listening on `uffd.sock` next to the snapshot. The
++    /// pager resolves every fault and fills the rest in the background; restore
++    /// continues once it acknowledges.
++    ///
++    /// Message: b"PLUFFD01", range count (u64 LE), then per range host_addr,
++    /// length, source_offset, page_size (u64 LE each); the fd rides along as
++    /// SCM_RIGHTS. Reply: one byte.
++    fn restore_by_external(
++        &mut self,
++        file_path: &Path,
++        saved_regions: &MemoryRangeTable,
++    ) -> Result<(), Error> {
++        let mut file_offset: u64 = 0;
++        let Some((uffd_fd, ranges)) = self.prepare_uffd(saved_regions, |r| {
++            let o = file_offset;
++            file_offset += r.length;
++            o
++        })?
++        else {
++            return Ok(());
++        };
++        let socket = file_path.with_file_name("uffd.sock");
++        let mut stream =
++            std::os::unix::net::UnixStream::connect(&socket).map_err(Error::SnapshotOpen)?;
++        let mut msg = b"PLUFFD01".to_vec();
++        msg.extend_from_slice(&(ranges.len() as u64).to_le_bytes());
++        for r in &ranges {
++            for v in [r.host_addr, r.length, r.source_offset, r.page_size] {
++                msg.extend_from_slice(&v.to_le_bytes());
++            }
++        }
++        send_with_fd(&stream, &msg, uffd_fd.as_raw_fd()).map_err(Error::SnapshotRead)?;
++        let mut ack = [0u8; 1];
++        io::Read::read_exact(&mut stream, &mut ack).map_err(Error::SnapshotRead)?;
++        info!(
++            "external restore: {} range(s) handed to the pager at {}",
++            ranges.len(),
++            socket.display()
++        );
++        Ok(())
++    }
++
+     fn restore_by_uffd(
+         &mut self,
+         file_path: &Path,
+@@ -1911,6 +2025,14 @@ impl MemoryManager {
+                     &mem_snapshot.memory_ranges,
+                     exit_evt,
+                 )?;
++            } else if memory_restore_mode == MemoryRestoreMode::External {
++                mm.lock()
++                    .unwrap()
++                    .restore_by_external(&memory_file_path, &mem_snapshot.memory_ranges)?;
++            } else if memory_restore_mode == MemoryRestoreMode::Mmap {
++                mm.lock()
++                    .unwrap()
++                    .restore_by_mmap(&memory_file_path, &mem_snapshot.memory_ranges)?;
+             } else {
+                 mm.lock()
+                     .unwrap()
+@@ -3391,3 +3513,38 @@ impl Migratable for MemoryManager {
+         Ok(table)
+     }
+ }
++
++/// Send `buf` with `fd` attached as SCM_RIGHTS.
++fn send_with_fd(stream: &std::os::unix::net::UnixStream, buf: &[u8], fd: RawFd) -> io::Result<()> {
++    let mut iov = libc::iovec {
++        iov_base: buf.as_ptr() as *mut libc::c_void,
++        iov_len: buf.len(),
++    };
++    // SAFETY: CMSG_SPACE is a pure size computation.
++    let space = unsafe { libc::CMSG_SPACE(size_of::<RawFd>() as u32) } as usize;
++    let mut control = vec![0u8; space];
++    // SAFETY: zeroed msghdr is valid; the pointers set below outlive the call.
++    let mut msg: libc::msghdr = unsafe { zeroed() };
++    msg.msg_iov = &mut iov;
++    msg.msg_iovlen = 1;
++    msg.msg_control = control.as_mut_ptr().cast();
++    msg.msg_controllen = space as _;
++    // SAFETY: msg has a control buffer of CMSG_SPACE(sizeof(fd)) bytes, so the
++    // first header and its data fit.
++    unsafe {
++        let cmsg = libc::CMSG_FIRSTHDR(&msg);
++        (*cmsg).cmsg_level = libc::SOL_SOCKET;
++        (*cmsg).cmsg_type = libc::SCM_RIGHTS;
++        (*cmsg).cmsg_len = libc::CMSG_LEN(size_of::<RawFd>() as u32) as _;
++        std::ptr::write_unaligned(libc::CMSG_DATA(cmsg).cast::<RawFd>(), fd);
++    }
++    // SAFETY: msg is fully initialized above.
++    let n = unsafe { libc::sendmsg(stream.as_raw_fd(), &msg, 0) };
++    if n < 0 {
++        return Err(io::Error::last_os_error());
++    }
++    if n as usize != buf.len() {
++        return Err(io::Error::other("short sendmsg"));
++    }
++    Ok(())
++}

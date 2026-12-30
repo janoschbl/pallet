@@ -2273,7 +2273,7 @@
     {
       "key": "day-of-infamy",
       "name": "Day of Infamy",
-      "status": "failed",
+      "status": "untested",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -3759,7 +3759,7 @@
     {
       "key": "insurgency",
       "name": "Insurgency",
-      "status": "failed",
+      "status": "untested",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,

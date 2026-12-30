@@ -1,0 +1,278 @@
+{
+ "avorion": {
+  "status": "working",
+  "bench": 42.9,
+  "mem": 2048
+ },
+ "barotrauma": {
+  "status": "working",
+  "bench": 17.5,
+  "mem": 2048
+ },
+ "core-keeper": {
+  "status": "working",
+  "bench": 64.9,
+  "mem": 2048
+ },
+ "counter-strike-1-6": {
+  "status": "working",
+  "bench": 3.1,
+  "mem": 2048
+ },
+ "counter-strike-source": {
+  "status": "working",
+  "bench": 13.4,
+  "mem": 2048
+ },
+ "day-of-defeat-source": {
+  "status": "working",
+  "bench": 12.4,
+  "mem": 2048
+ },
+ "factorio": {
+  "status": "working",
+  "bench": 9.3,
+  "mem": 1536
+ },
+ "half-life-2-deathmatch": {
+  "status": "working",
+  "bench": 11.9,
+  "mem": 2048
+ },
+ "longvinter": {
+  "status": "working",
+  "bench": 35.5,
+  "mem": 2048,
+  "env": [
+   "LISTING_PORT=27016"
+  ]
+ },
+ "minecraft-java": {
+  "status": "working",
+  "bench": 13.4,
+  "mem": 2048
+ },
+ "necesse": {
+  "status": "working",
+  "bench": 16.0,
+  "mem": 2048
+ },
+ "palworld": {
+  "status": "working",
+  "bench": 11.3,
+  "mem": 3072
+ },
+ "quake-live": {
+  "status": "working",
+  "bench": 46.7,
+  "mem": 2048
+ },
+ "terraria": {
+  "status": "working",
+  "bench": 39.0,
+  "mem": 2048
+ },
+ "valheim": {
+  "status": "working",
+  "bench": 111.6,
+  "mem": 2048
+ },
+ "vintage-story": {
+  "status": "working",
+  "bench": 10.8,
+  "mem": 2048
+ },
+ "satisfactory": {
+  "status": "working",
+  "bench": 6.2,
+  "mem": 3072
+ },
+ "mordhau": {
+  "status": "working",
+  "bench": 37.9,
+  "mem": 2048
+ },
+ "soulmask": {
+  "status": "working",
+  "bench": 265.1,
+  "mem": 3072
+ },
+ "leap": {
+  "status": "working",
+  "bench": 11.4,
+  "mem": 3072
+ },
+ "insurgency-sandstorm": {
+  "status": "working",
+  "bench": 37.3,
+  "mem": 3072
+ },
+ "frozen-flame": {
+  "status": "working",
+  "bench": 12.4,
+  "mem": 3072
+ },
+ "smalland-survive-the-wilds": {
+  "status": "working",
+  "bench": 68.7,
+  "mem": 3072
+ },
+ "citadel-forged-with-fire": {
+  "status": "working",
+  "bench": 9.8,
+  "mem": 2048
+ },
+ "ark-survival-ascended": {
+  "status": "working",
+  "bench": 12.9,
+  "mem": 12288,
+  "note": "restored from template snapshot"
+ },
+ "arma-reforger": {
+  "status": "working",
+  "mem": 6144,
+  "note": "no RCON: ready = A2S answer; restored from template snapshot",
+  "bench": 0.5
+ },
+ "7-days-to-die": {
+  "status": "working",
+  "mem": 6144,
+  "note": "no RCON: ready = A2S answer; restored from template snapshot",
+  "bench": 2.4
+ },
+ "ark-survival-evolved": {
+  "status": "working",
+  "mem": 8192,
+  "runtime": "steamrt-debian",
+  "note": "sealed with runtime srcds, which lacks rcon; runs on steamrt-debian; restored from template snapshot",
+  "bench": 2.5
+ },
+ "ark-survival-of-the-fittest": {
+  "status": "working",
+  "mem": 8192,
+  "ready": "a2s",
+  "note": "RCON never opens: ready = A2S answer; restored from template snapshot",
+  "bench": 1.6
+ },
+ "garrys-mod": {
+  "status": "working",
+  "bench": 5.2,
+  "mem": 2048
+ },
+ "unturned": {
+  "status": "working",
+  "bench": 0.5,
+  "mem": 2048,
+  "note": "ready = A2S answer; restored from template snapshot",
+  "ready": "a2s"
+ },
+ "team-fortress-2": {
+  "status": "working",
+  "bench": 10.0,
+  "mem": 2048
+ },
+ "project-zomboid": {
+  "status": "working",
+  "mem": 12288,
+  "ready": "a2s",
+  "bench": 1.4,
+  "note": "ready = A2S answer; restored from template snapshot (cold boot 105 s, needs 12 GB)"
+ },
+ "the-lord-of-the-rings-return-to-moria": {
+  "status": "working",
+  "mem": 6144,
+  "bench": 1.0,
+  "note": "template clone 1.0 s (cold 9.9 s); a fresh data disk writes MoriaServerConfig.ini and exits, so the first start is run twice and ListenPort is patched before the template",
+  "ready": "udp"
+ },
+ "sons-of-the-forest": {
+  "status": "working",
+  "mem": 8192,
+  "ready": "a2s",
+  "bench": 1.5,
+  "note": "ready = A2S answer; restored from template snapshot (cold boot 115 s)"
+ },
+ "wreckfest-2": {
+  "status": "working",
+  "mem": 4096,
+  "bench": 1.0,
+  "note": "template clone 1.0 s (cold 17.9 s); a fresh data disk writes wf2-state/server_config.scnf and exits, so the first start is run twice and the game port is patched before the template",
+  "ready": "udp"
+ },
+ "ground-branch": {
+  "status": "working",
+  "mem": 6144,
+  "note": "Wine game, SteamSockets opens no UDP game socket and the Steam query never answers (waits on a Steam login): the server is up about 3 s after launch, ready = query port bound (PALLET_READY_UDP=1 for templates); clone 1.1 s",
+  "ready": "udp",
+  "ready_port": "QUERY_PORT",
+  "bench": 1.1
+ },
+ "pixark": {
+  "status": "testing",
+  "mem": 6144,
+  "note": "crashes about 65 s after launch with 'Error opening file' for assets that exist in the store (CubeWorld mod blueprint, then fatal); ports bind but A2S never answers; unresolved"
+ },
+ "icarus": {
+  "status": "working",
+  "mem": 6144,
+  "note": "Wine game, no console output and no gameplay socket: ready = A2S answer on the query port; template clone 0.6 s",
+  "ready": "a2s",
+  "bench": 0.6
+ },
+ "voyagers-of-nera": {
+  "status": "working",
+  "mem": 8192,
+  "bench": 16.8,
+  "note": "Wine layer; needs 8 GB"
+ },
+ "scp-secret-laboratory": {
+  "status": "working",
+  "mem": 2048,
+  "env": [
+   "SERVER_PORT=7777"
+  ],
+  "ready": "udp",
+  "bench": 0.7,
+  "note": "needs fixed UDP port 7777 (SERVER_PORT env); query port off, so ready = UDP bound; template clone 0.7 s; build needs +app_info_update 1"
+ },
+ "rust": {
+  "status": "working",
+  "mem": 10240,
+  "ready": "a2s",
+  "note": "WebRCON, not Source RCON: ready = A2S; the template carries the generated 3000/seed map (each map size and seed needs its own template); clone 0.9 s (cold about 500 s, map generation)",
+  "bench": 0.9
+ },
+ "counter-strike-2": {
+  "status": "working",
+  "mem": 4096,
+  "ready": "a2s",
+  "bench": 1.1,
+  "note": "template clone 1.1 s (cold 6 to 9 s, A2S ready); 70 GiB image, seal with mkfs.erofs capped at 4 workers and async-queue-limit 8"
+ },
+ "killing-floor-2": {
+  "status": "working",
+  "mem": 4096,
+  "ready": "a2s",
+  "env": [
+   "SERVER_PORT=7777",
+   "QUERY_PORT=27015",
+   "STEAM_PORT=20560"
+  ],
+  "bench": 1.2,
+  "note": "fixed ports 7777/27015/20560 via env; template clone 1.2 s"
+ },
+ "squad": {
+  "status": "working",
+  "mem": 8192,
+  "note": "Steam A2S never answers (EOS sessions); template taken at the engine-initialization line, clones ready = UDP bound; clone 1.1 s (cold about 45 s)",
+  "ready": "udp",
+  "bench": 1.1
+ },
+ "conan-exiles-enhanced": {
+  "status": "working",
+  "mem": 8192,
+  "ready": "a2s",
+  "bench": 2.4,
+  "note": "template taken once A2S answers; clone 2.4 s (cold several minutes)"
+ }
+}

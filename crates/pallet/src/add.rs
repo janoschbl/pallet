@@ -384,7 +384,7 @@ fn title(n: &str) -> String {
 
 fn fetch(url: &str) -> Result<Vec<u8>> {
     let mut b = Vec::new();
-    ureq::get(url).set("User-Agent", "pallet-catalog").call()?.into_reader().take(2 << 30).read_to_end(&mut b)?;
+    ureq::get(url).set("User-Agent", "pallet").call()?.into_reader().take(2 << 30).read_to_end(&mut b)?;
     Ok(b)
 }
 

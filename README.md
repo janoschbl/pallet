@@ -10,7 +10,7 @@
 
 <img src="docs/assets/second.svg" width="100%" alt="Our own init is ready after 0.4 seconds, a usual NixOS VM after 6.5 seconds">
 
-<p align="center"><sub>How it works, how it was measured and what is missing: <a href="docs/microvm.md">docs/microvm.md</a>. The program behind the snapshots, pallet-node, is not public yet.</sub></p>
+<p align="center"><sub>How it works, how it was measured and what is missing: <a href="docs/microvm.md">docs/microvm.md</a>.</sub></p>
 
 ### The catalog
 
@@ -45,9 +45,20 @@ pallet test enshrouded
 
 <img src="docs/assets/bars.svg" width="100%" alt="Start times of the verified games">
 
-<a href="https://janoschbl.github.io/pallet-catalog/"><img src="docs/assets/status.png" width="100%" alt="The status page, a list of every game with its picture and status"></a>
+<a href="https://janoschbl.github.io/pallet/"><img src="docs/assets/status.png" width="100%" alt="The status page, a list of every game with its picture and status"></a>
 
-<p align="center"><sub><a href="https://janoschbl.github.io/pallet-catalog/">Open the status page</a>. A game works when it started, stopped and started again on the same data in a VM, with exactly this manifest.</sub></p>
+<p align="center"><sub><a href="https://janoschbl.github.io/pallet/">Open the status page</a>. A game works when it started, stopped and started again on the same data in a VM, with exactly this manifest.</sub></p>
+
+### What is in the box
+
+| | |
+|---|---|
+| [games](games), [runtimes](runtimes) | The catalog. One file per game |
+| [crates/pallet](crates/pallet) | `pallet`: add, check and test games |
+| [crates/pallet-store](crates/pallet-store) | Downloads every build once and seals it |
+| [crates/pallet-node](crates/pallet-node) | Runs the microVMs, takes snapshots and wakes them |
+| [guest](guest) | What starts inside the VM: init, NixOS kernel, cloud-hypervisor patch |
+| [dash](dash) | A small web page to start, watch and stop servers |
 
 ### Host with it
 
@@ -58,10 +69,11 @@ pallet test enshrouded
 <details>
 <summary>Install from source</summary>
 
-You need Rust, KVM, `cloud-hypervisor`, `pasta` (package `passt`), `nft`, `mkfs.ext4`, and `pallet-store` with a guest image from the other Pallet repositories.
+You need Rust, KVM, `cloud-hypervisor`, `pasta` (package `passt`), `nft`, `mkfs.ext4`, `mkfs.erofs`, `mkcomposefs`, `steamcmd` and a [guest](guest).
 
 ```sh
-cargo install --path .
+cargo install --path crates/pallet
+cargo install --path crates/pallet-store
 export PALLET_CATALOG=$PWD
 export PALLET_STORE_ROOT=/big/disk/store PALLET_WORK=/big/disk/work
 

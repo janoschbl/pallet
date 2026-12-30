@@ -8,9 +8,9 @@ Every Pallet server runs in a virtual machine of its own. This page says what th
 
 | Part | What we use |
 |---|---|
-| Hypervisor | [cloud-hypervisor](https://github.com/cloud-hypervisor/cloud-hypervisor) 53 on KVM, with a 200-line patch for quick memory restores |
+| Hypervisor | [cloud-hypervisor](https://github.com/cloud-hypervisor/cloud-hypervisor) 53 on KVM, with a [200-line patch](../guest/cloud-hypervisor-mmap-restore.patch) for quick memory restores |
 | Kernel | The NixOS kernel, 6.18, uncompressed |
-| Start system | A 6 MB initramfs with a static busybox and a 139-line shell script as PID 1. No systemd |
+| Start system | A 6 MB initramfs with a static busybox and a [139-line shell script](../guest/init) as PID 1. No systemd |
 | Userland | A read-only image, flattened from an OCI image. Debian, Java, .NET, Wine or Proton |
 | Game | A read-only composefs image. The files are in shared packs, so two builds with the same file store it once |
 | World | An ext4 disk of the server, laid over the game image |
@@ -55,7 +55,7 @@ The price is a little memory per server for that kernel.
 
 ## Limits
 
-- `pallet test` in this repository starts normal VMs. The program that takes and wakes snapshots, `pallet-node`, is not public yet.
+- Snapshots are made by [`pallet-node`](../crates/pallet-node), which needs root. `pallet test` needs none and starts normal VMs.
 - Two servers from the same snapshot cannot run at the same time yet, because they would have the same address and passwords.
 - A snapshot contains a finished world. Every map size and seed of Rust needs its own.
 - A snapshot belongs to one build of a game. After an update it has to be made again.

@@ -1,0 +1,139 @@
+#!/bin/busybox sh
+# Pallet fast-boot init (PID 1). No initrd, no systemd: mount the five (six) disks,
+# set up the network, then run the game's start script chrooted into
+# the runtime image with /home/container = game image + data disk.
+export PATH=/bin
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs dev /dev 2>/dev/null
+# bash process substitution (<(...)) and /dev/stdout need these; devtmpfs has none.
+ln -s /proc/self/fd /dev/fd
+ln -s /proc/self/fd/0 /dev/stdin
+ln -s /proc/self/fd/1 /dev/stdout
+ln -s /proc/self/fd/2 /dev/stderr
+exec >/dev/ttyS0 2>&1
+# The serial console reports a 0x0 window, so Wine starts conhost with
+# --width 0 --height 0. Give it a size, as Docker does for a container tty.
+stty -F /dev/ttyS0 cols 200 rows 50 2>/dev/null
+log() { echo "[Pallet] $* ($(cut -d' ' -f1 /proc/uptime)s)"; }
+log "agent start (fast init)"
+
+# Object packs (serial pallet-pack, after all other disks): vdb, vdc and vdf
+# are then composefs metadata images whose file contents live in the packs.
+packs=
+for b in /sys/block/vd*; do
+  [ "$(cat "$b/serial" 2>/dev/null)" = pallet-pack ] || continue
+  n=${b##*/}
+  mkdir -p "/packs/$n"
+  mount -t erofs -o ro "/dev/$n" "/packs/$n" && packs="$packs::/packs/$n"
+done
+# vdf (only for Wine/Proton runtimes): the prefix prebuilt by
+# `pallet-store build-compat`, stacked under the game image so the dispatcher
+# finds an initialized .windows-prefix and skips wineboot. Writes to it (registry,
+# game saves under AppData) copy up to the data disk like any other file.
+compat=
+[ -b /dev/vdf ] && [ "$(cat /sys/block/vdf/serial 2>/dev/null)" != pallet-pack ] && compat=1
+if [ -n "$packs" ]; then
+  mkdir -p /m/rt /m/game /m/compat
+  mount -t erofs -o ro /dev/vdb /m/rt
+  mount -t erofs -o ro /dev/vdc /m/game
+  glower=/m/game
+  [ -n "$compat" ] && mount -t erofs -o ro /dev/vdf /m/compat && glower=/m/game:/m/compat
+  # Images without redirects (plain erofs) mount the same way.
+  mount -t overlay overlay -o "ro,lowerdir=/m/rt$packs,metacopy=on,redirect_dir=on" /rt
+  mount -t overlay overlay -o "ro,lowerdir=$glower$packs,metacopy=on,redirect_dir=on" /game
+  lower=/game
+  log "composefs: $(echo "$packs" | tr -cd : | wc -c | awk '{print $1/2}') packs"
+else
+  mount -t erofs -o ro /dev/vdb /rt
+  mount -t erofs -o ro /dev/vdc /game
+  lower=/game
+  if [ -n "$compat" ] && mount -t erofs -o ro /dev/vdf /compat; then
+    lower=/game:/compat
+    log "compat layer mounted"
+  fi
+fi
+mount -t ext4 /dev/vdd /data
+mount -t ext4 -o ro /dev/vde /cfg
+# Wine builds with ntsync use it automatically when the device is reachable.
+[ -c /dev/ntsync ] && chmod 0666 /dev/ntsync
+
+set -a
+. /cfg/instance.env
+set +a
+
+# Writable view of the runtime image so mountpoints and /etc files can be set.
+mount -t tmpfs -o mode=755 tmpfs /rtup
+mkdir -p /rtup/u /rtup/w
+mount -t overlay overlay -o lowerdir=/rt,upperdir=/rtup/u,workdir=/rtup/w /newroot
+mkdir -p /data/upper /data/work /newroot/home/container
+chown 1000:1000 /data/upper
+mount -t overlay overlay -o lowerdir=$lower,upperdir=/data/upper,workdir=/data/work /newroot/home/container
+mkdir -p /newroot/proc /newroot/dev /newroot/tmp /newroot/run /newroot/sys
+mount -t proc proc /newroot/proc
+mount -t sysfs sys /newroot/sys
+mkdir -p /dev/pts /dev/shm
+mount -t devpts devpts /dev/pts
+mount -t tmpfs -o mode=1777 tmpfs /dev/shm
+# rbind after shm/pts exist: a plain bind leaves the game a root-owned
+# /dev/shm, and Proton's fsync then fails in shm_open.
+mount -o rbind /dev /newroot/dev
+mount -t tmpfs -o mode=1777 tmpfs /newroot/tmp
+mount -t tmpfs -o mode=755 tmpfs /newroot/run
+
+ip link set lo up
+ip link set eth0 up
+ip addr add "$PALLET_IP" dev eth0
+ip route add default via "$PALLET_GW"
+rm -f /newroot/etc/resolv.conf /newroot/etc/hosts
+# single-request-reopen: the guest's parallel A+AAAA lookup through the host NAT
+# loses one reply and stalls 5 s per name (7 Days to Die's EOS login times out).
+{ for ns in $PALLET_DNS; do echo "nameserver $ns"; done; echo "options single-request-reopen"; } > /newroot/etc/resolv.conf
+printf '127.0.0.1 localhost pallet\n::1 localhost\n' > /newroot/etc/hosts
+echo pallet > /proc/sys/kernel/hostname
+
+mkdir -p /newroot/home/container/.steamcmd
+cp /cfg/runtime-dispatcher.sh /newroot/home/container/.steamcmd/runtime-dispatcher-v2.sh
+chown 1000:1000 /newroot/home/container/.steamcmd /newroot/home/container/.steamcmd/runtime-dispatcher-v2.sh
+chmod 755 /newroot/home/container/.steamcmd/runtime-dispatcher-v2.sh
+mkfifo -m 600 /newroot/run/pallet-console
+chown 1000:1000 /newroot/run/pallet-console
+exec 3<>/newroot/run/pallet-console
+# Host console (virtio-console as a pty on the host): lines typed there reach
+# the dispatcher's stdin, i.e. the game console or its RCON bridge.
+for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do [ -e /dev/hvc0 ] && break; sleep 0.1; done
+if [ -e /dev/hvc0 ]; then
+  stty -F /dev/hvc0 raw -echo 2>/dev/null
+  ( while IFS= read -r l; do printf "%s\n" "$l" >&3; done </dev/hvc0 ) &
+  log "console attached"
+else
+  log "no host console (virtio-console missing)"
+fi
+
+( while sleep 30; do
+    echo "[Pallet] memory $(free -m | awk '/^Mem:/{print $3}') MiB, load $(cut -d' ' -f1 /proc/loadavg)"
+    # --env PALLET_DEBUG=1: state, kernel wait channel and command of every user process.
+    [ -n "$PALLET_DEBUG" ] && for p in /proc/[0-9]*; do
+      cmd=$(tr '\0' ' ' <"$p/cmdline" 2>/dev/null | cut -c1-120)
+      [ -n "$cmd" ] || continue
+      echo "[Pallet] ps ${p#/proc/} $(awk '/^State:/{print $2}' "$p/status" 2>/dev/null) $(cat "$p/wchan" 2>/dev/null) $cmd"
+    done
+  done ) &
+
+# Wine keeps its sockets in the wineserver, which is no descendant of the
+# dispatcher, so the dispatcher's own readiness watcher never fires for Windows
+# servers. Report the same line when SERVER_PORT is bound by anyone.
+if [ -n "$compat" ] && [ -n "$SERVER_PORT" ]; then
+  ( hex=$(printf '%04X' "$SERVER_PORT")
+    bound() { awk -v p=":$hex" '$2 ~ p "$" && ($4 == "07" || $4 == "0A") {f=1} END {exit !f}' /proc/net/udp /proc/net/udp6 /proc/net/tcp /proc/net/tcp6 2>/dev/null; }
+    while sleep 1; do
+      bound && sleep 1 && bound && { echo "SteamCMD runtime: gameplay listener ready on port $SERVER_PORT"; exit 0; }
+    done ) &
+fi
+
+log "launching ${STEAM_GAME_KEY}"
+PATH="$RUNTIME_PATH" HOME=/home/container USER=container \
+  /bin/pallet-exec /newroot /home/container 1000 1000 /bin/bash .steamcmd/runtime-dispatcher-v2.sh <&3
+log "dispatcher exited rc=$?"
+sync
+poweroff -f

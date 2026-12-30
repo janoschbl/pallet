@@ -9,6 +9,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: Swatinem/rust-cache@v2
-      - run: cargo test --release
+      - run: cargo test --release --workspace
       - run: cargo run --release -- check
       - run: cargo run --release -- index --check

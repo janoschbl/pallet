@@ -9,7 +9,7 @@ use std::time::Duration;
 const PAGE_LIMIT: u64 = 24 << 20;
 
 fn agent() -> ureq::Agent {
-    ureq::AgentBuilder::new().timeout_connect(Duration::from_secs(10)).timeout_read(Duration::from_secs(60)).user_agent("pallet-catalog").build()
+    ureq::AgentBuilder::new().timeout_connect(Duration::from_secs(10)).timeout_read(Duration::from_secs(60)).user_agent("pallet").build()
 }
 
 fn get(url: &str) -> Result<ureq::Response> {

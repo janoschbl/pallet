@@ -1,27 +1,9 @@
-[package]
-name = "pallet-cli"
-description = "Describe a game server once, then fetch, seal, boot and test it in a microVM"
+[workspace]
+resolver = "2"
+members = ["crates/pallet", "crates/pallet-store", "crates/pallet-node"]
+default-members = ["crates/pallet"]
+
+[workspace.package]
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-
-[[bin]]
-name = "pallet"
-path = "src/main.rs"
-
-[dependencies]
-anyhow = "1"
-clap = { version = "4", features = ["derive", "env"] }
-flate2 = "1"
-indexmap = { version = "2", features = ["serde"] }
-regex = "1"
-serde = { version = "1", features = ["derive"] }
-serde_json = { version = "1", features = ["preserve_order"] }
-sha2 = "0.10"
-tar = "0.4"
-toml = { version = "0.8", features = ["preserve_order"] }
-toml_edit = "0.22"
-ureq = "2"
-walkdir = "2"
-xz2 = "0.1"
-zip = { version = "2", default-features = false, features = ["deflate"] }

@@ -1,0 +1,21 @@
+[package]
+name = "pallet-node"
+description = "Pallet node: boots game servers in microVMs from Pallet Store artifacts"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow = "1"
+blake3 = "1"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive", "env"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+memmap2 = "0.9"
+rayon = "1"
+zstd = "0.13"
+lz4 = "1.28"
+libc = "0.2"

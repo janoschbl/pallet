@@ -40,7 +40,7 @@ rows += [[o["key"], o["name"], "o" if o["status"] in "ws" else o["status"], None
 
 
 def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 pallet-catalog"}), timeout=20) as f:
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 pallet"}), timeout=20) as f:
         return f.read()
 
 
