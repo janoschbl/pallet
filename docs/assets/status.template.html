@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Pallet game status</title>
+  <style>
+    @font-face { font-family: Display; src: url(assets/fonts/FunnelDisplay.ttf); font-weight: 300 800; font-display: swap; }
+    @font-face { font-family: Sans; src: url(assets/fonts/FunnelSans.ttf); font-weight: 300 800; font-display: swap; }
+    @font-face { font-family: Mono; src: url(assets/fonts/JetBrainsMono.ttf); font-weight: 100 800; font-display: swap; }
+
+    :root {
+      --bg: #120d09;
+      --bg-hover: #1f160e;
+      --border: #35281c;
+      --accent: #f58a1f;
+      --text: #f8efe4;
+      --muted: #b3a392;
+      --dim: #85735f;
+      --working: #f58a1f;
+      --confirmed: #4f6dff;
+      --research: #e8c48f;
+      --failed: #ff6a55;
+      --slow: #ffc06a;
+      --blocked: #a98a6c;
+      --open: #85735f;
+      --retest: #c9762b;
+      --sans: Sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: Mono, "Fira Code", "JetBrains Mono", "Cascadia Code", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { background: var(--bg); }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font: 14px/1.5 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    main {
+      width: min(900px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    main { padding: 72px 0 80px; }
+
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-size: clamp(34px, 6vw, 52px);
+      line-height: 1.08;
+      font-family: Display, var(--sans);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      flex: 1 1 auto;
+      margin: 0;
+      color: var(--muted);
+      font: 12px/1.4 var(--mono);
+    }
+
+    .status-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin: 22px 0 28px;
+    }
+
+    .legend-item,
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .search-row {
+      display: flex;
+      justify-content: flex-end;
+      flex: 0 0 auto;
+      margin: 0;
+    }
+
+    .filter {
+      width: 170px;
+      padding: 5px 0;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+      outline: 0;
+      color: var(--text);
+      background: transparent;
+      font: 12px/1.4 var(--mono);
+    }
+
+    .filter::placeholder { color: var(--dim); }
+    .filter:focus { border-color: var(--accent); }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .status-icon {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .games { list-style: none; margin: 0; padding: 0; }
+
+    .game-row {
+      min-height: 38px;
+      display: grid;
+      grid-template-columns: 82px minmax(0, 1fr) 56px 150px;
+      align-items: center;
+      gap: 11px;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      transition: background-color .12s ease;
+    }
+
+    .game-row:hover { background: var(--bg-hover); }
+
+    .game-icon {
+      position: relative;
+      width: 82px;
+      height: 31px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--muted);
+      background: #1f160e;
+      font: 700 10px/1 var(--mono);
+    }
+
+    .game-icon img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .game-name {
+      overflow: hidden;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .game-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 2px 0; }
+
+    .boot {
+      justify-self: end;
+      color: var(--muted);
+      font: 11.5px/1 var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status {
+      justify-self: end;
+      font: 11.5px/1 var(--mono);
+    }
+
+    [data-status="w"] { color: var(--working); }
+    [data-status="s"] { color: var(--slow); }
+    [data-status="b"] { color: var(--blocked); }
+    [data-status="r"] { color: var(--research); }
+    [data-status="x"] { color: var(--failed); }
+    [data-status="t"] { color: var(--retest); }
+    [data-status="o"] { color: var(--open); }
+
+    .empty {
+      padding: 32px 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      font: 12px/1.5 var(--mono);
+    }
+
+    @media (max-width: 560px) {
+      main { width: min(100% - 28px, 900px); }
+      main { padding-top: 48px; }
+      .status-controls { align-items: flex-start; flex-wrap: wrap; gap: 14px; }
+      .legend { flex-basis: 100%; justify-content: center; }
+      .search-row { justify-content: stretch; }
+      .search-row { flex-basis: 100%; }
+      .filter { width: 100%; }
+      .game-row { grid-template-columns: 82px minmax(0, 1fr) 44px 118px; gap: 9px; padding-inline: 4px; }
+      .status { font-size: 10.5px; gap: 5px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="i-working" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16.5 9"/></symbol>
+    <symbol id="i-confirmed" viewBox="0 0 24 24"><path d="M12 3 9.6 5.1l-3.2-.2-.7 3.1L3 9.8l1.3 2.9-.8 3.1 3 1.3 1.7 2.7 3.1-.7 2.9 1.3 1.8-2.7 3.1-.7-.2-3.2 2.1-2.4-2.1-2.4.2-3.2-3.1-.7-1.8-2.7-2.9 1.3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></symbol>
+    <symbol id="i-research" viewBox="0 0 24 24"><path d="M9 3h6M10 3v5l-5 8.5A3 3 0 0 0 7.6 21h8.8a3 3 0 0 0 2.6-4.5L14 8V3"/><path d="M7.5 15h9"/></symbol>
+    <symbol id="i-failed" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></symbol>
+    <symbol id="i-slow" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-blocked" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="2 3"/><path d="M12 8v4l2.5 1.5"/></symbol>
+  </svg>
+
+  <main>
+    <h1>Game status</h1>
+    <div class="status-controls">
+      <div class="legend" id="legend" aria-label="Status legend"></div>
+
+      <div class="search-row">
+        <label class="sr-only" for="filter">Filter games</label>
+        <input class="filter" id="filter" type="search" placeholder="filter games…" autocomplete="off">
+      </div>
+    </div>
+
+    <section aria-label="Game list">
+      <ul class="games" id="games"></ul>
+    </section>
+  </main>
+
+  <script>
+    const STATUSES = {
+      w: { label: "Working", icon: "working", order: 0 },
+      s: { label: "Slow boot", icon: "slow", order: 1 },
+      b: { label: "Blocked", icon: "blocked", order: 4 },
+      t: { label: "Retest", icon: "slow", order: 2 },
+      r: { label: "Candidate", icon: "research", order: 3 },
+      x: { label: "Doesn’t work", icon: "failed", order: 5 },
+      o: { label: "Open", icon: "open", order: 6 }
+    };
+
+    /* Where the picture of each game is. */
+    const COVERS = /*COVERS*/;
+
+    /* [key, name, status, restart in seconds or null] */
+    const GAMES = /*GAMES*/;
+
+    const DISPLAY_GAMES = GAMES;
+    const gamesElement = document.querySelector("#games");
+    const filterElement = document.querySelector("#filter");
+    const icon = name => `<svg class="status-icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+
+    function hideBrokenImage(image) { image.remove(); }
+
+    const sortedGames = DISPLAY_GAMES
+      .map((game, sourceOrder) => ({ game, sourceOrder }))
+      .sort((a, b) => STATUSES[a.game[2]].order - STATUSES[b.game[2]].order || (a.game[3] ?? 0) - (b.game[3] ?? 0) || a.game[1].localeCompare(b.game[1]) || a.sourceOrder - b.sourceOrder);
+
+    function renderLegend() {
+      const counts = DISPLAY_GAMES.reduce((sum, game) => (sum[game[2]] = (sum[game[2]] || 0) + 1, sum), {});
+      document.querySelector("#legend").innerHTML = Object.entries(STATUSES).map(([key, status]) => `
+        <span class="legend-item" data-status="${key}">${icon(status.icon)}${status.label} · ${counts[key] || 0}</span>
+      `).join("");
+    }
+
+    function renderGames(query = "") {
+      const needle = query.trim().toLocaleLowerCase();
+      const visibleGames = sortedGames.filter(({ game }) => game[1].toLocaleLowerCase().includes(needle));
+
+      gamesElement.innerHTML = visibleGames.length ? visibleGames.map(({ game }) => {
+        const [slug, name, statusKey, boot] = game;
+        const status = STATUSES[statusKey];
+        const imageSource = COVERS[slug];
+        const image = imageSource
+          ? `<img src="${imageSource}" alt="" loading="lazy" decoding="async" onerror="hideBrokenImage(this)">`
+          : "";
+
+        return `<li class="game-row" id="${slug}">
+          <span class="game-icon" aria-hidden="true">${name.trim().replace(/^[^a-z0-9]+/i, "").charAt(0).toUpperCase() || "?"}${image}</span>
+          <span class="game-main"><span class="game-name" title="${name.replaceAll("&", "&amp;").replaceAll("\"", "&quot;")}">${name}</span></span>
+          <span class="boot">${boot == null ? "" : boot.toFixed(1) + " s"}</span>
+          <span class="status" data-status="${statusKey}">${icon(status.icon)}${status.label}</span>
+        </li>`;
+      }).join("") : `<li class="empty">No matching games.</li>`;
+    }
+
+    filterElement.addEventListener("input", event => renderGames(event.target.value));
+    renderLegend();
+    renderGames();
+  </script>
+</body>
+</html>

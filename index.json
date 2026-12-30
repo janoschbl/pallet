@@ -635,7 +635,7 @@
       "source": "steam",
       "needs": null,
       "notes": "Steam lists no Linux build of this server.",
-      "store_app": null,
+      "store_app": 244210,
       "size": {
         "memory": 4096,
         "cpus": 2,
@@ -3608,7 +3608,7 @@
       "source": "steam",
       "needs": null,
       "notes": null,
-      "store_app": null,
+      "store_app": 393420,
       "size": {
         "memory": 4096,
         "cpus": 2,
@@ -3743,7 +3743,7 @@
     {
       "key": "insurgency",
       "name": "Insurgency",
-      "status": "untested",
+      "status": "failed",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -3754,7 +3754,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 9570408608
       },
       "ports": [
         {
@@ -3806,7 +3806,23 @@
       ],
       "terms": null,
       "script": "5f84f3033d3e",
-      "result": null
+      "result": {
+        "status": "failed",
+        "reason": "start 1: the server ended before it was ready, it opened no ports",
+        "spec": "602e00dbce6a",
+        "date": "2026-12-30",
+        "build": "20000984",
+        "files": 1626,
+        "bytes": 9570408608,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "insurgency-sandstorm",
@@ -6267,7 +6283,7 @@
       "source": "steam",
       "needs": null,
       "notes": null,
-      "store_app": null,
+      "store_app": 324080,
       "size": {
         "memory": 4096,
         "cpus": 2,
@@ -8783,7 +8799,7 @@
       "source": "steam",
       "needs": null,
       "notes": null,
-      "store_app": null,
+      "store_app": 2400,
       "size": {
         "memory": 4096,
         "cpus": 2,
@@ -8839,7 +8855,7 @@
       "source": "steam",
       "needs": "token",
       "notes": null,
-      "store_app": null,
+      "store_app": 394690,
       "size": {
         "memory": 4096,
         "cpus": 2,
@@ -9640,7 +9656,7 @@
       "source": "steam",
       "needs": null,
       "notes": null,
-      "store_app": null,
+      "store_app": 366220,
       "size": {
         "memory": 4096,
         "cpus": 2,

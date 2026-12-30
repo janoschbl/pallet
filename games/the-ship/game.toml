@@ -1,5 +1,6 @@
 pallet = 1
 name = "The Ship"
+store_app = 2400
 runtime = "wine"
 draft = true
 

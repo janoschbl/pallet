@@ -31,9 +31,9 @@ pallet test enshrouded
 
 <img src="docs/assets/bars.svg" width="100%" alt="Start times of the verified games">
 
-<a href="https://janoschbl.github.io/pallet-catalog/"><img src="docs/assets/status.png" width="100%" alt="The status page with one crate per game, start times and a list of every game"></a>
+<a href="https://janoschbl.github.io/pallet-catalog/"><img src="docs/assets/status.png" width="100%" alt="The status page, a list of every game with its picture and status"></a>
 
-<p align="center"><sub><a href="https://janoschbl.github.io/pallet-catalog/">Open the status page</a>, with ports, options and test results of every game. A game is verified when it started, stopped and started again on the same data in a VM, with exactly this manifest.</sub></p>
+<p align="center"><sub><a href="https://janoschbl.github.io/pallet-catalog/">Open the status page</a>. A game works when it started, stopped and started again on the same data in a VM, with exactly this manifest.</sub></p>
 
 ### Host with it
 
@@ -60,7 +60,7 @@ After a change to games or results, redraw the pictures and the status page:
 ```sh
 pallet index
 uv run --with fonttools docs/assets/make.py
-uv run --with fonttools docs/assets/site.py
+python3 docs/assets/site.py
 ```
 
 </details>
