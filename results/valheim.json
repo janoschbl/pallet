@@ -1,0 +1,24 @@
+{
+  "status": "verified",
+  "spec": "90091a59dfc3",
+  "date": "2026-12-30",
+  "build": "27032955",
+  "files": 994,
+  "bytes": 2283281786,
+  "first_start": 192.99949349,
+  "second_start": 106.59418562,
+  "stop": 21.421428943,
+  "memory_mb": 1432,
+  "data_mb": 140,
+  "ready": "port 30010 is open",
+  "sockets": [
+    "udp/30011",
+    "udp/30010"
+  ],
+  "query": {
+    "name": "Pallet Valheim server",
+    "map": "Pallet Valheim server",
+    "players": 0,
+    "max_players": 10
+  }
+}

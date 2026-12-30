@@ -1271,7 +1271,7 @@
     {
       "key": "citadel-forged-with-fire",
       "name": "Citadel: Forged with Fire",
-      "status": "untested",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -1282,7 +1282,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 2333197617
       },
       "ports": [
         {
@@ -1330,7 +1330,25 @@
       ],
       "terms": null,
       "script": "885b700df724",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "4685607a3cdd",
+        "date": "2026-12-30",
+        "build": "6394339",
+        "files": 26,
+        "bytes": 2333197617,
+        "first_start": 14.762134021,
+        "second_start": 45.304881777,
+        "stop": 19.323190527,
+        "memory_mb": 1509,
+        "data_mb": 314,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "udp/30011",
+          "udp/30010"
+        ],
+        "query": null
+      }
     },
     {
       "key": "colony-survival",
@@ -1749,7 +1767,7 @@
     {
       "key": "counter-strike-source",
       "name": "Counter-Strike: Source",
-      "status": "untested",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -1760,7 +1778,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 2365873885
       },
       "ports": [
         {
@@ -1812,7 +1830,31 @@
       ],
       "terms": null,
       "script": "8d629219257c",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "e84a2fd6d074",
+        "date": "2026-12-30",
+        "build": "27426644",
+        "files": 1131,
+        "bytes": 2365873885,
+        "first_start": 60.549770855,
+        "second_start": 78.807814748,
+        "stop": 62.357682089,
+        "memory_mb": 140,
+        "data_mb": 140,
+        "ready": "answers queries on 30010",
+        "sockets": [
+          "tcp/30010",
+          "udp/27005",
+          "udp/30010"
+        ],
+        "query": {
+          "name": "Pallet Counter-Strike: Source",
+          "map": "de_dust2",
+          "players": 0,
+          "max_players": 20
+        }
+      }
     },
     {
       "key": "craftopia",
@@ -8919,7 +8961,7 @@
     {
       "key": "unturned",
       "name": "Unturned",
-      "status": "failed",
+      "status": "untested",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -8985,7 +9027,7 @@
         }
       ],
       "terms": null,
-      "script": "ae9f2868884b",
+      "script": "74708a616d7a",
       "result": {
         "status": "failed",
         "reason": "start 1: the server ended before it was ready, it opened no ports",
@@ -9059,7 +9101,7 @@
     {
       "key": "valheim",
       "name": "Valheim",
-      "status": "untested",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -9070,7 +9112,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 2283281786
       },
       "ports": [
         {
@@ -9130,7 +9172,30 @@
       ],
       "terms": null,
       "script": "2b96d3766756",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "90091a59dfc3",
+        "date": "2026-12-30",
+        "build": "27032955",
+        "files": 994,
+        "bytes": 2283281786,
+        "first_start": 192.99949349,
+        "second_start": 106.59418562,
+        "stop": 21.421428943,
+        "memory_mb": 1432,
+        "data_mb": 140,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "udp/30011",
+          "udp/30010"
+        ],
+        "query": {
+          "name": "Pallet Valheim server",
+          "map": "Pallet Valheim server",
+          "players": 0,
+          "max_players": 10
+        }
+      }
     },
     {
       "key": "vein",

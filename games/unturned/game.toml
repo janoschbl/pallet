@@ -20,6 +20,11 @@ copy = { from = ".steam/sdk64/steamclient.so", to = "Unturned_Headless_Data/Plug
 path = "Servers/${server_id}/Config.txt"
 create = "Version 1"
 
+# Without both files the first start only writes them and quits.
+[[file]]
+path = "Servers/${server_id}/Server/Commands.dat"
+create = "\n"
+
 [ready]
 query = "game"
 timeout = 300

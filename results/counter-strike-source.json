@@ -1,0 +1,25 @@
+{
+  "status": "verified",
+  "spec": "e84a2fd6d074",
+  "date": "2026-12-30",
+  "build": "27426644",
+  "files": 1131,
+  "bytes": 2365873885,
+  "first_start": 60.549770855,
+  "second_start": 78.807814748,
+  "stop": 62.357682089,
+  "memory_mb": 140,
+  "data_mb": 140,
+  "ready": "answers queries on 30010",
+  "sockets": [
+    "tcp/30010",
+    "udp/27005",
+    "udp/30010"
+  ],
+  "query": {
+    "name": "Pallet Counter-Strike: Source",
+    "map": "de_dust2",
+    "players": 0,
+    "max_players": 20
+  }
+}

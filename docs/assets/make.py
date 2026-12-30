@@ -399,38 +399,6 @@ def bars():
     p.save("bars")
 
 
-def wall():
-    """Every game with its state."""
-    cols, rh = 3, 23
-    games = sorted(GAMES, key=lambda g: g["name"].lower())
-    rows = math.ceil(len(games) / cols)
-    h = 74 + rows * rh + 18
-    p = Pic(880, h, f"All {len(games)} games of the catalog")
-    p.text("Everything on the shelf", 24, 38, 19, face="display")
-    x = 470
-    for k, a in (("verified", "verified"), ("described", "described"), ("yours", "needs something from you")):
-        mark(p, x, 33, k)
-        x = p.text(a, x + 11, 38, 13, "mute") + 22
-    cw = (880 - 48) / cols
-    for i, g in enumerate(games):
-        c, r = divmod(i, rows)
-        x, y = 24 + c * cw, 78 + r * rh
-        s = "verified" if g["status"] == "verified" else "yours" if g["needs"] else "described"
-        mark(p, x + 6, y, s)
-        name = g["name"] if len(g["name"]) < 34 else g["name"][:32].rstrip() + "…"
-        p.text(name, x + 20, y + 4.7, 13.3, "text" if s == "verified" else "mute")
-    p.save("wall")
-
-
-def mark(p, x, y, kind):
-    if kind == "verified":
-        p.crate(x, y + 7, 7)
-    elif kind == "yours":
-        p.path(f"M{x} {y - 5.5}L{x + 5.5} {y}L{x} {y + 5.5}L{x - 5.5} {y}Z", "text", 1.5)
-    else:
-        p.crate(x, y + 7, 7, "ghost")
-
-
 def host():
     """From an order in a panel to a running server."""
     p = Pic(880, 330, "A hosting panel reads index.json, asks a node over HTTP, the node takes the sealed image from its cache or the store and starts a microVM")
@@ -463,7 +431,7 @@ def host():
 
 
 if __name__ == "__main__":
-    hero(), belt(), anatomy(), bars(), wall(), host()
+    hero(), belt(), anatomy(), bars(), host()
     tile("tile-add", "Paste what you have", "A link is enough for a first draft.", t_add)
     tile("tile-test", "Tested by starting it", "Twice, in a real VM, on the same world.", t_test)
     tile("tile-rootless", "No root needed", "Tests run as your normal user.", t_rootless)

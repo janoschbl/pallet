@@ -169,6 +169,14 @@ impl Settings<'_> {
             bail!("{} has terms you must accept first: {} (then pass --accept-terms <your name>)", self.key, self.game.terms.as_ref().unwrap().url);
         }
         let memory = self.memory.unwrap_or(self.game.size.memory) as u64;
+        // Other work on this computer may give memory back in a while.
+        let t0 = Instant::now();
+        while available_mb() < memory + 1024 && t0.elapsed() < Duration::from_secs(900) {
+            if t0.elapsed() < Duration::from_secs(5) {
+                eprintln!("  waiting for {memory} MB of free memory");
+            }
+            std::thread::sleep(Duration::from_secs(5));
+        }
         if available_mb() < memory + 1024 {
             bail!("{} needs {memory} MB for its VM, this computer has {} MB available. Try --memory", self.key, available_mb());
         }
