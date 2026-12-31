@@ -1,0 +1,24 @@
+{
+  "status": "verified",
+  "spec": "0f03900b8a89",
+  "date": "2026-12-31",
+  "build": "27790895",
+  "files": 310,
+  "bytes": 836418562,
+  "first_start": 57.057999056,
+  "second_start": 53.822037166,
+  "stop": 2.606980048,
+  "memory_mb": 1135,
+  "data_mb": 140,
+  "ready": "answers queries on 30011",
+  "sockets": [
+    "udp/30011",
+    "udp/30010"
+  ],
+  "query": {
+    "name": "My Server",
+    "map": "17022023:21:1:1024",
+    "players": 0,
+    "max_players": 10
+  }
+}

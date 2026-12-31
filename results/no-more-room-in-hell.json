@@ -1,0 +1,26 @@
+{
+  "status": "verified",
+  "spec": "3f9eccfd6846",
+  "date": "2026-12-31",
+  "build": "24996675",
+  "files": 1879,
+  "bytes": 6171249302,
+  "first_start": 18.263657539,
+  "second_start": 17.763264785,
+  "stop": 5.814711022,
+  "memory_mb": 252,
+  "data_mb": 140,
+  "ready": "answers queries on 30010",
+  "sockets": [
+    "tcp/30010",
+    "udp/27005",
+    "udp/27020",
+    "udp/30010"
+  ],
+  "query": {
+    "name": "No More Room in Hell",
+    "map": "nms_northway",
+    "players": 0,
+    "max_players": 8
+  }
+}

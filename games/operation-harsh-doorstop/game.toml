@@ -13,6 +13,11 @@ map = { default = "AAS-TestMap", word = true }
 [launch]
 run = ["./HarshDoorstop/Binaries/Linux/HarshDoorstopServer-Linux-Shipping", "${map}?MaxPlayers=${max_players}", "-log", "-SteamServerName=${server_name}", "-MULTIHOME=0.0.0.0", "-Port=${port.game}", "-QueryPort=${port.query}", "-DisableRCON"]
 
+# Players connect through Steam, so the game port never opens.
+[ready]
+log = "SERVER IS HIBERNATING"
+timeout = 300
+
 [stop]
 signal = "INT"
 

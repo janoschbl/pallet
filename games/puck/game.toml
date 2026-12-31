@@ -17,8 +17,8 @@ server_password = { secret = true }
 max_players = { default = 12 }
 
 [launch]
-run = ["./Puck.x86_64"]
-lib = ["linux64"]
+run = ["./Puck"]
+lib = [".", "linux64"]
 
 [[file]]
 path = "server_configuration.json"

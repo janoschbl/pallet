@@ -1,9 +1,10 @@
 pallet = 1
 name = "Portal Knights"
 store_app = 374040
+needs = "steam-account"
 runtime = "wine"
 draft = true
-notes = "dedicated_server/server_config.json repeats some keys, only the first of each is set. dedicated_server/server_config.json must exist before its values can be set. This app may need a Steam account that owns the game."
+notes = "dedicated_server/server_config.json repeats some keys, only the first of each is set. dedicated_server/server_config.json must exist before its values can be set."
 
 [source]
 steam = 374040

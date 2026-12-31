@@ -26,8 +26,8 @@ run = ["./MidnightGhostHunt/Binaries/Win64/MidnightGhostHuntServer-Win64-Shippin
 display = true
 log = "MidnightGhostHunt/Saved/Logs/MidnightGhostHunt.log"
 
+# The server lists itself with Epic and never answers Steam queries.
 [ready]
-query = "query"
 timeout = 400
 
 [stop]

@@ -1,0 +1,23 @@
+{
+  "status": "verified",
+  "spec": "d4e4658d102b",
+  "date": "2026-12-31",
+  "build": "6545346",
+  "files": 36,
+  "bytes": 437877016,
+  "first_start": 7.007317876,
+  "second_start": 4.504423362,
+  "stop": 1.105459424,
+  "memory_mb": 174,
+  "data_mb": 140,
+  "ready": "answers queries on 30011",
+  "sockets": [
+    "udp/30011"
+  ],
+  "query": {
+    "name": "Pallet Modiverse",
+    "map": "Paradise",
+    "players": 0,
+    "max_players": 128
+  }
+}

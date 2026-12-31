@@ -16,7 +16,7 @@ server_password = { secret = true }
 
 [launch]
 run = ["./OnsetServer", "--noinput"]
-lib = ["linux64"]
+lib = [".", "linux64"]
 
 [[file]]
 path = "server_config.json"

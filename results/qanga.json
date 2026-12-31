@@ -1,0 +1,23 @@
+{
+  "status": "verified",
+  "spec": "55e13c953add",
+  "date": "2026-12-31",
+  "build": "27739594",
+  "files": 146,
+  "bytes": 2119339544,
+  "first_start": 30.301448401,
+  "second_start": 28.792973482,
+  "stop": 1.51187406,
+  "memory_mb": 1339,
+  "data_mb": 141,
+  "ready": "answers queries on 30011",
+  "sockets": [
+    "udp/30011"
+  ],
+  "query": {
+    "name": "Pallet QANGA",
+    "map": "Universe",
+    "players": 0,
+    "max_players": 50
+  }
+}

@@ -2,23 +2,47 @@ pallet = 1
 name = "Nova-Life: Amboise"
 store_app = 885570
 runtime = "steamrt-debian"
-draft = true
-notes = "The egg does not pass the game port to the server, check [ports]."
 
 [source]
 steam = 1665030
 
 [ports]
-game = "udp"
+game = "both"
 
 [options]
 server_name = { default = "Pallet Nova-Life: Amboise", max = 64 }
+max_players = { default = 16, min = 1, max = 200 }
 
+# The name is a folder under Servers, the players see serverListName.
 [launch]
-run = ["./nova-life.x86_64", "-batchmode", "-nographics", "-startServer", "${server_name}"]
+run = ["./nova-life.x86_64", "-batchmode", "-nographics", "-startServer", "pallet"]
 lib = ["linux64"]
 
+[[file]]
+path = "Servers/pallet/Config/server.json"
+create = '''
+{
+  "serverName": "pallet",
+  "serverListName": "",
+  "serverSlot": 16,
+  "serverPort": 7777,
+  "isPublicServer": false,
+  "useAdminPinAuth": false,
+  "tabletUrl": "",
+  "isWhitelisted": false,
+  "useWhitelistProtection": false,
+  "whitelist": { "intro": "", "questions": [], "date": "" },
+  "autoSaveIntervalSeconds": 1800,
+  "disconnectClientsBeforeStop": true,
+  "mapId": 0,
+  "serverFramerate": 60,
+  "hasShop": false
+}
+'''
+set = { serverListName = "${server_name}", serverSlot = "${max_players}", serverPort = "${port.game}" }
+
 [ready]
+log = "Server launched in"
 timeout = 400
 
 [stop]

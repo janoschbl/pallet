@@ -18,11 +18,12 @@ server_password = { secret = true }
 server_savegame = { default = "savedgame1", max = 32 }
 server_motd = { default = "Welcome to the server.", max = 64 }
 difficulty = { default = "Normal", choices = ["Normal", "Peaceful", "Easy", "Hard", "Survival", "Challenge", "Legend", "Custom"] }
-pvp = { default = 1, min = 0, max = 1 }
+pve = { default = 1, min = 0, max = 1 }
 
 [launch]
 run = ["./LF/Binaries/Win64/LFServer-Win64-Shipping.exe", "?listen", "-Port=${port.game}", "-QueryPort=${port.query}", "-console", "-log", "--CRASHREPORTS"]
 display = true
+env = { SteamAppId = "1377380" }
 log = "LF/Saved/Logs/LF.log"
 
 [[file]]
@@ -139,10 +140,10 @@ set = { Difficulty = "${difficulty}" }
 [[file]]
 path = "LF/Saved/Config/ServerSettings.ini"
 section = "GameSettings/General"
-set = { MODSelect = "${pvp}" }
+set = { MODSelect = "${pve}" }
 
+# Players connect through Epic, the server never answers Steam queries.
 [ready]
-query = "query"
 timeout = 400
 
 [stop]

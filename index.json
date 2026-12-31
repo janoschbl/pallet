@@ -4901,7 +4901,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 2302031332
       },
       "ports": [
         {
@@ -5004,8 +5004,24 @@
         }
       ],
       "terms": null,
-      "script": "f7902d326191",
-      "result": null
+      "script": "26f30631ba09",
+      "result": {
+        "status": "failed",
+        "reason": "start 1: not ready after 400 s, it opened udp/30010, udp/30012",
+        "spec": "0d1608395fac",
+        "date": "2026-12-31",
+        "build": "24778455",
+        "files": 226,
+        "bytes": 2302031332,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "military-conflict-vietnam",
@@ -5166,7 +5182,7 @@
     {
       "key": "modiverse",
       "name": "Modiverse",
-      "status": "draft",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -5177,7 +5193,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 437877016
       },
       "ports": [
         {
@@ -5225,12 +5241,34 @@
       ],
       "terms": null,
       "script": "fe77d32ec732",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "d4e4658d102b",
+        "date": "2026-12-31",
+        "build": "6545346",
+        "files": 36,
+        "bytes": 437877016,
+        "first_start": 7.007317876,
+        "second_start": 4.504423362,
+        "stop": 1.105459424,
+        "memory_mb": 174,
+        "data_mb": 140,
+        "ready": "answers queries on 30011",
+        "sockets": [
+          "udp/30011"
+        ],
+        "query": {
+          "name": "Pallet Modiverse",
+          "map": "Paradise",
+          "players": 0,
+          "max_players": 128
+        }
+      }
     },
     {
       "key": "mordhau",
       "name": "MORDHAU",
-      "status": "untested",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -5241,7 +5279,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 5616081878
       },
       "ports": [
         {
@@ -5309,7 +5347,25 @@
       ],
       "terms": null,
       "script": "32931ac81330",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "dde8b99dae58",
+        "date": "2026-12-31",
+        "build": "16147292",
+        "files": 124,
+        "bytes": 5616081878,
+        "first_start": 20.779338373,
+        "second_start": 15.018076504,
+        "stop": 1.607511929,
+        "memory_mb": 370,
+        "data_mb": 140,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "udp/30011",
+          "udp/30010"
+        ],
+        "query": null
+      }
     },
     {
       "key": "mount-blade-ii-bannerlord",
@@ -5365,11 +5421,11 @@
       "notes": null,
       "store_app": 1371580,
       "size": {
-        "memory": 4096,
+        "memory": 8192,
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 8429886638
       },
       "ports": [
         {
@@ -5500,7 +5556,23 @@
       ],
       "terms": null,
       "script": "0e686e1c0e4f",
-      "result": null
+      "result": {
+        "status": "failed",
+        "reason": "start 1: 4096 MB of memory are not enough, raise size.memory",
+        "spec": "9e8f3e1cc005",
+        "date": "2026-12-31",
+        "build": "27622012",
+        "files": 207,
+        "bytes": 8429886638,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "necesse",
@@ -5589,7 +5661,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 7560117505
       },
       "ports": [
         {
@@ -5680,8 +5752,8 @@
           "label": null
         },
         {
-          "name": "pvp",
-          "env": "PVP",
+          "name": "pve",
+          "env": "PVE",
           "type": "number",
           "default": 1,
           "min": 0,
@@ -5693,13 +5765,29 @@
         }
       ],
       "terms": null,
-      "script": "5f5bb6c03541",
-      "result": null
+      "script": "5dee6ef79922",
+      "result": {
+        "status": "failed",
+        "reason": "start 1: not ready after 400 s, it opened udp/30010",
+        "spec": "974b88329ed8",
+        "date": "2026-12-31",
+        "build": "20201504",
+        "files": 341,
+        "bytes": 7560117505,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "nightingale",
       "name": "Nightingale",
-      "status": "untested",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -5710,7 +5798,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 11228524723
       },
       "ports": [
         {
@@ -5746,7 +5834,25 @@
       ],
       "terms": null,
       "script": "f3582ce9d1a1",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "b532feb2f4fd",
+        "date": "2026-12-31",
+        "build": "22204011",
+        "files": 121,
+        "bytes": 11228524723,
+        "first_start": 12.262349399,
+        "second_start": 8.509706714,
+        "stop": 10.039977941,
+        "memory_mb": 1985,
+        "data_mb": 385,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "local-tcp/30011",
+          "udp/30010"
+        ],
+        "query": null
+      }
     },
     {
       "key": "no-love-lost",
@@ -5758,11 +5864,11 @@
       "notes": null,
       "store_app": 1873120,
       "size": {
-        "memory": 4096,
+        "memory": 8192,
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 4734529467
       },
       "ports": [
         {
@@ -5798,12 +5904,28 @@
       ],
       "terms": null,
       "script": "0b7b0399a5a2",
-      "result": null
+      "result": {
+        "status": "failed",
+        "reason": "start 1: 4096 MB of memory are not enough, raise size.memory",
+        "spec": "4f8b1c68523c",
+        "date": "2026-12-31",
+        "build": "14189855",
+        "files": 214,
+        "bytes": 4734529467,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "no-more-room-in-hell",
       "name": "No More Room in Hell",
-      "status": "draft",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -5814,7 +5936,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 6171249302
       },
       "ports": [
         {
@@ -5854,7 +5976,32 @@
       ],
       "terms": null,
       "script": "0b1d79e8660b",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "3f9eccfd6846",
+        "date": "2026-12-31",
+        "build": "24996675",
+        "files": 1879,
+        "bytes": 6171249302,
+        "first_start": 18.263657539,
+        "second_start": 17.763264785,
+        "stop": 5.814711022,
+        "memory_mb": 252,
+        "data_mb": 140,
+        "ready": "answers queries on 30010",
+        "sockets": [
+          "tcp/30010",
+          "udp/27005",
+          "udp/27020",
+          "udp/30010"
+        ],
+        "query": {
+          "name": "No More Room in Hell",
+          "map": "nms_northway",
+          "players": 0,
+          "max_players": 8
+        }
+      }
     },
     {
       "key": "no-one-survived",
@@ -5866,11 +6013,11 @@
       "notes": null,
       "store_app": 1963370,
       "size": {
-        "memory": 4096,
+        "memory": 8192,
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 13035296476
       },
       "ports": [
         {
@@ -6004,29 +6151,45 @@
       ],
       "terms": null,
       "script": "b1d751ffd27e",
-      "result": null
+      "result": {
+        "status": "failed",
+        "reason": "start 1: 4096 MB of memory are not enough, raise size.memory",
+        "spec": "1ca6aa8885fd",
+        "date": "2026-12-31",
+        "build": "25595893",
+        "files": 138,
+        "bytes": 13035296476,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "nova-life-amboise",
       "name": "Nova-Life: Amboise",
-      "status": "draft",
+      "status": "untested",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
-      "notes": "The egg does not pass the game port to the server, check [ports].",
+      "notes": null,
       "store_app": 885570,
       "size": {
         "memory": 4096,
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 8189445802
       },
       "ports": [
         {
           "name": "game",
           "env": "SERVER_PORT",
-          "proto": "udp",
+          "proto": "both",
           "fixed": null,
           "offset": null,
           "private": false
@@ -6044,11 +6207,39 @@
           "required": false,
           "secret": false,
           "label": null
+        },
+        {
+          "name": "max_players",
+          "env": "MAX_PLAYERS",
+          "type": "number",
+          "default": 16,
+          "min": 1,
+          "max": 200,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
         }
       ],
       "terms": null,
-      "script": "6af4c1f176fb",
-      "result": null
+      "script": "848c15017283",
+      "result": {
+        "status": "failed",
+        "reason": "start 1: not ready after 400 s, it opened no ports",
+        "spec": "05757c243792",
+        "date": "2026-12-31",
+        "build": "22618235",
+        "files": 271,
+        "bytes": 8189445802,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "onset",
@@ -6064,7 +6255,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 387123414
       },
       "ports": [
         {
@@ -6103,8 +6294,24 @@
         }
       ],
       "terms": null,
-      "script": "17f230ee372c",
-      "result": null
+      "script": "92f8fad047be",
+      "result": {
+        "status": "failed",
+        "reason": "start 1: the server ended before it was ready, it opened no ports",
+        "spec": "ceec060f19e6",
+        "date": "2026-12-31",
+        "build": "8141104",
+        "files": 757,
+        "bytes": 387123414,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "operation-harsh-doorstop",
@@ -6120,7 +6327,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 7102054803
       },
       "ports": [
         {
@@ -6179,13 +6386,29 @@
         }
       ],
       "terms": null,
-      "script": "8f4d493d9517",
-      "result": null
+      "script": "968db9e48fb1",
+      "result": {
+        "status": "failed",
+        "reason": "start 1: not ready after 180 s, it opened udp/30011",
+        "spec": "9a8c4c90ed1b",
+        "date": "2026-12-31",
+        "build": "26092802",
+        "files": 63,
+        "bytes": 7102054803,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "palworld",
       "name": "Palworld",
-      "status": "untested",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -6196,7 +6419,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 5061669341
       },
       "ports": [
         {
@@ -6244,7 +6467,26 @@
       ],
       "terms": null,
       "script": "e44312df22a8",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "98caae1cb8ef",
+        "date": "2026-12-31",
+        "build": "27406539",
+        "files": 20,
+        "bytes": 5061669341,
+        "first_start": 22.022526987,
+        "second_start": 18.26524004,
+        "stop": 10.813672132,
+        "memory_mb": 1009,
+        "data_mb": 140,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "udp/27015",
+          "tcp/30011",
+          "udp/30010"
+        ],
+        "query": null
+      }
     },
     {
       "key": "pavlov-vr",
@@ -6325,7 +6567,7 @@
     {
       "key": "pixark",
       "name": "PixARK",
-      "status": "untested",
+      "status": "failed",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -6336,7 +6578,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 2503782709
       },
       "ports": [
         {
@@ -6412,12 +6654,28 @@
       ],
       "terms": null,
       "script": "82f0bcb476c0",
-      "result": null
+      "result": {
+        "status": "failed",
+        "reason": "start 1: the server ended before it was ready, it opened udp/30011",
+        "spec": "b3b19579134f",
+        "date": "2026-12-31",
+        "build": "27776636",
+        "files": 68634,
+        "bytes": 2503782709,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "plains-of-pain",
       "name": "Plains of Pain",
-      "status": "draft",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -6428,7 +6686,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 836418562
       },
       "ports": [
         {
@@ -6512,7 +6770,30 @@
       ],
       "terms": null,
       "script": "d4ebd7e621e7",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "0f03900b8a89",
+        "date": "2026-12-31",
+        "build": "27790895",
+        "files": 310,
+        "bytes": 836418562,
+        "first_start": 57.057999056,
+        "second_start": 53.822037166,
+        "stop": 2.606980048,
+        "memory_mb": 1135,
+        "data_mb": 140,
+        "ready": "answers queries on 30011",
+        "sockets": [
+          "udp/30011",
+          "udp/30010"
+        ],
+        "query": {
+          "name": "My Server",
+          "map": "17022023:21:1:1024",
+          "players": 0,
+          "max_players": 10
+        }
+      }
     },
     {
       "key": "portal-knights",
@@ -6520,8 +6801,8 @@
       "status": "draft",
       "runtime": "wine",
       "source": "steam",
-      "needs": null,
-      "notes": "dedicated_server/server_config.json repeats some keys, only the first of each is set. dedicated_server/server_config.json must exist before its values can be set. This app may need a Steam account that owns the game.",
+      "needs": "steam-account",
+      "notes": "dedicated_server/server_config.json repeats some keys, only the first of each is set. dedicated_server/server_config.json must exist before its values can be set.",
       "store_app": 374040,
       "size": {
         "memory": 4096,
@@ -6616,7 +6897,7 @@
     {
       "key": "project-zomboid",
       "name": "Project Zomboid",
-      "status": "untested",
+      "status": "failed",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -6627,7 +6908,7 @@
         "cpus": 4,
         "disk": 20,
         "snapshot": true,
-        "download": null
+        "download": 7336175950
       },
       "ports": [
         {
@@ -6675,7 +6956,23 @@
       ],
       "terms": null,
       "script": "21b70e001e6a",
-      "result": null
+      "result": {
+        "status": "failed",
+        "reason": "start 1: the server ended before it was ready, it opened no ports",
+        "spec": "017a8e7a07e7",
+        "date": "2026-12-31",
+        "build": "27379959",
+        "files": 39145,
+        "bytes": 7336175950,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "puck",
@@ -6691,7 +6988,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 324741159
       },
       "ports": [
         {
@@ -6750,13 +7047,29 @@
         }
       ],
       "terms": null,
-      "script": "9d17cc95fa98",
-      "result": null
+      "script": "13a1103f8a94",
+      "result": {
+        "status": "failed",
+        "reason": "start 1: the server ended before it was ready, it opened no ports",
+        "spec": "b9012e2b16d1",
+        "date": "2026-12-31",
+        "build": "27500815",
+        "files": 258,
+        "bytes": 324741159,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "qanga",
       "name": "QANGA",
-      "status": "draft",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -6767,7 +7080,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 2119339544
       },
       "ports": [
         {
@@ -6815,7 +7128,29 @@
       ],
       "terms": null,
       "script": "7ad2567c4ef5",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "55e13c953add",
+        "date": "2026-12-31",
+        "build": "27739594",
+        "files": 146,
+        "bytes": 2119339544,
+        "first_start": 30.301448401,
+        "second_start": 28.792973482,
+        "stop": 1.51187406,
+        "memory_mb": 1339,
+        "data_mb": 141,
+        "ready": "answers queries on 30011",
+        "sockets": [
+          "udp/30011"
+        ],
+        "query": {
+          "name": "Pallet QANGA",
+          "map": "Universe",
+          "players": 0,
+          "max_players": 50
+        }
+      }
     },
     {
       "key": "quake-live",
@@ -6893,7 +7228,7 @@
     {
       "key": "rising-world",
       "name": "Rising World",
-      "status": "draft",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -6904,7 +7239,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 2792735508
       },
       "ports": [
         {
@@ -6992,7 +7327,26 @@
       ],
       "terms": null,
       "script": "e0db31fd85f3",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "69ab8cec7fee",
+        "date": "2026-12-31",
+        "build": "27483588",
+        "files": 475,
+        "bytes": 2792735508,
+        "first_start": 14.01208144,
+        "second_start": 4.002892372,
+        "stop": 1.406539588,
+        "memory_mb": 759,
+        "data_mb": 142,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "udp/30010",
+          "tcp/30009",
+          "udp/30009"
+        ],
+        "query": null
+      }
     },
     {
       "key": "risk-of-rain-2",
@@ -7001,14 +7355,14 @@
       "runtime": "wine",
       "source": "steam",
       "needs": null,
-      "notes": null,
+      "notes": "Steam lists the server package as empty since late 2025, so there is no program to start.",
       "store_app": 632360,
       "size": {
         "memory": 4096,
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 125162721
       },
       "ports": [
         {
@@ -7088,7 +7442,23 @@
       ],
       "terms": null,
       "script": "f453415a128d",
-      "result": null
+      "result": {
+        "status": "failed",
+        "reason": "start 1: the server ended before it was ready, it opened no ports",
+        "spec": "39944f52d07c",
+        "date": "2026-12-31",
+        "build": "20243729",
+        "files": 9,
+        "bytes": 125162721,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "runescape-dragonwilds",
@@ -7161,7 +7531,7 @@
     {
       "key": "rust",
       "name": "Rust",
-      "status": "untested",
+      "status": "failed",
       "runtime": "rust",
       "source": "steam",
       "needs": null,
@@ -7172,7 +7542,7 @@
         "cpus": 4,
         "disk": 20,
         "snapshot": true,
-        "download": null
+        "download": 5691142208
       },
       "ports": [
         {
@@ -7296,12 +7666,28 @@
       ],
       "terms": null,
       "script": "e4022be0354d",
-      "result": null
+      "result": {
+        "status": "failed",
+        "reason": "start 1: stopped the VM, this computer is running out of memory",
+        "spec": "7cb1a4448f05",
+        "date": "2026-12-31",
+        "build": "27502668",
+        "files": 1869,
+        "bytes": 5691142208,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "satisfactory",
       "name": "Satisfactory",
-      "status": "untested",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -7312,7 +7698,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 3003950007
       },
       "ports": [
         {
@@ -7335,7 +7721,26 @@
       "options": [],
       "terms": null,
       "script": "cb56463ee548",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "a1fdf8b3199e",
+        "date": "2026-12-31",
+        "build": "27395949",
+        "files": 1184,
+        "bytes": 3003950007,
+        "first_start": 10.760682988,
+        "second_start": 10.014186689,
+        "stop": 1.706357903,
+        "memory_mb": 238,
+        "data_mb": 139,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "tcp/30010",
+          "tcp/30011",
+          "udp/30010"
+        ],
+        "query": null
+      }
     },
     {
       "key": "scp-5k",

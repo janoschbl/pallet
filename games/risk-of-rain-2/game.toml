@@ -3,6 +3,7 @@ name = "Risk of Rain 2"
 store_app = 632360
 runtime = "wine"
 draft = true
+notes = "Steam lists the server package as empty since late 2025, so there is no program to start."
 
 [source]
 steam = 1180760
