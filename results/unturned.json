@@ -1,8 +1,8 @@
 {
   "status": "failed",
   "reason": "start 1: the server ended before it was ready, it opened no ports",
-  "spec": "8121c92a8a91",
-  "date": "2026-12-30",
+  "spec": "758f228e2c43",
+  "date": "2026-12-31",
   "build": "27634423",
   "files": 10358,
   "bytes": 2044627643,

@@ -25,9 +25,14 @@ create = "Version 1"
 path = "Servers/${server_id}/Server/Commands.dat"
 create = "\n"
 
+# On a new disk the first run only sets up Steam and quits.
+[[prepare]]
+run = ["bash", "-c", "export LD_LIBRARY_PATH=$PWD/Unturned_Headless_Data/Plugins/x86_64; timeout 200 ./Unturned_Headless.x86_64 -batchmode -nographics -bind 0.0.0.0 -port ${port.game} +InternetServer/${server_id}; echo done > .steam-ready"]
+creates = ".steam-ready"
+
 [ready]
 query = "game"
-timeout = 300
+timeout = 600
 
 [stop]
 console = "shutdown"

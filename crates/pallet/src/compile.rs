@@ -334,4 +334,22 @@ max = { default = 3 }
         let p = parse(&game(), &rt(), "${win:a/b}").unwrap();
         assert_eq!(p, vec![Part::Lit(r"Z:\home\container\a\b".into())]);
     }
+
+    /// A busy host delivers a console line in pieces, further apart than one read.
+    #[test]
+    fn a_split_stop_line_still_stops() {
+        use std::io::Write;
+        use std::process::{Command, Stdio};
+        let at = RUNNER.find("if IFS= read -r -t 1 line").unwrap();
+        let end = at + RUNNER[at..].find("\n    fi\n").unwrap() + 8;
+        let script = format!("send() {{ echo \"sent $1\"; }}; part=''; stop=''; while [[ -z $stop ]]; do {}\ndone; echo stopped", &RUNNER[at..end]);
+        let mut p = Command::new("timeout").args(["8", "bash", "-c", &script]).stdin(Stdio::piped()).stdout(Stdio::piped()).spawn().unwrap();
+        let mut i = p.stdin.take().unwrap();
+        for piece in ["say he", "llo\n__pallet_", "stop__\n"] {
+            i.write_all(piece.as_bytes()).unwrap();
+            std::thread::sleep(std::time::Duration::from_millis(1300));
+        }
+        let out = p.wait_with_output().unwrap();
+        assert_eq!(String::from_utf8_lossy(&out.stdout), "sent say hello\nstopped\n");
+    }
 }

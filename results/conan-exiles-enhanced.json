@@ -1,0 +1,17 @@
+{
+  "status": "failed",
+  "reason": "second start on the same data: start 2: the server did not stop within 180 s",
+  "spec": "bdcf7a2f063e",
+  "date": "2026-12-31",
+  "build": "27518758",
+  "files": 236,
+  "bytes": 4652534682,
+  "first_start": null,
+  "second_start": null,
+  "stop": null,
+  "memory_mb": null,
+  "data_mb": null,
+  "ready": null,
+  "sockets": [],
+  "query": null
+}

@@ -261,7 +261,7 @@ stop_server() {
   finish "$CHILD" INT 30
 }
 serve() { # DIR COMMAND...
-  local dir="$1" line rc=0 stop='' in=/dev/null; shift
+  local dir="$1" line part='' rc=0 stop='' in=/dev/null; shift
   if [[ -n $TTY ]]; then
     line="$(printf '%q ' "$@")"; set -- script -qefc "$line" /dev/null
   fi
@@ -286,11 +286,13 @@ serve() { # DIR COMMAND...
   watch_ready & local watcher=$!
   while [[ -z $stop ]] && kill -0 "$CHILD" 2>/dev/null; do
     if IFS= read -r -t 1 line; then
-      case "$line" in
+      line="$part$line" part=''
+      case "${line%$'\r'}" in
         __pallet_stop__ | __steamcmd_stop__) stop=1 ;;
-        *) send "$line" ;;
+        *) send "${line%$'\r'}" ;;
       esac
-    elif (( $? <= 128 )); then sleep 1
+    elif (( $? > 128 )); then part+="$line"  # timed out in the middle of a line
+    else sleep 1
     fi
   done
   [[ -n $stop ]] && stop_server

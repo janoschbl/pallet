@@ -4,7 +4,7 @@
     {
       "key": "7-days-to-die",
       "name": "7 Days to Die",
-      "status": "untested",
+      "status": "failed",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -15,7 +15,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": true,
-        "download": null
+        "download": 17193316474
       },
       "ports": [
         {
@@ -62,13 +62,29 @@
         }
       ],
       "terms": null,
-      "script": "e7c5c35bb8fd",
-      "result": null
+      "script": "8c1d1e9a95f2",
+      "result": {
+        "status": "failed",
+        "reason": "start 1: the server ended before it was ready, it opened tcp/30011",
+        "spec": "fb89acb0c6d8",
+        "date": "2026-12-31",
+        "build": "27247313",
+        "files": 17664,
+        "bytes": 17193316474,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "abiotic-factor",
       "name": "Abiotic Factor",
-      "status": "draft",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -79,7 +95,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 3403640461
       },
       "ports": [
         {
@@ -150,8 +166,31 @@
         }
       ],
       "terms": null,
-      "script": "c9b96900e7bc",
-      "result": null
+      "script": "dcaeba105c12",
+      "result": {
+        "status": "verified",
+        "spec": "c9bdf3f10954",
+        "date": "2026-12-31",
+        "build": "27221851",
+        "files": 43,
+        "bytes": 3403640461,
+        "first_start": 112.350113087,
+        "second_start": 15.519501846,
+        "stop": 0.828813221,
+        "memory_mb": 1519,
+        "data_mb": 1646,
+        "ready": "answers queries on 30011",
+        "sockets": [
+          "udp/30011",
+          "udp/30010"
+        ],
+        "query": {
+          "name": "Pallet Abiotic Factor",
+          "map": "",
+          "players": 0,
+          "max_players": 6
+        }
+      }
     },
     {
       "key": "american-truck-simulator",
@@ -189,7 +228,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "320d7c6fd750",
+      "script": "1b8d34651ebd",
       "result": null
     },
     {
@@ -284,7 +323,7 @@
         "url": "https://survivetheark.com/index.php?/server-hosting/",
         "label": "ARK server terms"
       },
-      "script": "e0784d345edf",
+      "script": "9a2f280f0814",
       "result": null
     },
     {
@@ -368,7 +407,7 @@
         }
       ],
       "terms": null,
-      "script": "bc4b410d7572",
+      "script": "af20ccfb8a7a",
       "result": null
     },
     {
@@ -448,7 +487,7 @@
         }
       ],
       "terms": null,
-      "script": "caddcdc356f8",
+      "script": "b37a634dbceb",
       "result": null
     },
     {
@@ -548,13 +587,13 @@
         }
       ],
       "terms": null,
-      "script": "cba834fffd5c",
+      "script": "9b9eef4f6b56",
       "result": null
     },
     {
       "key": "arma-reforger",
       "name": "Arma Reforger",
-      "status": "untested",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -565,7 +604,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": true,
-        "download": null
+        "download": 12093688410
       },
       "ports": [
         {
@@ -624,8 +663,31 @@
         }
       ],
       "terms": null,
-      "script": "45b6e591fec2",
-      "result": null
+      "script": "1b4c19566f3e",
+      "result": {
+        "status": "verified",
+        "spec": "6324ed5e9b20",
+        "date": "2026-12-31",
+        "build": "26634883",
+        "files": 63,
+        "bytes": 12093688410,
+        "first_start": 109.97000406,
+        "second_start": 100.14356633,
+        "stop": 8.367788999,
+        "memory_mb": 2423,
+        "data_mb": 139,
+        "ready": "answers queries on 30011",
+        "sockets": [
+          "udp/30010",
+          "udp/30011"
+        ],
+        "query": {
+          "name": "Pallet Arma Reforger server",
+          "map": "#AR-Campaign_ScenarioName_Everon",
+          "players": 0,
+          "max_players": 64
+        }
+      }
     },
     {
       "key": "assetto-corsa",
@@ -633,7 +695,7 @@
       "status": "draft",
       "runtime": "steamrt-debian",
       "source": "steam",
-      "needs": null,
+      "needs": "steam-account",
       "notes": "Steam lists no Linux build of this server.",
       "store_app": 244210,
       "size": {
@@ -688,7 +750,7 @@
         }
       ],
       "terms": null,
-      "script": "3600fa372a92",
+      "script": "471dfc4afdcd",
       "result": null
     },
     {
@@ -705,7 +767,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 451306265
       },
       "ports": [
         {
@@ -752,13 +814,29 @@
         }
       ],
       "terms": null,
-      "script": "3df3f1eb1b04",
-      "result": null
+      "script": "684fdfeb12aa",
+      "result": {
+        "status": "failed",
+        "reason": "start 1: not ready after 180 s, it opened tcp/1985, udp/30011",
+        "spec": "df6923ca0e9a",
+        "date": "2026-12-31",
+        "build": "27698661",
+        "files": 18,
+        "bytes": 451306265,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "astroneer",
       "name": "ASTRONEER",
-      "status": "draft",
+      "status": "failed",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -769,7 +847,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 2921328546
       },
       "ports": [
         {
@@ -844,8 +922,24 @@
         }
       ],
       "terms": null,
-      "script": "552c69e6e27d",
-      "result": null
+      "script": "6ce0a9d8bc81",
+      "result": {
+        "status": "failed",
+        "reason": "start 1: the server was ready but ended within the next seconds",
+        "spec": "b40535bb3abb",
+        "date": "2026-12-31",
+        "build": "26592664",
+        "files": 236,
+        "bytes": 2921328546,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "avorion",
@@ -948,7 +1042,7 @@
         }
       ],
       "terms": null,
-      "script": "b0e6285f242b",
+      "script": "b7e3a7e77410",
       "result": {
         "status": "verified",
         "spec": "b2b9e0e709a6",
@@ -1022,7 +1116,7 @@
         }
       ],
       "terms": null,
-      "script": "b7c92971a669",
+      "script": "a470a2f15568",
       "result": null
     },
     {
@@ -1098,7 +1192,7 @@
         }
       ],
       "terms": null,
-      "script": "62cecc08acdd",
+      "script": "80adeceaf6ca",
       "result": {
         "status": "verified",
         "spec": "4d83b8534988",
@@ -1121,7 +1215,7 @@
     {
       "key": "battalion-legacy",
       "name": "BATTALION: Legacy",
-      "status": "draft",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -1132,7 +1226,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 2097405451
       },
       "ports": [
         {
@@ -1154,8 +1248,30 @@
       ],
       "options": [],
       "terms": null,
-      "script": "22ad0ad23959",
-      "result": null
+      "script": "4a55e9b1c6c3",
+      "result": {
+        "status": "verified",
+        "spec": "0b9843bedd8e",
+        "date": "2026-12-31",
+        "build": "9333212",
+        "files": 60,
+        "bytes": 2097405451,
+        "first_start": 16.534883033,
+        "second_start": 11.265785752,
+        "stop": 1.71145959,
+        "memory_mb": 322,
+        "data_mb": 140,
+        "ready": "answers queries on 30011",
+        "sockets": [
+          "udp/30011"
+        ],
+        "query": {
+          "name": "Pallet Battalion",
+          "map": "Coastal",
+          "players": 0,
+          "max_players": 12
+        }
+      }
     },
     {
       "key": "black-mesa-source",
@@ -1222,7 +1338,7 @@
         }
       ],
       "terms": null,
-      "script": "941acfc49f0c",
+      "script": "c79dd3a7b80b",
       "result": null
     },
     {
@@ -1266,7 +1382,7 @@
         }
       ],
       "terms": null,
-      "script": "a02699a3a4a9",
+      "script": "07a4c11faf4c",
       "result": null
     },
     {
@@ -1330,7 +1446,7 @@
         }
       ],
       "terms": null,
-      "script": "d23dc865a997",
+      "script": "7e705ad4e6bc",
       "result": {
         "status": "verified",
         "spec": "4685607a3cdd",
@@ -1354,7 +1470,7 @@
     {
       "key": "colony-survival",
       "name": "Colony Survival",
-      "status": "draft",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -1365,7 +1481,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 337304708
       },
       "ports": [
         {
@@ -1424,13 +1540,31 @@
         }
       ],
       "terms": null,
-      "script": "16c5bed82dea",
-      "result": null
+      "script": "fddac427388a",
+      "result": {
+        "status": "verified",
+        "spec": "c0ed547c0798",
+        "date": "2026-12-31",
+        "build": "27085878",
+        "files": 1456,
+        "bytes": 337304708,
+        "first_start": 26.81593373,
+        "second_start": 23.106872782,
+        "stop": 2.122474027,
+        "memory_mb": 279,
+        "data_mb": 146,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "tcp/30010",
+          "udp/27101"
+        ],
+        "query": null
+      }
     },
     {
       "key": "conan-exiles-enhanced",
       "name": "Conan Exiles Enhanced",
-      "status": "untested",
+      "status": "failed",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -1441,7 +1575,7 @@
         "cpus": 4,
         "disk": 20,
         "snapshot": true,
-        "download": null
+        "download": 4652534682
       },
       "ports": [
         {
@@ -1496,8 +1630,24 @@
         }
       ],
       "terms": null,
-      "script": "dc1eb24a1889",
-      "result": null
+      "script": "16dba5089e8f",
+      "result": {
+        "status": "failed",
+        "reason": "second start on the same data: start 2: the server did not stop within 180 s",
+        "spec": "bdcf7a2f063e",
+        "date": "2026-12-31",
+        "build": "27518758",
+        "files": 236,
+        "bytes": 4652534682,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "core-keeper",
@@ -1572,7 +1722,7 @@
         }
       ],
       "terms": null,
-      "script": "c755cef08f21",
+      "script": "3982e771d5a4",
       "result": {
         "status": "verified",
         "spec": "04fadd512e7f",
@@ -1596,7 +1746,7 @@
     {
       "key": "counter-strike-1-6",
       "name": "Counter-Strike 1.6",
-      "status": "stale",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -1658,18 +1808,18 @@
         }
       ],
       "terms": null,
-      "script": "3ae5be2206bf",
+      "script": "9fcf0a2cb107",
       "result": {
         "status": "verified",
-        "spec": "61b31b339898",
-        "date": "2026-12-30",
+        "spec": "40ece301f114",
+        "date": "2026-12-31",
         "build": "15961496",
         "files": 5433,
         "bytes": 1057596076,
-        "first_start": 6.505270606,
-        "second_start": 27.526831887,
-        "stop": 59.957790559,
-        "memory_mb": 135,
+        "first_start": 30.034689579,
+        "second_start": 7.777041546,
+        "stop": 0.815437824,
+        "memory_mb": 138,
         "data_mb": 140,
         "ready": "answers queries on 30010",
         "sockets": [
@@ -1780,7 +1930,7 @@
         }
       ],
       "terms": null,
-      "script": "569a2f7d8a38",
+      "script": "0b984c8efb78",
       "result": null
     },
     {
@@ -1848,7 +1998,7 @@
         }
       ],
       "terms": null,
-      "script": "9db0d3877af4",
+      "script": "00b99c2964ac",
       "result": {
         "status": "verified",
         "spec": "e84a2fd6d074",
@@ -1928,7 +2078,7 @@
         }
       ],
       "terms": null,
-      "script": "05fdd0244346",
+      "script": "b8b9f5ea68ed",
       "result": null
     },
     {
@@ -1959,7 +2109,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "2f04a9d02e2a",
+      "script": "3f5fa975219c",
       "result": null
     },
     {
@@ -2130,7 +2280,7 @@
         }
       ],
       "terms": null,
-      "script": "25fea376fae2",
+      "script": "c198edf19848",
       "result": null
     },
     {
@@ -2198,7 +2348,7 @@
         }
       ],
       "terms": null,
-      "script": "e498265c375b",
+      "script": "aade8aa6f303",
       "result": {
         "status": "verified",
         "spec": "22420fc24100",
@@ -2286,7 +2436,7 @@
         }
       ],
       "terms": null,
-      "script": "6e6bb4b404ad",
+      "script": "a8aa2bbe102b",
       "result": null
     },
     {
@@ -2366,7 +2516,7 @@
         }
       ],
       "terms": null,
-      "script": "e55ffcde32fc",
+      "script": "808ddc2ef04a",
       "result": {
         "status": "verified",
         "spec": "d0b918efaba0",
@@ -2454,7 +2604,7 @@
         }
       ],
       "terms": null,
-      "script": "f81ff1f0f42b",
+      "script": "c05942fdc380",
       "result": null
     },
     {
@@ -2534,7 +2684,7 @@
         }
       ],
       "terms": null,
-      "script": "934b5e52f3a6",
+      "script": "9873f279333e",
       "result": null
     },
     {
@@ -2586,7 +2736,7 @@
         }
       ],
       "terms": null,
-      "script": "c1a8d817e516",
+      "script": "a0d0cde38152",
       "result": null
     },
     {
@@ -2662,7 +2812,7 @@
         }
       ],
       "terms": null,
-      "script": "c93418a768d4",
+      "script": "0856b2713f65",
       "result": null
     },
     {
@@ -2714,7 +2864,7 @@
         }
       ],
       "terms": null,
-      "script": "d3ff0a02c563",
+      "script": "326a1084fd7f",
       "result": null
     },
     {
@@ -2766,7 +2916,7 @@
         }
       ],
       "terms": null,
-      "script": "dbbfd2d613f6",
+      "script": "e42e156f2958",
       "result": null
     },
     {
@@ -2878,7 +3028,7 @@
         }
       ],
       "terms": null,
-      "script": "b96bfc678119",
+      "script": "2c95361521ad",
       "result": null
     },
     {
@@ -2952,7 +3102,7 @@
         }
       ],
       "terms": null,
-      "script": "1620ef02897f",
+      "script": "252823692423",
       "result": null
     },
     {
@@ -2991,7 +3141,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "f1a202e2725e",
+      "script": "eb5e8cbe3959",
       "result": null
     },
     {
@@ -3059,7 +3209,7 @@
         }
       ],
       "terms": null,
-      "script": "76caec6af730",
+      "script": "e1a323811659",
       "result": {
         "status": "verified",
         "spec": "a0d334a9743c",
@@ -3132,7 +3282,7 @@
         }
       ],
       "terms": null,
-      "script": "dc7223cb8d27",
+      "script": "ae79138ca8ba",
       "result": null
     },
     {
@@ -3280,7 +3430,7 @@
         }
       ],
       "terms": null,
-      "script": "894c8910d3bc",
+      "script": "ed80e6e5a35b",
       "result": null
     },
     {
@@ -3332,7 +3482,7 @@
         }
       ],
       "terms": null,
-      "script": "a9ecb57f860f",
+      "script": "e6aea5862203",
       "result": null
     },
     {
@@ -3412,7 +3562,7 @@
         }
       ],
       "terms": null,
-      "script": "608ad702ca71",
+      "script": "372178fcb945",
       "result": null
     },
     {
@@ -3476,13 +3626,13 @@
         }
       ],
       "terms": null,
-      "script": "c586fd5b3690",
+      "script": "52f4dd283663",
       "result": null
     },
     {
       "key": "half-life-2-deathmatch",
       "name": "Half-Life 2: Deathmatch",
-      "status": "stale",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -3544,20 +3694,20 @@
         }
       ],
       "terms": null,
-      "script": "2fe1e5ec8a95",
+      "script": "02a7072e2bf2",
       "result": {
         "status": "verified",
-        "spec": "18fb3279cb26",
-        "date": "2026-12-30",
+        "spec": "5b8789eaeb67",
+        "date": "2026-12-31",
         "build": "27426654",
         "files": 1083,
         "bytes": 905613875,
-        "first_start": 31.272082827,
-        "second_start": null,
-        "stop": 61.056564013,
-        "memory_mb": 120,
+        "first_start": 18.038964978,
+        "second_start": 22.044793491,
+        "stop": 7.716701224,
+        "memory_mb": 127,
         "data_mb": 140,
-        "ready": "port 30010 is open",
+        "ready": "answers queries on 30010",
         "sockets": [
           "tcp/30010",
           "udp/27005",
@@ -3640,7 +3790,7 @@
         }
       ],
       "terms": null,
-      "script": "f087701272f0",
+      "script": "17e3dca24228",
       "result": null
     },
     {
@@ -3728,7 +3878,7 @@
         }
       ],
       "terms": null,
-      "script": "b65a5143be68",
+      "script": "ce93ab6650f3",
       "result": null
     },
     {
@@ -3780,7 +3930,7 @@
         }
       ],
       "terms": null,
-      "script": "65ed5e7fb978",
+      "script": "ff2a755d95ea",
       "result": null
     },
     {
@@ -3848,7 +3998,7 @@
         }
       ],
       "terms": null,
-      "script": "8b6104656122",
+      "script": "3460018e76cb",
       "result": {
         "status": "verified",
         "spec": "2e54e73c99b6",
@@ -3960,7 +4110,7 @@
         }
       ],
       "terms": null,
-      "script": "883c17e67f39",
+      "script": "6f6eeccb2e1d",
       "result": null
     },
     {
@@ -4048,7 +4198,7 @@
         }
       ],
       "terms": null,
-      "script": "c9431bae6a79",
+      "script": "844f324070d8",
       "result": null
     },
     {
@@ -4108,7 +4258,7 @@
         }
       ],
       "terms": null,
-      "script": "7ee69314dd34",
+      "script": "f98e76d2be70",
       "result": null
     },
     {
@@ -4147,7 +4297,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "19289f1ed1f9",
+      "script": "001587bf338a",
       "result": {
         "status": "verified",
         "spec": "2d64a2288226",
@@ -4214,7 +4364,7 @@
         }
       ],
       "terms": null,
-      "script": "aac6fe8a0c78",
+      "script": "c3c317d7eabe",
       "result": null
     },
     {
@@ -4258,7 +4408,7 @@
         }
       ],
       "terms": null,
-      "script": "39132ad990a8",
+      "script": "3d7c4c57bfef",
       "result": null
     },
     {
@@ -4275,7 +4425,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 1993857154
+        "download": 1993857156
       },
       "ports": [
         {
@@ -4322,15 +4472,15 @@
         }
       ],
       "terms": null,
-      "script": "77ec8d99b306",
+      "script": "fef61a2d67ec",
       "result": {
         "status": "failed",
-        "reason": "start 1: the server was ready but ended within the next seconds",
-        "spec": "9386587156b5",
-        "date": "2026-12-30",
+        "reason": "second start on the same data: start 2: the server ended before it was ready, it opened no ports",
+        "spec": "65af98d0da1c",
+        "date": "2026-12-31",
         "build": "27764265",
         "files": 140,
-        "bytes": 1993857154,
+        "bytes": 1993857156,
         "first_start": null,
         "second_start": null,
         "stop": null,
@@ -4458,7 +4608,7 @@
         }
       ],
       "terms": null,
-      "script": "a6a86b8f26c6",
+      "script": "81108cf68446",
       "result": null
     },
     {
@@ -4538,7 +4688,7 @@
         }
       ],
       "terms": null,
-      "script": "dd53e1ee9c69",
+      "script": "79415b3c8430",
       "result": null
     },
     {
@@ -4597,7 +4747,7 @@
         "url": "https://aka.ms/MinecraftEULA",
         "label": "Minecraft EULA"
       },
-      "script": "4e4941c830b4",
+      "script": "17cb22ac2d9a",
       "result": {
         "status": "verified",
         "spec": "21606760f75c",
@@ -4678,7 +4828,7 @@
         }
       ],
       "terms": null,
-      "script": "1e8f25f0637e",
+      "script": "ba833c5af824",
       "result": null
     },
     {
@@ -4762,7 +4912,7 @@
         }
       ],
       "terms": null,
-      "script": "dc5eb0cb06dc",
+      "script": "d430f8b6d400",
       "result": null
     },
     {
@@ -4806,7 +4956,7 @@
         }
       ],
       "terms": null,
-      "script": "f6ffdbc7d1ee",
+      "script": "b556b2560fe3",
       "result": null
     },
     {
@@ -4953,7 +5103,7 @@
         }
       ],
       "terms": null,
-      "script": "dff737107385",
+      "script": "ba4edeea3cd9",
       "result": null
     },
     {
@@ -5009,7 +5159,7 @@
         }
       ],
       "terms": null,
-      "script": "f62de36db189",
+      "script": "cd0f2cda5ae7",
       "result": {
         "status": "verified",
         "spec": "5c36ccb8c9b1",
@@ -5147,7 +5297,7 @@
         }
       ],
       "terms": null,
-      "script": "40c80f2931e5",
+      "script": "a68af08b04d4",
       "result": null
     },
     {
@@ -5199,7 +5349,7 @@
         }
       ],
       "terms": null,
-      "script": "b26bc3d45bf5",
+      "script": "ab008715e341",
       "result": null
     },
     {
@@ -5251,7 +5401,7 @@
         }
       ],
       "terms": null,
-      "script": "d39c79ce0f96",
+      "script": "b8d02a3883bd",
       "result": null
     },
     {
@@ -5307,7 +5457,7 @@
         }
       ],
       "terms": null,
-      "script": "2ab164ecc631",
+      "script": "6a9588fd2eb9",
       "result": null
     },
     {
@@ -5457,7 +5607,7 @@
         }
       ],
       "terms": null,
-      "script": "f16f7791e892",
+      "script": "0dbd89ceffd2",
       "result": null
     },
     {
@@ -5501,7 +5651,7 @@
         }
       ],
       "terms": null,
-      "script": "e80bf4c4ebcd",
+      "script": "03cb31edb88b",
       "result": null
     },
     {
@@ -5557,7 +5707,7 @@
         }
       ],
       "terms": null,
-      "script": "d1b4c6226ebf",
+      "script": "789774c04994",
       "result": null
     },
     {
@@ -5633,7 +5783,7 @@
         }
       ],
       "terms": null,
-      "script": "638bfb1e3b38",
+      "script": "350b4c91ac78",
       "result": null
     },
     {
@@ -5697,7 +5847,7 @@
         }
       ],
       "terms": null,
-      "script": "cffbfa0d5a6a",
+      "script": "34502eb72f99",
       "result": null
     },
     {
@@ -5773,7 +5923,7 @@
         }
       ],
       "terms": null,
-      "script": "f18d857d271e",
+      "script": "d2ab45c7d0a8",
       "result": null
     },
     {
@@ -5865,7 +6015,7 @@
         }
       ],
       "terms": null,
-      "script": "71b85d477636",
+      "script": "f003767373c9",
       "result": null
     },
     {
@@ -5965,7 +6115,7 @@
         }
       ],
       "terms": null,
-      "script": "694368816295",
+      "script": "80aef3588efc",
       "result": null
     },
     {
@@ -6064,7 +6214,7 @@
         }
       ],
       "terms": null,
-      "script": "5c5aebf3b689",
+      "script": "4c9b792ee229",
       "result": null
     },
     {
@@ -6128,7 +6278,7 @@
         }
       ],
       "terms": null,
-      "script": "5bc96eb8bf2e",
+      "script": "923fdaf33669",
       "result": null
     },
     {
@@ -6204,7 +6354,7 @@
         }
       ],
       "terms": null,
-      "script": "9421df7d41c4",
+      "script": "6f2a1c996555",
       "result": null
     },
     {
@@ -6268,7 +6418,7 @@
         }
       ],
       "terms": null,
-      "script": "fbae19920529",
+      "script": "bf341da170ab",
       "result": null
     },
     {
@@ -6324,7 +6474,7 @@
         }
       ],
       "terms": null,
-      "script": "5e48ab780fc7",
+      "script": "fb61dcbb7550",
       "result": {
         "status": "verified",
         "spec": "3110688aa236",
@@ -6445,7 +6595,7 @@
         }
       ],
       "terms": null,
-      "script": "70145c758f60",
+      "script": "b32204ea33b1",
       "result": null
     },
     {
@@ -6541,7 +6691,7 @@
         }
       ],
       "terms": null,
-      "script": "93d80a67fb3b",
+      "script": "d73abba01f1c",
       "result": null
     },
     {
@@ -6609,7 +6759,7 @@
         }
       ],
       "terms": null,
-      "script": "25be820dddac",
+      "script": "cb7c3d029204",
       "result": null
     },
     {
@@ -6749,7 +6899,7 @@
         }
       ],
       "terms": null,
-      "script": "ee2241cbfafc",
+      "script": "62a40e226ec6",
       "result": null
     },
     {
@@ -6788,7 +6938,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "663a385a6c9f",
+      "script": "be35f26cca17",
       "result": null
     },
     {
@@ -6840,7 +6990,7 @@
         }
       ],
       "terms": null,
-      "script": "67206cdeb037",
+      "script": "b30518773a9d",
       "result": null
     },
     {
@@ -6874,7 +7024,7 @@
         "url": "https://scpslgame.com/eula",
         "label": "SCP: Secret Laboratory EULA"
       },
-      "script": "ebdda062b8f9",
+      "script": "1d81cf66603a",
       "result": {
         "status": "verified",
         "spec": "b1d31ddb562e",
@@ -6952,7 +7102,7 @@
         }
       ],
       "terms": null,
-      "script": "0b4a1703e526",
+      "script": "655fd5c2d6e2",
       "result": {
         "status": "verified",
         "spec": "b8d797f88193",
@@ -7000,7 +7150,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "8cb0d0303bf9",
+      "script": "7507eccc4656",
       "result": null
     },
     {
@@ -7068,7 +7218,7 @@
         }
       ],
       "terms": null,
-      "script": "452beb6fce9c",
+      "script": "48defadc2b9b",
       "result": null
     },
     {
@@ -7140,7 +7290,7 @@
         }
       ],
       "terms": null,
-      "script": "329f97a866b7",
+      "script": "a6b5f1950f03",
       "result": null
     },
     {
@@ -7227,7 +7377,7 @@
         }
       ],
       "terms": null,
-      "script": "2a614c4c4493",
+      "script": "031c14a1eaf3",
       "result": null
     },
     {
@@ -7258,7 +7408,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "bf73aec66850",
+      "script": "ae44e4baa20a",
       "result": null
     },
     {
@@ -7346,7 +7496,7 @@
         }
       ],
       "terms": null,
-      "script": "04cbfc320fac",
+      "script": "dd027f229411",
       "result": null
     },
     {
@@ -7426,7 +7576,7 @@
         }
       ],
       "terms": null,
-      "script": "d33c7fbf72ae",
+      "script": "b9060aed1b2b",
       "result": null
     },
     {
@@ -7482,7 +7632,7 @@
         }
       ],
       "terms": null,
-      "script": "1c719364aef2",
+      "script": "d17beeb29941",
       "result": null
     },
     {
@@ -7582,7 +7732,7 @@
         }
       ],
       "terms": null,
-      "script": "1b682817b14e",
+      "script": "d58d7e3883e4",
       "result": null
     },
     {
@@ -7682,7 +7832,7 @@
         }
       ],
       "terms": null,
-      "script": "4ff96a5797ba",
+      "script": "4aa042f09f42",
       "result": null
     },
     {
@@ -7713,7 +7863,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "bf09f954739d",
+      "script": "8b72cb019ca4",
       "result": null
     },
     {
@@ -7961,7 +8111,7 @@
         }
       ],
       "terms": null,
-      "script": "a2a7ec6280e0",
+      "script": "5b06433cacb3",
       "result": null
     },
     {
@@ -8025,7 +8175,7 @@
         }
       ],
       "terms": null,
-      "script": "caa2071a5222",
+      "script": "c8db7c367a6f",
       "result": null
     },
     {
@@ -8117,7 +8267,7 @@
         }
       ],
       "terms": null,
-      "script": "37f92a3ec9bb",
+      "script": "637752f5dcce",
       "result": null
     },
     {
@@ -8201,7 +8351,7 @@
         }
       ],
       "terms": null,
-      "script": "f9b0e26620cd",
+      "script": "b7779a9b7dea",
       "result": null
     },
     {
@@ -8293,7 +8443,7 @@
         }
       ],
       "terms": null,
-      "script": "bc88a8ced750",
+      "script": "5661150567dc",
       "result": {
         "status": "verified",
         "spec": "3eee8832f999",
@@ -8367,7 +8517,7 @@
         }
       ],
       "terms": null,
-      "script": "3d03be2609a9",
+      "script": "87f4fa25b1b3",
       "result": null
     },
     {
@@ -8423,7 +8573,7 @@
         }
       ],
       "terms": null,
-      "script": "e4277567917f",
+      "script": "c970bd9abb18",
       "result": null
     },
     {
@@ -8503,7 +8653,7 @@
         }
       ],
       "terms": null,
-      "script": "fd7bb9025160",
+      "script": "ea4f61904eee",
       "result": null
     },
     {
@@ -8642,7 +8792,7 @@
         }
       ],
       "terms": null,
-      "script": "9b3130eb9e8a",
+      "script": "e1a11a8a38fc",
       "result": null
     },
     {
@@ -8734,7 +8884,7 @@
         }
       ],
       "terms": null,
-      "script": "4fd33015b21a",
+      "script": "898345145049",
       "result": null
     },
     {
@@ -8814,7 +8964,7 @@
         }
       ],
       "terms": null,
-      "script": "9b613aa5016a",
+      "script": "3f70b15e0ada",
       "result": null
     },
     {
@@ -8858,7 +9008,7 @@
         }
       ],
       "terms": null,
-      "script": "9123dda8d53d",
+      "script": "c66c5a5a98eb",
       "result": null
     },
     {
@@ -8914,7 +9064,7 @@
         }
       ],
       "terms": null,
-      "script": "db1f51a0cc68",
+      "script": "428b84e163ca",
       "result": null
     },
     {
@@ -9041,7 +9191,7 @@
         }
       ],
       "terms": null,
-      "script": "17d87d6b665f",
+      "script": "50f121b3c2ed",
       "result": null
     },
     {
@@ -9113,12 +9263,12 @@
         }
       ],
       "terms": null,
-      "script": "f611f0f5a97d",
+      "script": "c8e811e79c4e",
       "result": {
         "status": "failed",
         "reason": "start 1: the server ended before it was ready, it opened no ports",
-        "spec": "8121c92a8a91",
-        "date": "2026-12-30",
+        "spec": "758f228e2c43",
+        "date": "2026-12-31",
         "build": "27634423",
         "files": 10358,
         "bytes": 2044627643,
@@ -9181,7 +9331,7 @@
         }
       ],
       "terms": null,
-      "script": "ba2a0220f28b",
+      "script": "073a1913c17b",
       "result": null
     },
     {
@@ -9257,7 +9407,7 @@
         }
       ],
       "terms": null,
-      "script": "654e943840cd",
+      "script": "424f91039b81",
       "result": {
         "status": "verified",
         "spec": "90091a59dfc3",
@@ -9319,7 +9469,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "df399172cccc",
+      "script": "89726456f10e",
       "result": null
     },
     {
@@ -9375,7 +9525,7 @@
         }
       ],
       "terms": null,
-      "script": "c5dd9d79e215",
+      "script": "afffc9eed4fd",
       "result": {
         "status": "verified",
         "spec": "1999223e0c2c",
@@ -9432,7 +9582,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "7b59a3f721b4",
+      "script": "2c9701a8dfde",
       "result": null
     },
     {
@@ -9561,7 +9711,7 @@
         }
       ],
       "terms": null,
-      "script": "1dd8886fa4c7",
+      "script": "8fc9f7ed021e",
       "result": null
     },
     {
@@ -9600,7 +9750,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "cc80b1388806",
+      "script": "0a2593156a47",
       "result": null
     },
     {
@@ -9684,7 +9834,7 @@
         }
       ],
       "terms": null,
-      "script": "792577b9b3e9",
+      "script": "8822a884e1c4",
       "result": null
     },
     {
@@ -9715,7 +9865,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "bb9f7f6629a8",
+      "script": "f7f1205ddfdf",
       "result": null
     },
     {
@@ -9839,7 +9989,7 @@
         }
       ],
       "terms": null,
-      "script": "7855ac4dd2e6",
+      "script": "81a1aa99138a",
       "result": null
     },
     {
@@ -9999,7 +10149,7 @@
         }
       ],
       "terms": null,
-      "script": "1ef5b3f67163",
+      "script": "bdaee6483a28",
       "result": null
     }
   ]

@@ -1,0 +1,23 @@
+{
+  "status": "verified",
+  "spec": "0b9843bedd8e",
+  "date": "2026-12-31",
+  "build": "9333212",
+  "files": 60,
+  "bytes": 2097405451,
+  "first_start": 16.534883033,
+  "second_start": 11.265785752,
+  "stop": 1.71145959,
+  "memory_mb": 322,
+  "data_mb": 140,
+  "ready": "answers queries on 30011",
+  "sockets": [
+    "udp/30011"
+  ],
+  "query": {
+    "name": "Pallet Battalion",
+    "map": "Coastal",
+    "players": 0,
+    "max_players": 12
+  }
+}

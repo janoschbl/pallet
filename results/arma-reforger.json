@@ -1,0 +1,24 @@
+{
+  "status": "verified",
+  "spec": "6324ed5e9b20",
+  "date": "2026-12-31",
+  "build": "26634883",
+  "files": 63,
+  "bytes": 12093688410,
+  "first_start": 109.97000406,
+  "second_start": 100.14356633,
+  "stop": 8.367788999,
+  "memory_mb": 2423,
+  "data_mb": 139,
+  "ready": "answers queries on 30011",
+  "sockets": [
+    "udp/30010",
+    "udp/30011"
+  ],
+  "query": {
+    "name": "Pallet Arma Reforger server",
+    "map": "#AR-Campaign_ScenarioName_Everon",
+    "players": 0,
+    "max_players": 64
+  }
+}

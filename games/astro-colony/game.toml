@@ -26,6 +26,11 @@ AutosaveInterval=10.0
 AutosavesCount=5
 '''
 
+# Players connect through Steam, so the game port never opens.
+[ready]
+log = "server create success"
+timeout = 300
+
 [stop]
 signal = "INT"
 

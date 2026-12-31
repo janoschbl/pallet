@@ -26,6 +26,11 @@ PVP=true
 SaveBackups=true
 '''
 
+# Not yet confirmed: the engine config saved by the first run seems to block the next start.
+[[file]]
+path = "Longvinter/Saved/Config/LinuxServer/Engine.ini"
+write = ""
+
 [ready]
 timeout = 300
 
