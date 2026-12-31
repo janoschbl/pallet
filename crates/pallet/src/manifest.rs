@@ -191,7 +191,23 @@ impl Opt {
             None => String::new(),
         }
     }
+    /// Smallest and largest number the runner accepts. A default over 32 bit, such as a
+    /// world seed, raises the limit.
+    pub fn int_range(&self) -> (i64, i64) {
+        let top = match self.default {
+            Some(toml::Value::Integer(d)) if d > i32::MAX as i64 => MAX_INT,
+            _ => i32::MAX as i64,
+        };
+        (self.min.unwrap_or(0), self.max.unwrap_or(top))
+    }
+    /// Longest text the runner accepts, in characters.
+    pub fn text_max(&self) -> i64 {
+        self.max.unwrap_or(200)
+    }
 }
+
+/// The runner reads up to 18 digits, which always fit its 64 bit numbers.
+pub const MAX_INT: i64 = 999_999_999_999_999_999;
 
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -514,10 +530,27 @@ impl Catalog {
             if !o.choices.is_empty() && o.default.is_some() && !o.choices.contains(&o.default_text()) {
                 e.push(format!("options.{n}: the default is not one of the choices"));
             }
-            if let Some(toml::Value::Integer(d)) = o.default {
-                if o.min.is_some_and(|m| d < m) || o.max.is_some_and(|m| d > m) {
-                    e.push(format!("options.{n}: the default is out of range"));
+            match o.default {
+                Some(toml::Value::Integer(d)) => {
+                    let (min, max) = o.int_range();
+                    if min < -MAX_INT || max > MAX_INT {
+                        e.push(format!("options.{n}: numbers go from -{MAX_INT} to {MAX_INT}"));
+                    } else if d < min || d > max {
+                        e.push(format!("options.{n}: the default is out of range"));
+                    }
                 }
+                Some(toml::Value::String(ref d)) => {
+                    if d.chars().count() as i64 > o.text_max() {
+                        e.push(format!("options.{n}: the default is longer than {} characters", o.text_max()));
+                    }
+                    if d.chars().any(char::is_control) {
+                        e.push(format!("options.{n}: the default contains control characters"));
+                    }
+                    if o.word && !d.bytes().all(|b| b.is_ascii_alphanumeric() || b"._-".contains(&b)) {
+                        e.push(format!("options.{n}: the default is not a single word"));
+                    }
+                }
+                _ => {}
             }
         }
         for (what, p) in [("ready.port", &g.ready.port), ("ready.query", &g.ready.query), ("stop.port", &g.stop.port)] {

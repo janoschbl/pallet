@@ -1,0 +1,26 @@
+{
+  "status": "verified",
+  "spec": "6ceefa6361a0",
+  "date": "2026-12-31",
+  "build": "27686587",
+  "files": 1422,
+  "bytes": 3432521167,
+  "first_start": 11.76044984,
+  "second_start": 10.257882594,
+  "stop": 1.205016853,
+  "memory_mb": 184,
+  "data_mb": 140,
+  "ready": "answers queries on 30010",
+  "sockets": [
+    "tcp/30010",
+    "udp/27005",
+    "udp/27020",
+    "udp/30010"
+  ],
+  "query": {
+    "name": "Fistful of Frags Server",
+    "map": "fof_revenge",
+    "players": 0,
+    "max_players": 20
+  }
+}

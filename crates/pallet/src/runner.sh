@@ -15,9 +15,10 @@ die() { say "error: $*" >&2; exit 64; }
 
 # ---- values ----
 need_int() {
-  local v="${!1:-}"
-  [[ $v =~ ^[0-9]{1,10}$ ]] || die "$1 must be a whole number"
-  (( 10#$v >= $2 && 10#$v <= $3 )) || die "$1 must be between $2 and $3"
+  local v="${!1:-}" n
+  [[ $v =~ ^-?[0-9]{1,18}$ ]] || die "$1 must be a whole number"
+  n=$((10#${v#-})); [[ $v != -* ]] || n=$((-n))
+  (( n >= $2 && n <= $3 )) || die "$1 must be between $2 and $3"
 }
 need_bool() {
   case "${!1:-}" in

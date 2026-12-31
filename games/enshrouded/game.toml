@@ -76,19 +76,10 @@ create = '''
 		},
 		{
 			"name": "Friend",
-			"password": "${secret.admin}",
+			"password": "${secret.player}",
 			"canKickBan": false,
 			"canAccessInventories": true,
 			"canEditBase": true,
-			"canExtendBase": false,
-			"reservedSlots": 0
-		},
-		{
-			"name": "Guest",
-			"password": "${secret.admin}",
-			"canKickBan": false,
-			"canAccessInventories": false,
-			"canEditBase": false,
 			"canExtendBase": false,
 			"reservedSlots": 0
 		}

@@ -192,10 +192,13 @@ pub fn script(key: &str, g: &Game, rt: &Runtime) -> Result<String> {
             writeln!(s, "[[ -n ${var} ]] || die {}", sq(&format!("this game needs a value for {n} ({what})")))?;
         }
         match o.kind() {
-            OptKind::Int => writeln!(s, "need_int {var} {} {}", o.min.unwrap_or(0), o.max.unwrap_or(i32::MAX as i64))?,
+            OptKind::Int => {
+                let (min, max) = o.int_range();
+                writeln!(s, "need_int {var} {min} {max}")?
+            }
             OptKind::Bool => writeln!(s, "need_bool {var}")?,
             OptKind::Text => {
-                writeln!(s, "need_text {var} {} {}", o.max.unwrap_or(200), if o.word { "word" } else { "text" })?;
+                writeln!(s, "need_text {var} {} {}", o.text_max(), if o.word { "word" } else { "text" })?;
                 if !o.choices.is_empty() {
                     writeln!(s, "need_choice {var} {}", o.choices.iter().map(|c| sq(c)).collect::<Vec<_>>().join(" "))?;
                 }
@@ -351,5 +354,35 @@ max = { default = 3 }
         }
         let out = p.wait_with_output().unwrap();
         assert_eq!(String::from_utf8_lossy(&out.stdout), "sent say hello\nstopped\n");
+    }
+
+    /// `pallet check` and the runner must agree on which option values are fine.
+    #[test]
+    fn the_check_and_the_runner_agree_on_defaults() {
+        let at = RUNNER.find("need_int()").unwrap();
+        let end = RUNNER.find("need_choice()").unwrap();
+        let long = |n: usize| format!("\"{}\"", "ä".repeat(n));
+        let cases = [
+            ("0".to_string(), "", true), ("2147483647".into(), "", true), ("2147483648".into(), "", true),
+            ("21945875634".into(), "", true), ("999999999999999999".into(), "", true), ("1000000000000000000".into(), "", false),
+            ("-1".into(), "", false), ("-1".into(), ", min = -1", true), ("-2".into(), ", min = -1", false), ("-1".into(), ", min = -5, max = -2", false), ("4".into(), ", min = 5", false), ("6".into(), ", max = 5", false), ("21945875634".into(), ", max = 5", false),
+            (long(200), "", true), (long(201), "", false), (long(34), ", max = 34", true), (long(35), ", max = 34", false),
+            ("\"a.b-c_1\"".into(), ", word = true", true), ("\"a b\"".into(), ", word = true", false), ("\"a\\tb\"".into(), "", false),
+        ];
+        for (default, more, good) in cases {
+            let o: crate::manifest::Opt = toml::from_str::<std::collections::BTreeMap<String, crate::manifest::Opt>>(&format!("o = {{ default = {default}{more} }}")).unwrap().remove("o").unwrap();
+            let call = match o.kind() {
+                OptKind::Int => format!("need_int V {} {}", o.int_range().0, o.int_range().1),
+                _ => format!("need_text V {} {}", o.text_max(), if o.word { "word" } else { "text" }),
+            };
+            let script = format!("die() {{ exit 64; }}\n{}\nV=$1\n{call}", &RUNNER[at..end]);
+            let ran = std::process::Command::new("bash").env("LC_ALL", "C.UTF-8").args(["-c", &script, "x", &o.default_text()]).status().unwrap().success();
+            assert_eq!(ran, good, "runner, default {default}{more}");
+            let mut g = game();
+            g.options.insert("extra".into(), o);
+            let c = crate::manifest::Catalog { root: Default::default(), runtimes: [("r".to_string(), rt())].into() };
+            let bad = c.problems(&g).iter().any(|e| e.contains("options.extra"));
+            assert_eq!(!bad, good, "check, default {default}{more}");
+        }
     }
 }

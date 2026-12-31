@@ -1,0 +1,19 @@
+{
+  "status": "verified",
+  "spec": "a3e2b0a4f8a0",
+  "date": "2026-12-31",
+  "build": "9211472",
+  "files": 61,
+  "bytes": 743264070,
+  "first_start": 62.319610915,
+  "second_start": 48.298618336,
+  "stop": 7.318826685,
+  "memory_mb": 1171,
+  "data_mb": 149,
+  "ready": "port 6000 is open",
+  "sockets": [
+    "udp/6100",
+    "udp/6000"
+  ],
+  "query": null
+}

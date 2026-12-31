@@ -41,6 +41,11 @@ create = "x"
 path = "data/logs/.keep"
 create = "x"
 
+# Players connect through Steam, so the game port never opens.
+[ready]
+log = "Host service on-line"
+timeout = 400
+
 [stop]
 signal = "INT"
 

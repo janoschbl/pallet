@@ -2,10 +2,12 @@ pallet = 1
 name = "DDNet"
 store_app = 412220
 runtime = "steamrt-debian"
-draft = true
 
 [source]
-steam = 412220
+url = "https://ddnet.org/downloads/DDNet-{version}-linux_x86_64.tar.xz"
+latest = { url = "https://ddnet.org/downloads/", find = 'DDNet-([0-9.]+)-linux_x86_64\.tar\.xz' }
+version = "20.3"
+sha256 = "b99e55ba3acd1f83aa7a175ef6ec022eeabae02b3c02b37fff85a533d590691d"
 
 [ports]
 game = "udp"
@@ -14,22 +16,20 @@ game = "udp"
 server_name = { default = "Pallet DDNet", max = 64 }
 server_map = { default = "Sunny Side Up", max = 64 }
 public_server = { default = 0, min = 0, max = 1 }
-max_players = { default = 64, min = 1 }
+max_players = { default = 64, min = 1, max = 128 }
 
+# The folder in the download carries the version number.
 [launch]
-run = ["./ddnet/DDNet-Server"]
-lib = ["linux64"]
+run = ["bash", "-c", "cd DDNet-*-linux_x86_64 && exec ./DDNet-Server"]
+env = { XDG_DATA_HOME = "${root}/data" }
 
 [[file]]
-path = "ddnet/data/autoexec_server.cfg"
+path = "data/ddnet/autoexec_server.cfg"
 style = "key value"
-set = { sv_name = '"${server_name}"', sv_map = '"${server_map}"', sv_register = "${public_server}", sv_max_clients = "${max_players}" }
-
-[ready]
-timeout = 400
+set = { sv_port = "${port.game}", sv_name = '"${server_name}"', sv_map = '"${server_map}"', sv_register = "${public_server}", sv_max_clients = "${max_players}", sv_rcon_password = '"${secret.admin}"' }
 
 [stop]
 signal = "INT"
 
 [size]
-memory = 4096
+memory = 1024

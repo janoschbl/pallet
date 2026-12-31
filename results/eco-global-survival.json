@@ -1,0 +1,20 @@
+{
+  "status": "verified",
+  "spec": "87c20a15feab",
+  "date": "2026-12-31",
+  "build": "27573072",
+  "files": 2890,
+  "bytes": 618300884,
+  "first_start": 176.224722257,
+  "second_start": 490.598148081,
+  "stop": 12.667243896,
+  "memory_mb": 2201,
+  "data_mb": 575,
+  "ready": "port 30011 is open",
+  "sockets": [
+    "tcp/3002",
+    "udp/30010",
+    "tcp/30011"
+  ],
+  "query": null
+}

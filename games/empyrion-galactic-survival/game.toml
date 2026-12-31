@@ -14,7 +14,7 @@ game = "udp"
 telnet = "tcp"
 
 [options]
-srv_name = { default = "Pallet Empyrion - Galactic Survival", max = 34 }
+srv_name = { default = "Pallet Empyrion", max = 34 }
 srv_pwd = { secret = true }
 max_players = { default = 20 }
 telnet_enabled = { default = true }

@@ -17,7 +17,9 @@ path = "Dragons/Saved/Config/LinuxServer/Game.ini"
 section = "/game/_dev/runtime/classes/dragonsgi.dragonsgi_c"
 set = { iMaxPlayers = "${max_players}", iAutoSaveSeconds = 300 }
 
+# Players connect through Steam, so the game port never opens.
 [ready]
+log = "All sub levels loaded"
 timeout = 400
 
 [stop]

@@ -16,7 +16,7 @@ query = "udp"
 server_name = { default = "Pallet Dead Matter", max = 128 }
 
 [launch]
-run = ["./DeadMatter/Binaries/Win64/DeadMatterServer-Win64-Test.exe", "-SteamServerName=${server_name}", "-port=${port.game}", "-queryport=${port.query}"]
+run = ["./DeadMatterServer.exe", "-SteamServerName=${server_name}", "-port=${port.game}", "-queryport=${port.query}"]
 display = true
 log = "DeadMatter/Saved/Logs/DeadMatter.log"
 
