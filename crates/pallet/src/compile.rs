@@ -232,6 +232,9 @@ pub fn script(key: &str, g: &Game, rt: &Runtime) -> Result<String> {
         }
     }
     let dir = g.launch.dir.as_deref().unwrap_or(".");
+    if g.launch.tty {
+        writeln!(s, "TTY=1")?;
+    }
     // Files a server only writes on its first start come before the edits to them.
     for p in &g.prepare {
         writeln!(s, "prepare {} {} {} {}", sq(dir), c.w(&p.creates)?, p.timeout.unwrap_or(300), c.command(&p.run)?)?;
@@ -283,9 +286,6 @@ pub fn script(key: &str, g: &Game, rt: &Runtime) -> Result<String> {
     }
     if let Some(l) = &g.launch.log {
         writeln!(s, "MIRROR={}", sq(l))?;
-    }
-    if g.launch.tty {
-        writeln!(s, "TTY=1")?;
     }
     for w in &g.launch.with {
         writeln!(s, "also {} {}", sq(dir), c.command(w)?)?;

@@ -14,14 +14,18 @@ query = "udp"
 steam = "udp"
 
 [options]
-config_path = { default = "server_config.cfg", max = 64 }
 server_name = { default = "Pallet Wreckfest", max = 63 }
 server_password = { secret = true }
 
 [launch]
-run = ["./Wreckfest_x64.exe", "-s", "server_config=${config_path}", "-server_set", "game_port=${port.game}", "-server_set", "query_port=${port.query}", "-server_set", "steam_port=${port.steam}", "-s", "server_name=${server_name}", "-s", "password=${server_password}", "-server_set", "log=server_console.log"]
+tty = true
+run = ["./Wreckfest_x64.exe", "-s", "server_config=server_config.cfg", "-server_set", "game_port=${port.game}", "-server_set", "query_port=${port.query}", "-server_set", "steam_port=${port.steam}", "-s", "server_name=${server_name}", "-s", "password=${server_password}", "-server_set", "log=server_console.log"]
 display = true
 log = "server_console.log"
+
+[[file]]
+path = "server_config.cfg"
+copy = "initial_server_config.cfg"
 
 [ready]
 query = "query"

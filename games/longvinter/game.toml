@@ -28,10 +28,11 @@ SaveBackups=true
 section = "/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C"
 set = { ServerName = "${server_name}", MaxPlayers = "${max_players}" }
 
-# Not yet confirmed: the engine config saved by the first run seems to block the next start.
+# With an Engine.ini from an earlier run the server no longer finds its Epic settings and exits.
+# So the one it saves goes to /tmp, which is empty at every boot.
 [[file]]
 path = "Longvinter/Saved/Config/LinuxServer/Engine.ini"
-write = ""
+link = "/tmp/longvinter-engine.ini"
 
 [ready]
 timeout = 300

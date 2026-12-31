@@ -2,6 +2,7 @@ pallet = 1
 name = "World Titans War"
 store_app = 1691480
 runtime = "wine"
+needs = "steam-account"
 source = { steam = 1853570, windows = true }
 ports = { game = "udp", query = "udp" }
 

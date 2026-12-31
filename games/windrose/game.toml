@@ -3,7 +3,7 @@ name = "Windrose"
 store_app = 3041230
 runtime = "wine"
 draft = true
-notes = "R5/ServerDescription.json must exist before its values can be set. The egg does not pass the game port to the server, check [ports]."
+notes = "The egg does not pass the game port to the server, check [ports]."
 
 [source]
 steam = 4129620
@@ -26,6 +26,11 @@ use_direct_connection = { default = false }
 run = ["./R5/Binaries/Win64/WindroseServer-Win64-Shipping.exe"]
 display = true
 log = "R5/Saved/Logs/R5.log"
+
+# The server writes this file itself, with an id that must stay.
+[[prepare]]
+run = ["./R5/Binaries/Win64/WindroseServer-Win64-Shipping.exe"]
+creates = "R5/ServerDescription.json"
 
 [[file]]
 path = "R5/ServerDescription.json"

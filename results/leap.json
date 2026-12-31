@@ -1,22 +1,23 @@
 {
   "status": "verified",
-  "spec": "2d64a2288226",
-  "date": "2026-12-30",
+  "spec": "55010d842775",
+  "date": "2026-12-31",
   "build": "11405738",
   "files": 50,
   "bytes": 1438235986,
-  "first_start": 17.282958156,
-  "second_start": 16.269610795,
-  "stop": 3.305762153,
-  "memory_mb": 404,
+  "first_start": 14.519224112,
+  "second_start": 9.763569921,
+  "stop": 2.807048806,
+  "memory_mb": 411,
   "data_mb": 262,
   "ready": "port 30010 is open",
   "sockets": [
     "udp/30011",
-    "udp/30010"
+    "udp/30010",
+    "udp/14001"
   ],
   "query": {
-    "name": "90300807760063497",
+    "name": "90300847225932809",
     "map": "43",
     "players": 0,
     "max_players": 60

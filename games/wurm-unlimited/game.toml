@@ -8,7 +8,7 @@ draft = true
 steam = 402370
 
 [ports]
-game = "udp"
+game = "tcp"
 query = "udp"
 
 [options]
@@ -29,7 +29,7 @@ path = "LaunchConfig.ini"
 set = { CleanLogsOnStart = "${server_clean_logs_on_start}" }
 
 [ready]
-query = "query"
+log = "Server connected to steam"
 timeout = 400
 
 [stop]

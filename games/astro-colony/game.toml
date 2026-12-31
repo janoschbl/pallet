@@ -10,7 +10,8 @@ server_name = { default = "Pallet Astro Colony", max = 64 }
 max_players = { default = 8, min = 1, max = 32 }
 
 [launch]
-run = ["./AstroColony/Binaries/Linux/AstroColonyServer", "-log", "-Port=${port.game}", "-QueryPort=${port.query}", "-SteamServerName=${server_name}"]
+run = ["./AstroColony/Binaries/Linux/AstroColonyServer", "-log", "-forcelogflush", "-Port=${port.game}", "-QueryPort=${port.query}", "-SteamServerName=${server_name}"]
+log = "AstroColony/Saved/Logs/AstroColony.log"
 
 [[file]]
 path = "AstroColony/Saved/Config/LinuxServer/ServerSettings.ini"

@@ -1,17 +1,26 @@
 {
-  "status": "failed",
-  "reason": "second start on the same data: start 2: the server did not stop within 180 s",
+  "status": "verified",
   "spec": "bdcf7a2f063e",
   "date": "2026-12-31",
   "build": "27518758",
   "files": 236,
   "bytes": 4652534682,
-  "first_start": null,
-  "second_start": null,
-  "stop": null,
-  "memory_mb": null,
-  "data_mb": null,
-  "ready": null,
-  "sockets": [],
-  "query": null
+  "first_start": 62.157209131,
+  "second_start": 62.617993454,
+  "stop": 118.710554443,
+  "memory_mb": 6358,
+  "data_mb": 142,
+  "ready": "answers queries on 30012",
+  "sockets": [
+    "udp/30010",
+    "udp/14001",
+    "udp/30011",
+    "udp/30012"
+  ],
+  "query": {
+    "name": "Pallet Conan Enhanced",
+    "map": "ConanSandbox",
+    "players": 0,
+    "max_players": 40
+  }
 }

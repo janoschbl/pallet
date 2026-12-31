@@ -247,6 +247,7 @@ watch_ready() {
 prepare() { # DIR FILE TIMEOUT COMMAND...
   local dir="$1" file="$2" end=$((SECONDS + $3)) pid; shift 3
   [[ -s $file ]] && return
+  [[ -n $TTY ]] && set -- script -qefc "$(printf '%q ' "$@")" /dev/null
   say "first start: creating $file"
   set -m; (cd -- "$dir" && exec "$@") < /dev/null & pid=$!; set +m
   while kill -0 "$pid" 2>/dev/null && [[ ! -s $file ]] && (( SECONDS < end )); do sleep 1; done
@@ -285,9 +286,7 @@ stop_server() {
 }
 serve() { # DIR COMMAND...
   local dir="$1" line part='' rc=0 stop='' in=/dev/null; shift
-  if [[ -n $TTY ]]; then
-    line="$(printf '%q ' "$@")"; set -- script -qefc "$line" /dev/null
-  fi
+  [[ -n $TTY ]] && set -- script -qefc "$(printf '%q ' "$@")" /dev/null
   rm -f /tmp/pallet-ready
   if [[ ${STOP[0]} == console ]]; then
     in="$(mktemp -u /tmp/pallet-in.XXXXXX)"; mkfifo -m 600 "$in"; exec 4<>"$in"

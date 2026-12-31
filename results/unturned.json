@@ -1,17 +1,24 @@
 {
-  "status": "failed",
-  "reason": "start 1: the server ended before it was ready, it opened no ports",
-  "spec": "758f228e2c43",
+  "status": "verified",
+  "spec": "ddb3e97795fa",
   "date": "2026-12-31",
   "build": "27634423",
   "files": 10358,
   "bytes": 2044627643,
-  "first_start": null,
-  "second_start": null,
-  "stop": null,
-  "memory_mb": null,
-  "data_mb": null,
-  "ready": null,
-  "sockets": [],
-  "query": null
+  "first_start": 63.851681219,
+  "second_start": 22.017327076,
+  "stop": 61.056009391,
+  "memory_mb": 878,
+  "data_mb": 142,
+  "ready": "answers queries on 30010",
+  "sockets": [
+    "udp/30010",
+    "udp/30011"
+  ],
+  "query": {
+    "name": "Pallet Unturned server",
+    "map": "PEI",
+    "players": 0,
+    "max_players": 8
+  }
 }

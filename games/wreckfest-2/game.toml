@@ -5,7 +5,13 @@ runtime = "wine"
 source = { steam = 3519390, windows = true }
 ports = { game = "udp" }
 
+[options]
+server_name = { default = "Pallet Wreckfest 2", max = 64 }
+server_password = { secret = true }
+
+# Without a terminal it stops before it opens a port.
 [launch]
+tty = true
 run = ["./Wreckfest2.exe", "--server", "--save-dir=${win:wf2-state}\\"]
 display = true
 env = { SteamAppId = "1203190" }
@@ -13,12 +19,21 @@ env = { SteamAppId = "1203190" }
 [[image]]
 write = { path = "steam_appid.txt", content = "1203190\n" }
 
+# The folder has to exist before the first start.
+[[image]]
+mkdir = { path = "wf2-state" }
+
 [[prepare]]
 run = ["./Wreckfest2.exe", "--server", "--save-dir=${win:wf2-state}\\"]
 creates = "wf2-state/server_config.scnf"
 
+[[file]]
+path = "wf2-state/server_config.scnf"
+style = "json"
+set = { name = "${server_name}", password = "${server_password}", "game port" = "${port.game}" }
+
 [stop]
-console = "shutdown"
+signal = "INT"
 
 [size]
 memory = 4096

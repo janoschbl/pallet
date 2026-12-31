@@ -1,0 +1,25 @@
+{
+  "status": "verified",
+  "spec": "6b3d1fd2ede0",
+  "date": "2026-12-31",
+  "build": "27632664",
+  "files": 219,
+  "bytes": 4173066659,
+  "first_start": 18.276617969,
+  "second_start": 9.768788803,
+  "stop": 2.205033873,
+  "memory_mb": 768,
+  "data_mb": 350,
+  "ready": "port 30010 is open",
+  "sockets": [
+    "udp/30011",
+    "udp/30010",
+    "tcp/1985"
+  ],
+  "query": {
+    "name": "VEIN Server",
+    "map": "Champlain Valley",
+    "players": 0,
+    "max_players": 16
+  }
+}

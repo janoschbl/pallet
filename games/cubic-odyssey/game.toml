@@ -3,7 +3,6 @@ name = "Cubic Odyssey"
 store_app = 3400000
 runtime = "wine"
 draft = true
-notes = "The egg does not pass the game port to the server, check [ports]."
 
 [source]
 steam = 3858450
@@ -11,8 +10,6 @@ windows = true
 
 [ports]
 game = "udp"
-starting = "udp"
-ending = "udp"
 
 [options]
 server_name = { default = "Pallet Cubic Odyssey", max = 64 }
@@ -25,14 +22,33 @@ enable_crash_dumps = { default = "FALSE", choices = ["TRUE", "FALSE"] }
 allow_relaying = { default = "FALSE", choices = ["TRUE", "FALSE"] }
 enable_logging = { default = "FALSE", choices = ["TRUE", "FALSE"] }
 
+# Without a terminal it prints its prompt without end.
 [launch]
+tty = true
 run = ["./server/CubicOdysseyServer.exe"]
 display = true
 
 [[file]]
 path = "config/server_config.txt"
-style = "key value"
-set = { startingPort = "${port.starting}", endingPort = "${port.ending}", serverName = '"${server_name}"', serverPassword = '"${server_password}"', maxPlayers = "${max_players}", gameMode = "${game_mode}", privateServer = "${private_server}", galaxySeed = "${galaxy_seed}", enableCrashDumps = "${enable_crash_dumps}", allowRelaying = "${allow_relaying}", enableLogging = "${enable_logging}" }
+write = '''
+GameParams
+{
+	m_server ServerParams
+	{
+		startingPort ${port.game}
+		endingPort ${port.game}
+		serverName "${server_name|esc}"
+		serverPassword "${server_password|esc}"
+		maxPlayers ${max_players}
+		gameMode ${game_mode}
+		privateServer ${private_server}
+		galaxySeed ${galaxy_seed}
+		enableCrashDumps ${enable_crash_dumps}
+		allowRelaying ${allow_relaying}
+		enableLogging ${enable_logging}
+	}
+}
+'''
 
 [ready]
 timeout = 400
