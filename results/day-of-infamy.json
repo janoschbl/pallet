@@ -1,17 +1,25 @@
 {
-  "status": "failed",
-  "reason": "start 1: not ready after 180 s, it opened tcp/30010, udp/27005, udp/30010",
-  "spec": "c1b002563bdf",
+  "status": "verified",
+  "spec": "d0b918efaba0",
   "date": "2026-12-30",
   "build": "21311212",
-  "files": 1585,
-  "bytes": 13122704130,
-  "first_start": null,
-  "second_start": null,
-  "stop": null,
-  "memory_mb": null,
-  "data_mb": null,
-  "ready": null,
-  "sockets": [],
-  "query": null
+  "files": 1586,
+  "bytes": 13171585026,
+  "first_start": 33.781633579,
+  "second_start": 35.28387816,
+  "stop": 7.646175786,
+  "memory_mb": 319,
+  "data_mb": 141,
+  "ready": "answers queries on 30010",
+  "sockets": [
+    "tcp/30010",
+    "udp/27005",
+    "udp/30010"
+  ],
+  "query": {
+    "name": "Pallet Day of Infamy server",
+    "map": "bastogne",
+    "players": 0,
+    "max_players": 32
+  }
 }

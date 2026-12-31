@@ -1028,7 +1028,7 @@
     {
       "key": "barotrauma",
       "name": "Barotrauma",
-      "status": "failed",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -1100,20 +1100,21 @@
       "terms": null,
       "script": "62cecc08acdd",
       "result": {
-        "status": "failed",
-        "reason": "second start on the same data: start 2: the server ended before it was ready, it opened no ports",
+        "status": "verified",
         "spec": "4d83b8534988",
-        "date": "2026-12-30",
+        "date": "2026-12-31",
         "build": "27568457",
         "files": 1110,
         "bytes": 338647620,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
+        "first_start": 39.323990189,
+        "second_start": 50.960430582,
+        "stop": 63.230869418,
+        "memory_mb": 312,
+        "data_mb": 140,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "udp/30010"
+        ],
         "query": null
       }
     },
@@ -1501,7 +1502,7 @@
     {
       "key": "core-keeper",
       "name": "Core Keeper",
-      "status": "untested",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -1512,7 +1513,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 689847910
       },
       "ports": [
         {
@@ -1572,7 +1573,25 @@
       ],
       "terms": null,
       "script": "c755cef08f21",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "04fadd512e7f",
+        "date": "2026-12-31",
+        "build": "27381648",
+        "files": 1147,
+        "bytes": 689847910,
+        "first_start": 87.908471456,
+        "second_start": 108.53430964,
+        "stop": 16.306788516,
+        "memory_mb": 1245,
+        "data_mb": 140,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "udp/30011",
+          "udp/30010"
+        ],
+        "query": null
+      }
     },
     {
       "key": "counter-strike-1-6",
@@ -2273,7 +2292,7 @@
     {
       "key": "day-of-infamy",
       "name": "Day of Infamy",
-      "status": "untested",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -2284,7 +2303,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 13122704130
+        "download": 13171585026
       },
       "ports": [
         {
@@ -2349,21 +2368,29 @@
       "terms": null,
       "script": "e55ffcde32fc",
       "result": {
-        "status": "failed",
-        "reason": "start 1: not ready after 180 s, it opened tcp/30010, udp/27005, udp/30010",
-        "spec": "c1b002563bdf",
+        "status": "verified",
+        "spec": "d0b918efaba0",
         "date": "2026-12-30",
         "build": "21311212",
-        "files": 1585,
-        "bytes": 13122704130,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
-        "query": null
+        "files": 1586,
+        "bytes": 13171585026,
+        "first_start": 33.781633579,
+        "second_start": 35.28387816,
+        "stop": 7.646175786,
+        "memory_mb": 319,
+        "data_mb": 141,
+        "ready": "answers queries on 30010",
+        "sockets": [
+          "tcp/30010",
+          "udp/27005",
+          "udp/30010"
+        ],
+        "query": {
+          "name": "Pallet Day of Infamy server",
+          "map": "bastogne",
+          "players": 0,
+          "max_players": 32
+        }
       }
     },
     {
@@ -3759,7 +3786,7 @@
     {
       "key": "insurgency",
       "name": "Insurgency",
-      "status": "untested",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -3770,7 +3797,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 9570408608
+        "download": 9619289504
       },
       "ports": [
         {
@@ -3823,21 +3850,29 @@
       "terms": null,
       "script": "8b6104656122",
       "result": {
-        "status": "failed",
-        "reason": "start 1: the server ended before it was ready, it opened no ports",
-        "spec": "602e00dbce6a",
+        "status": "verified",
+        "spec": "2e54e73c99b6",
         "date": "2026-12-30",
         "build": "20000984",
-        "files": 1626,
-        "bytes": 9570408608,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
-        "query": null
+        "files": 1627,
+        "bytes": 9619289504,
+        "first_start": 29.05719804,
+        "second_start": 33.092902647,
+        "stop": 2.638098035,
+        "memory_mb": 161,
+        "data_mb": 141,
+        "ready": "answers queries on 30010",
+        "sockets": [
+          "tcp/30010",
+          "udp/27005",
+          "udp/30010"
+        ],
+        "query": {
+          "name": "Pallet Insurgency server",
+          "map": "ministry",
+          "players": 0,
+          "max_players": 20
+        }
       }
     },
     {
@@ -4509,7 +4544,7 @@
     {
       "key": "minecraft-java",
       "name": "Minecraft: Java Edition",
-      "status": "untested",
+      "status": "verified",
       "runtime": "java-25",
       "source": "minecraft",
       "needs": null,
@@ -4520,7 +4555,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 54844192
       },
       "ports": [
         {
@@ -4563,7 +4598,24 @@
         "label": "Minecraft EULA"
       },
       "script": "4e4941c830b4",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "21606760f75c",
+        "date": "2026-12-30",
+        "build": "#133",
+        "files": 1,
+        "bytes": 54844192,
+        "first_start": 116.274263289,
+        "second_start": 61.4345349,
+        "stop": 22.852447772,
+        "memory_mb": 1540,
+        "data_mb": 346,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "tcp/30010"
+        ],
+        "query": null
+      }
     },
     {
       "key": "modiverse",
@@ -4907,7 +4959,7 @@
     {
       "key": "necesse",
       "name": "Necesse",
-      "status": "failed",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -4959,20 +5011,21 @@
       "terms": null,
       "script": "f62de36db189",
       "result": {
-        "status": "failed",
-        "reason": "second start on the same data: start 2: the server ended before it was ready, it opened no ports",
+        "status": "verified",
         "spec": "5c36ccb8c9b1",
         "date": "2026-12-30",
         "build": "27470436",
         "files": 330,
         "bytes": 399632362,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
+        "first_start": 53.974809996,
+        "second_start": 59.318452112,
+        "stop": 5.413396117,
+        "memory_mb": 558,
+        "data_mb": 138,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "udp/30010"
+        ],
         "query": null
       }
     },
@@ -6279,10 +6332,10 @@
         "build": "1168250",
         "files": 29,
         "bytes": 1174083631,
-        "first_start": 4.75319442,
-        "second_start": 5.503786886,
-        "stop": 2.103596025,
-        "memory_mb": 75,
+        "first_start": 8.510670708,
+        "second_start": 14.51072759,
+        "stop": 3.514677964,
+        "memory_mb": 79,
         "data_mb": 141,
         "ready": "port 30010 is open",
         "sockets": [
@@ -8154,7 +8207,7 @@
     {
       "key": "terraria",
       "name": "Terraria",
-      "status": "stale",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "download",
       "needs": null,
@@ -8165,7 +8218,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 58528521
+        "download": 67110340
       },
       "ports": [
         {
@@ -8243,19 +8296,20 @@
       "script": "bc88a8ced750",
       "result": {
         "status": "verified",
-        "spec": "fc1a3f92aaae",
+        "spec": "3eee8832f999",
         "date": "2026-12-30",
-        "build": "1.4.5.8",
-        "files": 31,
-        "bytes": 58528521,
-        "first_start": 44.963416093,
-        "second_start": 9.507456746,
-        "stop": 1.81345172,
-        "memory_mb": 625,
+        "build": "1462",
+        "files": 36,
+        "bytes": 67110340,
+        "first_start": 109.257352836,
+        "second_start": 24.786046365,
+        "stop": 4.731140788,
+        "memory_mb": 628,
         "data_mb": 153,
         "ready": "port 30010 is open",
         "sockets": [
-          "tcp/30010"
+          "tcp/30010",
+          "udp/30010"
         ],
         "query": null
       }
