@@ -67,7 +67,7 @@ pub struct Source {
     /// Take the Windows depot.
     #[serde(default)]
     pub windows: bool,
-    /// Steam branches a customer may pick, `public` first.
+    /// Steam branches a customer may pick, the default first. None means `public`.
     #[serde(default)]
     pub branches: Vec<String>,
     /// `owner/repo`; the release asset matches `asset` (a regular expression).

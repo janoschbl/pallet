@@ -3463,7 +3463,7 @@
     {
       "key": "foundry",
       "name": "FOUNDRY",
-      "status": "draft",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -3474,7 +3474,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 2625635601
       },
       "ports": [
         {
@@ -3606,12 +3606,35 @@
       ],
       "terms": null,
       "script": "7cd1a412d958",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "290633947f02",
+        "date": "2026-12-31",
+        "build": "23077596",
+        "files": 3653,
+        "bytes": 2625635601,
+        "first_start": 138.936132482,
+        "second_start": 65.849143811,
+        "stop": 1.114131161,
+        "memory_mb": 2826,
+        "data_mb": 1658,
+        "ready": "answers queries on 30011",
+        "sockets": [
+          "udp/30010",
+          "udp/30011"
+        ],
+        "query": {
+          "name": "Pallet FOUNDRY (v0.6.0.26518)",
+          "map": "Procedural",
+          "players": 0,
+          "max_players": 32
+        }
+      }
     },
     {
       "key": "frozen-flame",
       "name": "Frozen Flame",
-      "status": "untested",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -3622,7 +3645,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 2316469387
       },
       "ports": [
         {
@@ -3658,12 +3681,29 @@
       ],
       "terms": null,
       "script": "de5e84b8288a",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "34e7dc6ba846",
+        "date": "2026-12-31",
+        "build": "27709206",
+        "files": 57,
+        "bytes": 2316469387,
+        "first_start": 12.258720583,
+        "second_start": 6.004458453,
+        "stop": 61.469810537,
+        "memory_mb": 2843,
+        "data_mb": 323,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "udp/30010"
+        ],
+        "query": null
+      }
     },
     {
       "key": "garrys-mod",
       "name": "Garry's Mod",
-      "status": "untested",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -3674,7 +3714,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 6982336174
       },
       "ports": [
         {
@@ -3738,12 +3778,36 @@
       ],
       "terms": null,
       "script": "d09cb822916b",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "def7d5c73257",
+        "date": "2026-12-31",
+        "build": "27128718",
+        "files": 2329,
+        "bytes": 6982336174,
+        "first_start": 8.005121518,
+        "second_start": 7.755830176,
+        "stop": 2.306784669,
+        "memory_mb": 159,
+        "data_mb": 140,
+        "ready": "answers queries on 30010",
+        "sockets": [
+          "tcp/30010",
+          "udp/27020",
+          "udp/30010"
+        ],
+        "query": {
+          "name": "My Garry's Mod Server",
+          "map": "gm_flatgrass",
+          "players": 0,
+          "max_players": 32
+        }
+      }
     },
     {
       "key": "ground-branch",
       "name": "GROUND BRANCH",
-      "status": "untested",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -3754,7 +3818,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": true,
-        "download": null
+        "download": 2425234235
       },
       "ports": [
         {
@@ -3802,7 +3866,24 @@
       ],
       "terms": null,
       "script": "cf72df805c18",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "aa17dd2967f7",
+        "date": "2026-12-31",
+        "build": "27070758",
+        "files": 695,
+        "bytes": 2425234235,
+        "first_start": 76.571283104,
+        "second_start": 7.507636635,
+        "stop": 3.508858469,
+        "memory_mb": 531,
+        "data_mb": 1646,
+        "ready": "port 30011 is open",
+        "sockets": [
+          "udp/30011"
+        ],
+        "query": null
+      }
     },
     {
       "key": "half-life-2-deathmatch",
@@ -3910,7 +3991,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 1491917369
       },
       "ports": [
         {
@@ -3966,12 +4047,28 @@
       ],
       "terms": null,
       "script": "1dee2ef4900d",
-      "result": null
+      "result": {
+        "status": "failed",
+        "reason": "start 1: the server ended before it was ready, it opened no ports",
+        "spec": "dcddd7dccf1b",
+        "date": "2026-12-31",
+        "build": "26604244",
+        "files": 48,
+        "bytes": 1491917369,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "hurtworld",
       "name": "Hurtworld",
-      "status": "draft",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -3982,7 +4079,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 4059206262
       },
       "ports": [
         {
@@ -4054,12 +4151,36 @@
       ],
       "terms": null,
       "script": "4a508ae04987",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "366ed1f916a7",
+        "date": "2026-12-31",
+        "build": "10796707",
+        "files": 87,
+        "bytes": 4059206262,
+        "first_start": 88.644694499,
+        "second_start": 62.836248114,
+        "stop": 1.909720052,
+        "memory_mb": 2127,
+        "data_mb": 140,
+        "ready": "answers queries on 30011",
+        "sockets": [
+          "udp/30011",
+          "udp/3565",
+          "udp/30010"
+        ],
+        "query": {
+          "name": "Pallet Hurtworld",
+          "map": "nullius",
+          "players": 0,
+          "max_players": 60
+        }
+      }
     },
     {
       "key": "icarus",
       "name": "ICARUS",
-      "status": "untested",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -4070,7 +4191,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": true,
-        "download": null
+        "download": 10600758116
       },
       "ports": [
         {
@@ -4106,7 +4227,29 @@
       ],
       "terms": null,
       "script": "ae85601cd0ae",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "ec1c70829cc2",
+        "date": "2026-12-31",
+        "build": "27490109",
+        "files": 450,
+        "bytes": 10600758116,
+        "first_start": 125.874134283,
+        "second_start": 41.786307303,
+        "stop": 2.811435104,
+        "memory_mb": 1401,
+        "data_mb": 1646,
+        "ready": "answers queries on 30011",
+        "sockets": [
+          "udp/30011"
+        ],
+        "query": {
+          "name": "Pallet ICARUS",
+          "map": "",
+          "players": 0,
+          "max_players": 8
+        }
+      }
     },
     {
       "key": "insurgency",
@@ -4203,7 +4346,7 @@
     {
       "key": "insurgency-sandstorm",
       "name": "Insurgency: Sandstorm",
-      "status": "untested",
+      "status": "verified",
       "runtime": "steamrt-ubuntu",
       "source": "steam",
       "needs": null,
@@ -4214,7 +4357,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 5119030658
       },
       "ports": [
         {
@@ -4286,7 +4429,31 @@
       ],
       "terms": null,
       "script": "2ce6f7446cc4",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "e3c35b34918a",
+        "date": "2026-12-31",
+        "build": "27218373",
+        "files": 75,
+        "bytes": 5119030658,
+        "first_start": 19.538959941,
+        "second_start": 23.546698063,
+        "stop": 3.011049099,
+        "memory_mb": 875,
+        "data_mb": 140,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "udp/30011",
+          "udp/30010",
+          "udp/25049"
+        ],
+        "query": {
+          "name": "Pallet Sandstorm",
+          "map": "Oilfield",
+          "players": 0,
+          "max_players": 28
+        }
+      }
     },
     {
       "key": "iosoccer",
@@ -4302,21 +4469,13 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 5125229714
       },
       "ports": [
         {
           "name": "game",
           "env": "SERVER_PORT",
           "proto": "both",
-          "fixed": null,
-          "offset": null,
-          "private": false
-        },
-        {
-          "name": "rcon",
-          "env": "RCON_PORT",
-          "proto": "tcp",
           "fixed": null,
           "offset": null,
           "private": false
@@ -4373,8 +4532,24 @@
         }
       ],
       "terms": null,
-      "script": "c28415ec1ff7",
-      "result": null
+      "script": "0c2cbb177e4f",
+      "result": {
+        "status": "failed",
+        "reason": "start 1: the server ended before it was ready, it opened no ports",
+        "spec": "81be0a5d052f",
+        "date": "2026-12-31",
+        "build": "27721822",
+        "files": 3637,
+        "bytes": 5125229714,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "killing-floor-2",
@@ -4501,7 +4676,7 @@
     {
       "key": "left-4-dead",
       "name": "Left 4 Dead",
-      "status": "draft",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -4512,7 +4687,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 8851578750
       },
       "ports": [
         {
@@ -4540,12 +4715,35 @@
       ],
       "terms": null,
       "script": "d8b4f7a39143",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "2ad30e38fc97",
+        "date": "2026-12-31",
+        "build": "26742533",
+        "files": 16666,
+        "bytes": 8851578750,
+        "first_start": 12.508861354,
+        "second_start": 10.257379617,
+        "stop": 1.006044071,
+        "memory_mb": 167,
+        "data_mb": 140,
+        "ready": "answers queries on 30010",
+        "sockets": [
+          "tcp/30010",
+          "udp/30010"
+        ],
+        "query": {
+          "name": "L4D - Co-op - Normal",
+          "map": "l4d_hospital01_apartment",
+          "players": 0,
+          "max_players": 4
+        }
+      }
     },
     {
       "key": "left-4-dead-2",
       "name": "Left 4 Dead 2",
-      "status": "draft",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -4556,7 +4754,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 9887991281
       },
       "ports": [
         {
@@ -4584,7 +4782,30 @@
       ],
       "terms": null,
       "script": "96a0650a0a9f",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "b97e47e50494",
+        "date": "2026-12-31",
+        "build": "26770943",
+        "files": 32509,
+        "bytes": 9887991281,
+        "first_start": 8.506370746,
+        "second_start": 11.008250711,
+        "stop": 2.20816822,
+        "memory_mb": 225,
+        "data_mb": 140,
+        "ready": "answers queries on 30010",
+        "sockets": [
+          "tcp/30010",
+          "udp/30010"
+        ],
+        "query": {
+          "name": "Left 4 Dead 2",
+          "map": "c1m1_hotel",
+          "players": 0,
+          "max_players": 4
+        }
+      }
     },
     {
       "key": "longvinter",

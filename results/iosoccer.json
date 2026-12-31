@@ -1,0 +1,17 @@
+{
+  "status": "failed",
+  "reason": "start 1: the server ended before it was ready, it opened no ports",
+  "spec": "81be0a5d052f",
+  "date": "2026-12-31",
+  "build": "27721822",
+  "files": 3637,
+  "bytes": 5125229714,
+  "first_start": null,
+  "second_start": null,
+  "stop": null,
+  "memory_mb": null,
+  "data_mb": null,
+  "ready": null,
+  "sockets": [],
+  "query": null
+}

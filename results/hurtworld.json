@@ -1,0 +1,25 @@
+{
+  "status": "verified",
+  "spec": "366ed1f916a7",
+  "date": "2026-12-31",
+  "build": "10796707",
+  "files": 87,
+  "bytes": 4059206262,
+  "first_start": 88.644694499,
+  "second_start": 62.836248114,
+  "stop": 1.909720052,
+  "memory_mb": 2127,
+  "data_mb": 140,
+  "ready": "answers queries on 30011",
+  "sockets": [
+    "udp/30011",
+    "udp/3565",
+    "udp/30010"
+  ],
+  "query": {
+    "name": "Pallet Hurtworld",
+    "map": "nullius",
+    "players": 0,
+    "max_players": 60
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "status": "verified",
+  "spec": "def7d5c73257",
+  "date": "2026-12-31",
+  "build": "27128718",
+  "files": 2329,
+  "bytes": 6982336174,
+  "first_start": 8.005121518,
+  "second_start": 7.755830176,
+  "stop": 2.306784669,
+  "memory_mb": 159,
+  "data_mb": 140,
+  "ready": "answers queries on 30010",
+  "sockets": [
+    "tcp/30010",
+    "udp/27020",
+    "udp/30010"
+  ],
+  "query": {
+    "name": "My Garry's Mod Server",
+    "map": "gm_flatgrass",
+    "players": 0,
+    "max_players": 32
+  }
+}

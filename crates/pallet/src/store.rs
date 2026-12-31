@@ -72,9 +72,9 @@ pub fn profile(g: &Game) -> Result<Option<String>> {
     Ok(Some(toml::to_string(&P { fixup: &g.image })?))
 }
 
-/// The build line a test uses: Steam's public branch, or a Minecraft type and version.
+/// The build line a test uses: the first Steam branch (`public` if none is listed), or a Minecraft type and version.
 pub fn branch(g: &Game) -> String {
-    g.source.minecraft.clone().unwrap_or_else(|| "public".into())
+    g.source.minecraft.clone().or_else(|| g.source.branches.first().cloned()).unwrap_or_else(|| "public".into())
 }
 
 pub struct Store {

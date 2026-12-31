@@ -1,0 +1,24 @@
+{
+  "status": "verified",
+  "spec": "290633947f02",
+  "date": "2026-12-31",
+  "build": "23077596",
+  "files": 3653,
+  "bytes": 2625635601,
+  "first_start": 138.936132482,
+  "second_start": 65.849143811,
+  "stop": 1.114131161,
+  "memory_mb": 2826,
+  "data_mb": 1658,
+  "ready": "answers queries on 30011",
+  "sockets": [
+    "udp/30010",
+    "udp/30011"
+  ],
+  "query": {
+    "name": "Pallet FOUNDRY (v0.6.0.26518)",
+    "map": "Procedural",
+    "players": 0,
+    "max_players": 32
+  }
+}

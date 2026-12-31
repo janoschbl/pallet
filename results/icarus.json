@@ -1,0 +1,23 @@
+{
+  "status": "verified",
+  "spec": "ec1c70829cc2",
+  "date": "2026-12-31",
+  "build": "27490109",
+  "files": 450,
+  "bytes": 10600758116,
+  "first_start": 125.874134283,
+  "second_start": 41.786307303,
+  "stop": 2.811435104,
+  "memory_mb": 1401,
+  "data_mb": 1646,
+  "ready": "answers queries on 30011",
+  "sockets": [
+    "udp/30011"
+  ],
+  "query": {
+    "name": "Pallet ICARUS",
+    "map": "",
+    "players": 0,
+    "max_players": 8
+  }
+}

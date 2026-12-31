@@ -1,0 +1,24 @@
+{
+  "status": "verified",
+  "spec": "2ad30e38fc97",
+  "date": "2026-12-31",
+  "build": "26742533",
+  "files": 16666,
+  "bytes": 8851578750,
+  "first_start": 12.508861354,
+  "second_start": 10.257379617,
+  "stop": 1.006044071,
+  "memory_mb": 167,
+  "data_mb": 140,
+  "ready": "answers queries on 30010",
+  "sockets": [
+    "tcp/30010",
+    "udp/30010"
+  ],
+  "query": {
+    "name": "L4D - Co-op - Normal",
+    "map": "l4d_hospital01_apartment",
+    "players": 0,
+    "max_players": 4
+  }
+}

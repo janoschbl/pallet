@@ -1,0 +1,24 @@
+{
+  "status": "verified",
+  "spec": "b97e47e50494",
+  "date": "2026-12-31",
+  "build": "26770943",
+  "files": 32509,
+  "bytes": 9887991281,
+  "first_start": 8.506370746,
+  "second_start": 11.008250711,
+  "stop": 2.20816822,
+  "memory_mb": 225,
+  "data_mb": 140,
+  "ready": "answers queries on 30010",
+  "sockets": [
+    "tcp/30010",
+    "udp/30010"
+  ],
+  "query": {
+    "name": "Left 4 Dead 2",
+    "map": "c1m1_hotel",
+    "players": 0,
+    "max_players": 4
+  }
+}

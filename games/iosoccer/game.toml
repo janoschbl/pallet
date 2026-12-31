@@ -9,7 +9,6 @@ steam = 673990
 
 [ports]
 game = "both"
-rcon = "tcp"
 
 [options]
 slots = { default = 32 }
@@ -19,7 +18,7 @@ map = { default = "8v8_vienna", max = 32 }
 
 [launch]
 tty = true
-run = ["./srcds_run", "-console", "-game", "iosoccer", "-condebug", "-port", "${port.game}", "+maxplayers", "${slots}", "+fps_max", "${max_fps}", "-tickrate", "${tickrate}", "+map", "${map}", "${port.rcon}", "+ip", "0.0.0.0"]
+run = ["./srcds_run_64", "-console", "-game", "iosoccer", "-condebug", "-port", "${port.game}", "+maxplayers", "${slots}", "+fps_max", "${max_fps}", "-tickrate", "${tickrate}", "+map", "${map}", "+ip", "0.0.0.0"]
 
 [ready]
 query = "game"

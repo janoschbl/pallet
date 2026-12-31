@@ -60,7 +60,7 @@ Use one of these.
 
 | Source | Example |
 |---|---|
-| Steam | `{ steam = 896660, branches = ["public", "beta"] }`. Add `windows = true` for the Windows files |
+| Steam | `{ steam = 896660, branches = ["public", "beta"] }`. The first branch is the default, without a list it is `public`. Add `windows = true` for the Windows files |
 | GitHub release | `{ github = "veloren/veloren", asset = "linux.*x86_64" }`. `asset` is a regular expression |
 | Download | `{ url = "https://example.com/server-{version}.tar.gz", version = "1.2", sha256 = "..." }` |
 | Minecraft | `{ minecraft = "paper-1.21.11" }`, any type and version that mcjars.app knows |

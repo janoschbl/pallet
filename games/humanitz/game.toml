@@ -2,7 +2,8 @@ pallet = 1
 name = "HumanitZ"
 store_app = 1766060
 runtime = "steamrt-debian"
-source = { steam = 2728330 }
+# The public branch holds the Windows build.
+source = { steam = 2728330, branches = ["linuxbranch"] }
 ports = { game = "udp", query = "udp", rcon = "tcp" }
 
 [options]

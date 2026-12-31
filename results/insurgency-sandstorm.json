@@ -1,0 +1,25 @@
+{
+  "status": "verified",
+  "spec": "e3c35b34918a",
+  "date": "2026-12-31",
+  "build": "27218373",
+  "files": 75,
+  "bytes": 5119030658,
+  "first_start": 19.538959941,
+  "second_start": 23.546698063,
+  "stop": 3.011049099,
+  "memory_mb": 875,
+  "data_mb": 140,
+  "ready": "port 30010 is open",
+  "sockets": [
+    "udp/30011",
+    "udp/30010",
+    "udp/25049"
+  ],
+  "query": {
+    "name": "Pallet Sandstorm",
+    "map": "Oilfield",
+    "players": 0,
+    "max_players": 28
+  }
+}
