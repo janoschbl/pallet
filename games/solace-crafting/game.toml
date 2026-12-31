@@ -12,7 +12,7 @@ steam = 1086950
 game = "udp"
 
 [launch]
-run = ["./Solace Crafting.x86_64"]
+run = ["./Solace Crafting.x86_64", "-batchmode", "-nographics"]
 
 [ready]
 timeout = 400

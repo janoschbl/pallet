@@ -38,8 +38,9 @@ create = '''
 '''
 set = { SessionName = "${dss_server_name}", SaveGameInterval = "${dss_save_interval}", StartNewGame = "${dss_create_new_game}", LoadSavedGame = "${dss_load_saved_game}", SaveGameName = "${dss_save_file_name}" }
 
+# The server lists itself with Epic and never answers Steam queries.
 [ready]
-query = "query"
+log = "OnStartSessionComplete GameSession bWasSuccessful: 1"
 timeout = 400
 
 [stop]

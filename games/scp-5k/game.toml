@@ -11,7 +11,9 @@ server_name = { default = "Pallet SCP 5K", max = 64 }
 [launch]
 run = ["./LinuxServer/PandemicServer.sh", "M_ServerDefault", "-ServerName=${server_name}", "-SteamServerName=${server_name}", "-maprotation=Area12", "-port=${port.game}", "-queryport=${port.query}", "-ConfigFileName=ServerConfig.ini", "-force_steamclient_link", "-noasyncloadingthread", "-useperfthreads", "-log"]
 
+# Players connect through Steam, so the game port never opens.
 [ready]
+log = "Create session complete"
 timeout = 300
 
 [stop]

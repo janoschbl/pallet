@@ -54,6 +54,8 @@ memory = 4096
 | `draft` | `true` when `pallet add` guessed the file and nobody confirmed it |
 | `terms` | `{ url, label }`. The server does not start until someone accepted them |
 
+With `needs = "steam-account"`, Pallet never asks for a login. Install the server with your own Steam client and set `PALLET_STEAM_LIBRARY` to that library folder. The build copies the files from there.
+
 ## source
 
 Use one of these.

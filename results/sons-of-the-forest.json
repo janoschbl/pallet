@@ -1,0 +1,23 @@
+{
+  "status": "verified",
+  "spec": "7e0a811d13da",
+  "date": "2026-12-31",
+  "build": "20228410",
+  "files": 549,
+  "bytes": 3520689594,
+  "first_start": 106.882801417,
+  "second_start": 18.016978839,
+  "stop": 1.6059353619999999,
+  "memory_mb": 1138,
+  "data_mb": 1650,
+  "ready": "answers queries on 30011",
+  "sockets": [
+    "udp/30011"
+  ],
+  "query": {
+    "name": "Pallet Sons of the Forest",
+    "map": "Normal",
+    "players": 0,
+    "max_players": 8
+  }
+}

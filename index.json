@@ -7756,7 +7756,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 5573371494
       },
       "ports": [
         {
@@ -7791,8 +7791,24 @@
         }
       ],
       "terms": null,
-      "script": "2abefb3b045b",
-      "result": null
+      "script": "ebcaa84cc879",
+      "result": {
+        "status": "failed",
+        "reason": "start 1: not ready after 300 s, it opened udp/30011",
+        "spec": "abc9b80376e6",
+        "date": "2026-12-31",
+        "build": "20928305",
+        "files": 167,
+        "bytes": 5573371494,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "scp-secret-laboratory",
@@ -7937,7 +7953,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 928352283
       },
       "ports": [
         {
@@ -7951,13 +7967,29 @@
       ],
       "options": [],
       "terms": null,
-      "script": "72d7fc3bffc5",
-      "result": null
+      "script": "47b53f7c636c",
+      "result": {
+        "status": "failed",
+        "reason": "start 1: the server ended before it was ready, it opened no ports",
+        "spec": "af5ce80e61cb",
+        "date": "2026-12-31",
+        "build": "27525334",
+        "files": 1141,
+        "bytes": 928352283,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "soldat",
       "name": "Soldat",
-      "status": "draft",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -7968,7 +8000,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 151984984
       },
       "ports": [
         {
@@ -8020,12 +8052,31 @@
       ],
       "terms": null,
       "script": "a520f0c4cc68",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "061296fbed38",
+        "date": "2026-12-31",
+        "build": "5004116",
+        "files": 196,
+        "bytes": 151984984,
+        "first_start": 1.751169533,
+        "second_start": 2.252115985,
+        "stop": 1.406458832,
+        "memory_mb": 82,
+        "data_mb": 140,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "tcp/30010",
+          "tcp/30020",
+          "udp/30010"
+        ],
+        "query": null
+      }
     },
     {
       "key": "sons-of-the-forest",
       "name": "Sons of the Forest",
-      "status": "untested",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -8036,7 +8087,7 @@
         "cpus": 4,
         "disk": 20,
         "snapshot": true,
-        "download": null
+        "download": 3520689594
       },
       "ports": [
         {
@@ -8092,12 +8143,34 @@
       ],
       "terms": null,
       "script": "a2324275a049",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "7e0a811d13da",
+        "date": "2026-12-31",
+        "build": "20228410",
+        "files": 549,
+        "bytes": 3520689594,
+        "first_start": 106.882801417,
+        "second_start": 18.016978839,
+        "stop": 1.605935362,
+        "memory_mb": 1138,
+        "data_mb": 1650,
+        "ready": "answers queries on 30011",
+        "sockets": [
+          "udp/30011"
+        ],
+        "query": {
+          "name": "Pallet Sons of the Forest",
+          "map": "Normal",
+          "players": 0,
+          "max_players": 8
+        }
+      }
     },
     {
       "key": "soulmask",
       "name": "Soulmask",
-      "status": "untested",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -8108,7 +8181,7 @@
         "cpus": 4,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 2305119190
       },
       "ports": [
         {
@@ -8179,12 +8252,32 @@
       ],
       "terms": null,
       "script": "e41ae0692b34",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "9f2862e21e1b",
+        "date": "2026-12-31",
+        "build": "27775398",
+        "files": 174,
+        "bytes": 2305119190,
+        "first_start": 75.851599106,
+        "second_start": 113.366126054,
+        "stop": 108.438958889,
+        "memory_mb": 7762,
+        "data_mb": 140,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "udp/30011",
+          "local-tcp/30012",
+          "tcp/19000",
+          "udp/30010"
+        ],
+        "query": null
+      }
     },
     {
       "key": "space-engineers",
       "name": "Space Engineers",
-      "status": "draft",
+      "status": "failed",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -8195,7 +8288,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 8977718810
       },
       "ports": [
         {
@@ -8210,12 +8303,28 @@
       "options": [],
       "terms": null,
       "script": "56c9dcef7327",
-      "result": null
+      "result": {
+        "status": "failed",
+        "reason": "start 1: the server ended before it was ready, it opened no ports",
+        "spec": "e23e910c9415",
+        "date": "2026-12-31",
+        "build": "26815074",
+        "files": 31219,
+        "bytes": 8977718810,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "squad",
       "name": "Squad",
-      "status": "untested",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -8226,7 +8335,7 @@
         "cpus": 4,
         "disk": 20,
         "snapshot": true,
-        "download": null
+        "download": 14900937914
       },
       "ports": [
         {
@@ -8298,7 +8407,26 @@
       ],
       "terms": null,
       "script": "a522b8581e66",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "3a249d9953bf",
+        "date": "2026-12-31",
+        "build": "27578323",
+        "files": 495,
+        "bytes": 14900937914,
+        "first_start": 26.590518782,
+        "second_start": 26.602488749,
+        "stop": 3.611347409,
+        "memory_mb": 2053,
+        "data_mb": 141,
+        "ready": "the log says so",
+        "sockets": [
+          "udp/30012",
+          "udp/30010",
+          "udp/30014"
+        ],
+        "query": null
+      }
     },
     {
       "key": "squad-44",
@@ -8450,7 +8578,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 22376199088
       },
       "ports": [
         {
@@ -8533,8 +8661,24 @@
         }
       ],
       "terms": null,
-      "script": "51369cf84cfe",
-      "result": null
+      "script": "af03c1e5b420",
+      "result": {
+        "status": "failed",
+        "reason": "start 1: not ready after 400 s, it opened udp/30010",
+        "spec": "4141ce4e2571",
+        "date": "2026-12-31",
+        "build": "27247824",
+        "files": 132,
+        "bytes": 22376199088,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "stationeers",
