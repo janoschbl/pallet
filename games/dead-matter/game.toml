@@ -28,4 +28,4 @@ timeout = 400
 signal = "INT"
 
 [size]
-memory = 4096
+memory = 12288

@@ -343,6 +343,47 @@ max = { default = 3 }
         assert_eq!(p, vec![Part::Lit(r"Z:\home\container\a\b".into())]);
     }
 
+    /// Starts `server` with the whole runner, stops it after three seconds, and returns the console.
+    fn serve(setup: &str, server: &str, name: &str) -> String {
+        let root = std::env::temp_dir().join(format!("pallet-serve-{}-{name}", std::process::id()));
+        std::fs::create_dir_all(&root).unwrap();
+        std::fs::write(root.join("server.sh"), server).unwrap();
+        let script = format!("{RUNNER}\nREADY=(log 'ready now')\nSTOP=(signal INT '' 5)\n{setup}\nserve . bash server.sh");
+        // Whoever runs the tests may ignore INT, and that would be inherited.
+        let p = std::process::Command::new("env")
+            .args(["--default-signal", "bash", "-c", &script])
+            .envs([("PALLET_ROOT", root.as_os_str()), ("SERVER_PORT", "1".as_ref())])
+            .stdin(std::process::Stdio::null())
+            .stdout(std::process::Stdio::piped())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .unwrap();
+        std::thread::sleep(std::time::Duration::from_secs(3));
+        std::process::Command::new("kill").arg(p.id().to_string()).status().unwrap();
+        let asked = std::time::Instant::now();
+        let out = p.wait_with_output().unwrap();
+        assert!(asked.elapsed().as_secs() < 4, "{name}: took {:?} to stop", asked.elapsed());
+        std::fs::remove_dir_all(root).unwrap();
+        String::from_utf8_lossy(&out.stdout).into_owned()
+    }
+
+    /// The stop signal has to reach the server, or it ends without saving.
+    #[test]
+    fn a_stop_signal_reaches_a_server_on_a_terminal() {
+        let server = "trap 'echo saving; sleep 1; echo saved; exit 0' INT\necho ready now\nwhile :; do sleep 0.1; done\n";
+        for (name, setup) in [("pipe", ""), ("tty", "TTY=1")] {
+            let out = serve(setup, server, name);
+            assert!(out.contains("saving") && out.contains("saved"), "{name}: {out}");
+        }
+    }
+
+    #[test]
+    fn a_ready_line_does_not_wait_in_a_buffer() {
+        // `tr` writes in blocks when its output is a pipe, and INT ends it with the block unwritten.
+        let out = serve("", "{ echo ready now; sleep 60; } | tr a a\n", "buffer");
+        assert!(out.contains("ready now"), "{out}");
+    }
+
     /// A busy host delivers a console line in pieces, further apart than one read.
     #[test]
     fn a_split_stop_line_still_stops() {

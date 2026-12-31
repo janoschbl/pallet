@@ -1,17 +1,23 @@
 {
-  "status": "failed",
-  "reason": "start 1: the server ended before it was ready, it opened no ports",
-  "spec": "3078c9eb85d1",
+  "status": "verified",
+  "spec": "8f84d7581fec",
   "date": "2026-12-31",
   "build": "27410843",
   "files": 33,
   "bytes": 8225350437,
-  "first_start": null,
-  "second_start": null,
-  "stop": null,
-  "memory_mb": null,
-  "data_mb": null,
-  "ready": null,
-  "sockets": [],
-  "query": null
+  "first_start": 166.074072114,
+  "second_start": 71.206320131,
+  "stop": 2.670349636,
+  "memory_mb": 872,
+  "data_mb": 1647,
+  "ready": "answers queries on 30010",
+  "sockets": [
+    "udp/30010"
+  ],
+  "query": {
+    "name": "Pallet Enshrouded",
+    "map": "",
+    "players": 0,
+    "max_players": 16
+  }
 }

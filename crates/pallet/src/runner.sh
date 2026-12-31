@@ -257,10 +257,13 @@ prepare() { # DIR FILE TIMEOUT COMMAND...
   [[ -s $file ]] || die "the first start did not create $file"
 }
 finish() { # PID SIGNAL SECONDS: signal the process group, then insist
-  local sig end
+  local sig end inner='' p
+  # `script` gives the server a session of its own, so a signal to our group would miss it.
+  [[ -n $TTY ]] && inner="$(awk -v up="$1" '/^Pid:/ { id = $2 } /^PPid:/ && $2 == up { print id }' /proc/[0-9]*/status 2>/dev/null)"
   for sig in "$2" TERM KILL; do
     kill -0 -- "-$1" 2>/dev/null || return 0
-    kill -"$sig" -- "-$1" 2>/dev/null
+    for p in $inner; do kill -"$sig" -- "-$p" 2>/dev/null; done
+    [[ -z $inner || $sig == KILL ]] && kill -"$sig" -- "-$1" 2>/dev/null
     end=$((SECONDS + $3)); while kill -0 -- "-$1" 2>/dev/null && (( SECONDS < end )); do sleep 0.2; done
     set -- "$1" TERM 10
   done
@@ -292,15 +295,23 @@ serve() { # DIR COMMAND...
     in="$(mktemp -u /tmp/pallet-in.XXXXXX)"; mkfifo -m 600 "$in"; exec 4<>"$in"
   fi
   unix_script "$dir" "$@"
+  # Into a pipe most programs write in blocks of 4 KB, and the line we wait for could stay in there.
+  [[ ${READY[0]} == log && -z $TTY && -z $WINDOWS ]] && set -- stdbuf -oL -eL "$@"
+  local reader='' end
+  if [[ ${READY[0]} == log ]]; then
+    # Ours and not the server's child: `script` would wait for it at the end.
+    exec 5> >(tee >(grep -m1 -E -- "${READY[1]}" > /dev/null && : > /tmp/pallet-ready; cat > /dev/null)); reader=$!
+  fi
   # Job control gives the server its own process group and keeps SIGINT deliverable.
   set -m
   if [[ ${READY[0]} == log ]]; then
-    (cd -- "$dir" && exec "$@") < "$in" > >(tee >(grep -m1 -E -- "${READY[1]}" > /dev/null && : > /tmp/pallet-ready; cat > /dev/null)) 2>&1 &
+    (cd -- "$dir" && exec "$@") < "$in" >&5 2>&1 5>&- &
   else
     (cd -- "$dir" && exec "$@") < "$in" &
   fi
   CHILD=$!
   set +m
+  [[ -n $reader ]] && exec 5>&-
   trap 'stop=1' INT TERM
   if [[ -n $MIRROR ]]; then
     mkdir -p -- "$(dirname -- "$MIRROR")"; : >> "$MIRROR"; tail -n 0 -F -- "$MIRROR" 2>/dev/null & OTHERS+=("$!")
@@ -322,6 +333,7 @@ serve() { # DIR COMMAND...
   local p; for p in "${OTHERS[@]}"; do kill -INT -- "-$p" 2>/dev/null || kill "$p" 2>/dev/null; done
   [[ -n $WINDOWS ]] && timeout 30 "$WINDOWS" -k 2>/dev/null
   kill "$watcher" 2>/dev/null
+  end=$((SECONDS + 3)); while [[ -n $reader ]] && kill -0 "$reader" 2>/dev/null && (( SECONDS < end )); do sleep 0.1; done
   if [[ -n $stop ]]; then say "stopped (code $rc)"; exit 0; fi
   say "the server ended by itself (code $rc)"
   exit "$rc"

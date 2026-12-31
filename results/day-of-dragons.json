@@ -1,7 +1,7 @@
 {
   "status": "failed",
   "reason": "start 1: not ready after 400 s, it opened udp/30011",
-  "spec": "236c1f45e486",
+  "spec": "584c0a26ff13",
   "date": "2026-12-31",
   "build": "27526190",
   "files": 33,

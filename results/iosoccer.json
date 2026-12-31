@@ -1,17 +1,26 @@
 {
-  "status": "failed",
-  "reason": "start 1: the server ended before it was ready, it opened no ports",
-  "spec": "81be0a5d052f",
+  "status": "verified",
+  "spec": "c4b921ab185b",
   "date": "2026-12-31",
   "build": "27721822",
   "files": 3637,
   "bytes": 5125229714,
-  "first_start": null,
-  "second_start": null,
-  "stop": null,
-  "memory_mb": null,
-  "data_mb": null,
-  "ready": null,
-  "sockets": [],
-  "query": null
+  "first_start": 15.532861204,
+  "second_start": 12.512717513,
+  "stop": 62.116069314,
+  "memory_mb": 129,
+  "data_mb": 140,
+  "ready": "answers queries on 30010",
+  "sockets": [
+    "tcp/30010",
+    "udp/27005",
+    "udp/27020",
+    "udp/30010"
+  ],
+  "query": {
+    "name": "IOSoccer Dedicated Server",
+    "map": "8v8_vienna",
+    "players": 2,
+    "max_players": 32
+  }
 }

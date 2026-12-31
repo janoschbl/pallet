@@ -1,7 +1,7 @@
 {
   "status": "failed",
-  "reason": "start 1: 4096 MB of memory are not enough, raise size.memory",
-  "spec": "9e8f3e1cc005",
+  "reason": "start 1: 8192 MB of memory are not enough, raise size.memory",
+  "spec": "e4323d5295b9",
   "date": "2026-12-31",
   "build": "27622012",
   "files": 207,

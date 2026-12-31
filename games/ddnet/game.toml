@@ -18,9 +18,8 @@ server_map = { default = "Sunny Side Up", max = 64 }
 public_server = { default = 0, min = 0, max = 1 }
 max_players = { default = 64, min = 1, max = 128 }
 
-# The folder in the download carries the version number.
 [launch]
-run = ["bash", "-c", "cd DDNet-*-linux_x86_64 && exec ./DDNet-Server"]
+run = ["./DDNet-Server"]
 env = { XDG_DATA_HOME = "${root}/data" }
 
 [[file]]
