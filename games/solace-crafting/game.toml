@@ -1,7 +1,7 @@
 pallet = 1
 name = "Solace Crafting"
 store_app = 670260
-runtime = "srcds"
+runtime = "wine"
 draft = true
 notes = "The egg does not pass the game port to the server, check [ports]."
 
@@ -11,8 +11,9 @@ steam = 1086950
 [ports]
 game = "udp"
 
+# A Linux build, but it opens a GTK file dialog library that wants a screen.
 [launch]
-run = ["./Solace Crafting.x86_64", "-batchmode", "-nographics"]
+run = ["xvfb-run", "-a", "./Solace Crafting.x86_64", "-batchmode", "-nographics"]
 
 [ready]
 timeout = 400

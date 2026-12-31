@@ -1,7 +1,7 @@
 {
   "status": "failed",
-  "reason": "start 1: 4096 MB of memory are not enough, raise size.memory",
-  "spec": "4f8b1c68523c",
+  "reason": "start 1: not ready after 400 s, it opened udp/30010, udp/14001",
+  "spec": "2779c4395d2a",
   "date": "2026-12-31",
   "build": "14189855",
   "files": 214,

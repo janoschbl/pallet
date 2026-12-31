@@ -7,7 +7,7 @@ about = "Debian with the Steam libraries. The default for native Linux servers."
 
 [steamrt-ubuntu]
 image = "ghcr.io/ptero-eggs/steamcmd:ubuntu"
-about = "Ubuntu, for servers built against a newer glibc."
+about = "Ubuntu 22.04 with the Steam libraries."
 
 [steamrt-sniper]
 image = "ghcr.io/ptero-eggs/steamcmd:sniper"

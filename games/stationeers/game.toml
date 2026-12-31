@@ -1,7 +1,8 @@
 pallet = 1
 name = "Stationeers"
 store_app = 544550
-runtime = "steamrt-debian"
+# Its network library needs glibc 2.38. The Wine image is Debian 13 and has it, Wine itself is not used.
+runtime = "wine"
 source = { steam = 600760 }
 ports = { game = "udp", update = "udp" }
 

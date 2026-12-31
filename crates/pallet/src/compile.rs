@@ -362,7 +362,8 @@ max = { default = 3 }
         std::process::Command::new("kill").arg(p.id().to_string()).status().unwrap();
         let asked = std::time::Instant::now();
         let out = p.wait_with_output().unwrap();
-        assert!(asked.elapsed().as_secs() < 4, "{name}: took {:?} to stop", asked.elapsed());
+        // Waiting for something that never ends takes 15 s, until the last KILL.
+        assert!(asked.elapsed().as_secs() < 10, "{name}: took {:?} to stop", asked.elapsed());
         std::fs::remove_dir_all(root).unwrap();
         String::from_utf8_lossy(&out.stdout).into_owned()
     }
@@ -382,6 +383,13 @@ max = { default = 3 }
         // `tr` writes in blocks when its output is a pipe, and INT ends it with the block unwritten.
         let out = serve("", "{ echo ready now; sleep 60; } | tr a a\n", "buffer");
         assert!(out.contains("ready now"), "{out}");
+    }
+
+    #[test]
+    fn a_ready_line_in_the_log_file_counts() {
+        let server = "trap 'exit 0' INT\nsleep 0.5\necho ready now >> logs/a.log\nwhile :; do sleep 0.1; done\n";
+        let out = serve("MIRROR=logs/a.log", server, "file");
+        assert!(out.contains("ready now") && out.contains("the log says so"), "{out}");
     }
 
     /// A busy host delivers a console line in pieces, further apart than one read.

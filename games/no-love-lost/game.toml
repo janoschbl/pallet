@@ -21,7 +21,7 @@ display = true
 log = "NoLoveLost/Saved/Logs/NoLoveLost.log"
 
 [ready]
-query = "query"
+log = "Engine is initialized"
 timeout = 400
 
 [stop]

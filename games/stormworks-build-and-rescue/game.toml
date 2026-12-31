@@ -2,11 +2,12 @@ pallet = 1
 name = "Stormworks: Build and Rescue"
 store_app = 573090
 runtime = "wine"
+needs = "steam-account"
 draft = true
-notes = "The egg does not pass the game port to the server, check [ports]."
+notes = "The separate server app only shows a notice now, the server is part of the game. The egg does not pass the game port to the server, check [ports]."
 
 [source]
-steam = 1247090
+steam = 573090
 windows = true
 
 [ports]

@@ -8,8 +8,7 @@ draft = true
 steam = 3481440
 
 [ports]
-game = "udp"
-ping = "udp"
+game = "both"
 
 [options]
 server_name = { default = "Pallet Puck", max = 64 }
@@ -21,17 +20,24 @@ run = ["./Puck"]
 lib = [".", "linux64"]
 
 [[file]]
-path = "server_configuration.json"
+path = "server_config.json"
 create = '''
 {
-  "name": "${server_name}",
-  "password": "${server_password}",
-  "maxPlayers": ${max_players},
-  "port": ${port.game},
-  "pingPort": ${port.ping}
+  "port": 30609,
+  "name": "",
+  "maxPlayers": 12,
+  "password": "",
+  "tickRate": 200,
+  "isPublic": false,
+  "useVoip": false,
+  "useWhitelist": false,
+  "mods": [],
+  "gameMode": "public",
+  "level": "default",
+  "approvalTimeout": 8
 }
 '''
-set = { name = "${server_name}", password = "${server_password}", maxPlayers = "${max_players}", port = "${port.game}", pingPort = "${port.ping}" }
+set = { name = "${server_name}", password = "${server_password}", maxPlayers = "${max_players}", port = "${port.game}" }
 
 [ready]
 timeout = 400

@@ -1,17 +1,23 @@
 {
-  "status": "failed",
-  "reason": "start 1: not ready after 180 s, it opened udp/30011",
-  "spec": "9a8c4c90ed1b",
+  "status": "verified",
+  "spec": "9a11899b0521",
   "date": "2026-12-31",
   "build": "26092802",
   "files": 63,
   "bytes": 7102054803,
-  "first_start": null,
-  "second_start": null,
-  "stop": null,
-  "memory_mb": null,
-  "data_mb": null,
-  "ready": null,
-  "sockets": [],
-  "query": null
+  "first_start": 7.759127433,
+  "second_start": 5.005578887,
+  "stop": 1.106116213,
+  "memory_mb": 293,
+  "data_mb": 140,
+  "ready": "the log says so",
+  "sockets": [
+    "udp/30011"
+  ],
+  "query": {
+    "name": "Pallet Harsh Doorstop",
+    "map": "Test Map (AAS)",
+    "players": 0,
+    "max_players": 32
+  }
 }

@@ -311,11 +311,16 @@ serve() { # DIR COMMAND...
   fi
   CHILD=$!
   set +m
-  [[ -n $reader ]] && exec 5>&-
   trap 'stop=1' INT TERM
   if [[ -n $MIRROR ]]; then
-    mkdir -p -- "$(dirname -- "$MIRROR")"; : >> "$MIRROR"; tail -n 0 -F -- "$MIRROR" 2>/dev/null & OTHERS+=("$!")
+    mkdir -p -- "$(dirname -- "$MIRROR")"; : >> "$MIRROR"
+    # The ready line may be in this file only.
+    if [[ -n $reader ]]; then tail -n 0 -F -- "$MIRROR" >&5 2>/dev/null 5>&- &
+    else tail -n 0 -F -- "$MIRROR" 2>/dev/null &
+    fi
+    OTHERS+=("$!")
   fi
+  [[ -n $reader ]] && exec 5>&-
   watch_ready & local watcher=$!
   while [[ -z $stop ]] && kill -0 "$CHILD" 2>/dev/null; do
     if IFS= read -r -t 1 line; then

@@ -1,7 +1,7 @@
 {
   "status": "failed",
-  "reason": "start 1: 4096 MB of memory are not enough, raise size.memory",
-  "spec": "d9eba225d46a",
+  "reason": "start 1: not ready after 300 s, it opened no ports",
+  "spec": "fbdf57e40c35",
   "date": "2026-12-31",
   "build": "27493590",
   "files": 1036,

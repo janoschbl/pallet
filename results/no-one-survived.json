@@ -1,17 +1,25 @@
 {
-  "status": "failed",
-  "reason": "start 1: 4096 MB of memory are not enough, raise size.memory",
-  "spec": "1ca6aa8885fd",
+  "status": "verified",
+  "spec": "59ed24a88988",
   "date": "2026-12-31",
   "build": "25595893",
   "files": 138,
   "bytes": 13035296476,
-  "first_start": null,
-  "second_start": null,
-  "stop": null,
-  "memory_mb": null,
-  "data_mb": null,
-  "ready": null,
-  "sockets": [],
-  "query": null
+  "first_start": 160.187118082,
+  "second_start": 79.337512723,
+  "stop": 2.006693547,
+  "memory_mb": 3996,
+  "data_mb": 1647,
+  "ready": "answers queries on 30011",
+  "sockets": [
+    "udp/30011",
+    "tcp/1985",
+    "udp/30010"
+  ],
+  "query": {
+    "name": "Pallet No One Survived",
+    "map": "NotNeedPassword",
+    "players": 0,
+    "max_players": 50
+  }
 }

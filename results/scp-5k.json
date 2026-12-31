@@ -1,17 +1,23 @@
 {
-  "status": "failed",
-  "reason": "start 1: not ready after 300 s, it opened udp/30011",
-  "spec": "abc9b80376e6",
+  "status": "verified",
+  "spec": "1fd1376c786a",
   "date": "2026-12-31",
   "build": "20928305",
   "files": 167,
   "bytes": 5573371494,
-  "first_start": null,
-  "second_start": null,
-  "stop": null,
-  "memory_mb": null,
-  "data_mb": null,
-  "ready": null,
-  "sockets": [],
-  "query": null
+  "first_start": 10.513456246,
+  "second_start": 9.013338056,
+  "stop": 1.812176253,
+  "memory_mb": 249,
+  "data_mb": 273,
+  "ready": "the log says so",
+  "sockets": [
+    "udp/30011"
+  ],
+  "query": {
+    "name": "Pallet SCP 5K",
+    "map": "",
+    "players": 0,
+    "max_players": 4
+  }
 }
