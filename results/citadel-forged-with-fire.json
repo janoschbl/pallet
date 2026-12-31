@@ -1,19 +1,24 @@
 {
   "status": "verified",
-  "spec": "4685607a3cdd",
-  "date": "2026-12-30",
+  "spec": "e432c25575de",
+  "date": "2026-12-31",
   "build": "6394339",
   "files": 26,
-  "bytes": 2333197617,
-  "first_start": 14.762134021,
-  "second_start": 45.304881777,
-  "stop": 19.323190527,
-  "memory_mb": 1509,
+  "bytes": 2349168889,
+  "first_start": 19.270789121,
+  "second_start": 6.008848941,
+  "stop": 4.910195679,
+  "memory_mb": 1423,
   "data_mb": 314,
   "ready": "port 30010 is open",
   "sockets": [
     "udp/30011",
     "udp/30010"
   ],
-  "query": null
+  "query": {
+    "name": "Pallet Citadel",
+    "map": "Ignus",
+    "players": 0,
+    "max_players": 20
+  }
 }

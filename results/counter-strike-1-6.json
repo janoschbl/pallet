@@ -1,21 +1,21 @@
 {
   "status": "verified",
-  "spec": "40ece301f114",
+  "spec": "ada89fec8d03",
   "date": "2026-12-31",
   "build": "15961496",
   "files": 5433,
-  "bytes": 1057596076,
-  "first_start": 30.034689579,
-  "second_start": 7.7770415459999995,
-  "stop": 0.815437824,
-  "memory_mb": 138,
+  "bytes": 1073567348,
+  "first_start": 2.50190859,
+  "second_start": 2.251592391,
+  "stop": 0.703097778,
+  "memory_mb": 139,
   "data_mb": 140,
   "ready": "answers queries on 30010",
   "sockets": [
     "udp/30010"
   ],
   "query": {
-    "name": "Counter-Strike 1.6 Server",
+    "name": "Pallet Counter-Strike 1.6",
     "map": "de_dust2",
     "players": 0,
     "max_players": 20

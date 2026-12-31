@@ -493,7 +493,7 @@
     {
       "key": "arma-3",
       "name": "Arma 3",
-      "status": "stale",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": "steam-account",
@@ -504,7 +504,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 5444754856
+        "download": 5447278500
       },
       "ports": [
         {
@@ -590,15 +590,15 @@
       "script": "96cf8c54d189",
       "result": {
         "status": "verified",
-        "spec": "f0b3dbeb0c91",
+        "spec": "611a46118b6a",
         "date": "2026-12-31",
         "build": "25600558",
         "files": 993,
-        "bytes": 5444754856,
-        "first_start": 24.02226808,
-        "second_start": 19.770766249,
-        "stop": 4.310854789,
-        "memory_mb": 1381,
+        "bytes": 5447278500,
+        "first_start": 35.782905095,
+        "second_start": 20.517100084,
+        "stop": 4.40923539,
+        "memory_mb": 1440,
         "data_mb": 140,
         "ready": "port 30010 is open",
         "sockets": [
@@ -618,7 +618,7 @@
     {
       "key": "arma-reforger",
       "name": "Arma Reforger",
-      "status": "stale",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -629,7 +629,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": true,
-        "download": 12093688410
+        "download": 12109659682
       },
       "ports": [
         {
@@ -691,15 +691,15 @@
       "script": "0b9d1d45d361",
       "result": {
         "status": "verified",
-        "spec": "6324ed5e9b20",
+        "spec": "5114cbad7499",
         "date": "2026-12-31",
         "build": "26634883",
         "files": 63,
-        "bytes": 12093688410,
-        "first_start": 109.97000406,
-        "second_start": 100.14356633,
-        "stop": 8.367788999,
-        "memory_mb": 2423,
+        "bytes": 12109659682,
+        "first_start": 50.046124545,
+        "second_start": 48.045746194,
+        "stop": 6.413389176,
+        "memory_mb": 2414,
         "data_mb": 139,
         "ready": "answers queries on 30011",
         "sockets": [
@@ -1444,7 +1444,7 @@
     {
       "key": "citadel-forged-with-fire",
       "name": "Citadel: Forged with Fire",
-      "status": "stale",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -1455,7 +1455,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 2333197617
+        "download": 2349168889
       },
       "ports": [
         {
@@ -1505,22 +1505,27 @@
       "script": "a772621368c5",
       "result": {
         "status": "verified",
-        "spec": "4685607a3cdd",
-        "date": "2026-12-30",
+        "spec": "e432c25575de",
+        "date": "2026-12-31",
         "build": "6394339",
         "files": 26,
-        "bytes": 2333197617,
-        "first_start": 14.762134021,
-        "second_start": 45.304881777,
-        "stop": 19.323190527,
-        "memory_mb": 1509,
+        "bytes": 2349168889,
+        "first_start": 19.270789121,
+        "second_start": 6.008848941,
+        "stop": 4.910195679,
+        "memory_mb": 1423,
         "data_mb": 314,
         "ready": "port 30010 is open",
         "sockets": [
           "udp/30011",
           "udp/30010"
         ],
-        "query": null
+        "query": {
+          "name": "Pallet Citadel",
+          "map": "Ignus",
+          "players": 0,
+          "max_players": 20
+        }
       }
     },
     {
@@ -1811,7 +1816,7 @@
     {
       "key": "counter-strike-1-6",
       "name": "Counter-Strike 1.6",
-      "status": "stale",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -1822,7 +1827,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 1057596076
+        "download": 1073567348
       },
       "ports": [
         {
@@ -1876,22 +1881,22 @@
       "script": "055e6fe284f4",
       "result": {
         "status": "verified",
-        "spec": "40ece301f114",
+        "spec": "ada89fec8d03",
         "date": "2026-12-31",
         "build": "15961496",
         "files": 5433,
-        "bytes": 1057596076,
-        "first_start": 30.034689579,
-        "second_start": 7.777041546,
-        "stop": 0.815437824,
-        "memory_mb": 138,
+        "bytes": 1073567348,
+        "first_start": 2.50190859,
+        "second_start": 2.251592391,
+        "stop": 0.703097778,
+        "memory_mb": 139,
         "data_mb": 140,
         "ready": "answers queries on 30010",
         "sockets": [
           "udp/30010"
         ],
         "query": {
-          "name": "Counter-Strike 1.6 Server",
+          "name": "Pallet Counter-Strike 1.6",
           "map": "de_dust2",
           "players": 0,
           "max_players": 20
@@ -2001,7 +2006,7 @@
     {
       "key": "counter-strike-source",
       "name": "Counter-Strike: Source",
-      "status": "stale",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -2012,7 +2017,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 2365873885
+        "download": 2381845157
       },
       "ports": [
         {
@@ -2066,15 +2071,15 @@
       "script": "96a14419aa94",
       "result": {
         "status": "verified",
-        "spec": "e84a2fd6d074",
-        "date": "2026-12-30",
+        "spec": "b278dc95c0b6",
+        "date": "2026-12-31",
         "build": "27426644",
         "files": 1131,
-        "bytes": 2365873885,
-        "first_start": 60.549770855,
-        "second_start": 78.807814748,
-        "stop": 62.357682089,
-        "memory_mb": 140,
+        "bytes": 2381845157,
+        "first_start": 10.263345865,
+        "second_start": 8.005713871,
+        "stop": 5.708110338,
+        "memory_mb": 137,
         "data_mb": 140,
         "ready": "answers queries on 30010",
         "sockets": [
@@ -2093,7 +2098,7 @@
     {
       "key": "craftopia",
       "name": "Craftopia",
-      "status": "stale",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -2104,7 +2109,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 11614638718
+        "download": 11630609990
       },
       "ports": [
         {
@@ -2146,15 +2151,15 @@
       "script": "618328d4dbe1",
       "result": {
         "status": "verified",
-        "spec": "724e50c630e8",
+        "spec": "5ae83d3f6bc3",
         "date": "2026-12-31",
         "build": "24921505",
         "files": 10605,
-        "bytes": 11614638718,
-        "first_start": 26.284744371,
-        "second_start": 13.515796318,
-        "stop": 16.259396122,
-        "memory_mb": 3397,
+        "bytes": 11630609990,
+        "first_start": 19.774095668,
+        "second_start": 17.770918366,
+        "stop": 31.193712425,
+        "memory_mb": 3380,
         "data_mb": 139,
         "ready": "port 30010 is open",
         "sockets": [
@@ -2386,7 +2391,7 @@
     {
       "key": "day-of-defeat-source",
       "name": "Day of Defeat: Source",
-      "status": "stale",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -2397,7 +2402,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 1852527490
+        "download": 1868498762
       },
       "ports": [
         {
@@ -2451,15 +2456,15 @@
       "script": "a417c90e9cc5",
       "result": {
         "status": "verified",
-        "spec": "22420fc24100",
-        "date": "2026-12-30",
+        "spec": "3c3ad01e5da6",
+        "date": "2026-12-31",
         "build": "27426658",
         "files": 1099,
-        "bytes": 1852527490,
-        "first_start": 11.25765509,
-        "second_start": 35.274102882,
-        "stop": 27.323147414,
-        "memory_mb": 141,
+        "bytes": 1868498762,
+        "first_start": 8.256374652,
+        "second_start": 9.006040928,
+        "stop": 5.507324861,
+        "memory_mb": 144,
         "data_mb": 140,
         "ready": "answers queries on 30010",
         "sockets": [
@@ -2558,7 +2563,7 @@
     {
       "key": "day-of-infamy",
       "name": "Day of Infamy",
-      "status": "stale",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -2569,7 +2574,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 13171585026
+        "download": 13195128970
       },
       "ports": [
         {
@@ -2635,15 +2640,15 @@
       "script": "b926d1493c94",
       "result": {
         "status": "verified",
-        "spec": "d0b918efaba0",
-        "date": "2026-12-30",
+        "spec": "4ce2655af1a6",
+        "date": "2026-12-31",
         "build": "21311212",
         "files": 1586,
-        "bytes": 13171585026,
-        "first_start": 33.781633579,
-        "second_start": 35.28387816,
-        "stop": 7.646175786,
-        "memory_mb": 319,
+        "bytes": 13195128970,
+        "first_start": 22.270267992,
+        "second_start": 20.020162832,
+        "stop": 8.911576755,
+        "memory_mb": 295,
         "data_mb": 141,
         "ready": "answers queries on 30010",
         "sockets": [
@@ -3398,7 +3403,7 @@
     {
       "key": "factorio",
       "name": "Factorio",
-      "status": "stale",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "download",
       "needs": null,
@@ -3463,15 +3468,15 @@
       "script": "6e976e425807",
       "result": {
         "status": "verified",
-        "spec": "a0d334a9743c",
-        "date": "2026-12-30",
+        "spec": "ef5469076d0c",
+        "date": "2026-12-31",
         "build": "2.1.28",
         "files": 3883,
         "bytes": 293151271,
-        "first_start": 24.018895489,
-        "second_start": 5.006996784,
-        "stop": 0.903426585,
-        "memory_mb": 434,
+        "first_start": 14.011590569,
+        "second_start": 5.003437344,
+        "stop": 0.805567365,
+        "memory_mb": 430,
         "data_mb": 140,
         "ready": "port 30010 is open",
         "sockets": [
@@ -3908,7 +3913,7 @@
     {
       "key": "ground-branch",
       "name": "GROUND BRANCH",
-      "status": "stale",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -3919,7 +3924,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": true,
-        "download": 2425234235
+        "download": 2441205507
       },
       "ports": [
         {
@@ -3969,16 +3974,16 @@
       "script": "c26b82967afb",
       "result": {
         "status": "verified",
-        "spec": "aa17dd2967f7",
+        "spec": "0609659be0f8",
         "date": "2026-12-31",
         "build": "27070758",
         "files": 695,
-        "bytes": 2425234235,
-        "first_start": 76.571283104,
-        "second_start": 7.507636635,
-        "stop": 3.508858469,
-        "memory_mb": 531,
-        "data_mb": 1646,
+        "bytes": 2441205507,
+        "first_start": 85.074447992,
+        "second_start": 4.002485048,
+        "stop": 3.305678397,
+        "memory_mb": 507,
+        "data_mb": 1651,
         "ready": "port 30011 is open",
         "sockets": [
           "udp/30011"
@@ -3989,7 +3994,7 @@
     {
       "key": "half-life-2-deathmatch",
       "name": "Half-Life 2: Deathmatch",
-      "status": "stale",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -4000,7 +4005,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 905613875
+        "download": 921585147
       },
       "ports": [
         {
@@ -4054,14 +4059,14 @@
       "script": "b424ea18940d",
       "result": {
         "status": "verified",
-        "spec": "5b8789eaeb67",
+        "spec": "c73f57a041e8",
         "date": "2026-12-31",
         "build": "27426654",
         "files": 1083,
-        "bytes": 905613875,
-        "first_start": 18.038964978,
-        "second_start": 22.044793491,
-        "stop": 7.716701224,
+        "bytes": 921585147,
+        "first_start": 9.006705925,
+        "second_start": 10.007730105,
+        "stop": 5.607757033,
         "memory_mb": 127,
         "data_mb": 140,
         "ready": "answers queries on 30010",
@@ -4357,7 +4362,7 @@
     {
       "key": "insurgency",
       "name": "Insurgency",
-      "status": "stale",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -4368,7 +4373,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 9619289504
+        "download": 9642833448
       },
       "ports": [
         {
@@ -4422,15 +4427,15 @@
       "script": "ea8fb9e996f4",
       "result": {
         "status": "verified",
-        "spec": "2e54e73c99b6",
-        "date": "2026-12-30",
+        "spec": "36f6b113fe66",
+        "date": "2026-12-31",
         "build": "20000984",
         "files": 1627,
-        "bytes": 9619289504,
-        "first_start": 29.05719804,
-        "second_start": 33.092902647,
-        "stop": 2.638098035,
-        "memory_mb": 161,
+        "bytes": 9642833448,
+        "first_start": 9.257267073,
+        "second_start": 10.011004528,
+        "stop": 1.906826135,
+        "memory_mb": 183,
         "data_mb": 141,
         "ready": "answers queries on 30010",
         "sockets": [
@@ -6541,7 +6546,7 @@
     {
       "key": "palworld",
       "name": "Palworld",
-      "status": "stale",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -6552,7 +6557,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 5061669341
+        "download": 5077640613
       },
       "ports": [
         {
@@ -6602,15 +6607,15 @@
       "script": "f10a7b674328",
       "result": {
         "status": "verified",
-        "spec": "98caae1cb8ef",
+        "spec": "13736618726d",
         "date": "2026-12-31",
         "build": "27406539",
         "files": 20,
-        "bytes": 5061669341,
-        "first_start": 22.022526987,
-        "second_start": 18.26524004,
-        "stop": 10.813672132,
-        "memory_mb": 1009,
+        "bytes": 5077640613,
+        "first_start": 17.261717053,
+        "second_start": 13.259024364,
+        "stop": 11.117587721,
+        "memory_mb": 910,
         "data_mb": 140,
         "ready": "port 30010 is open",
         "sockets": [
@@ -7280,7 +7285,7 @@
     {
       "key": "quake-live",
       "name": "Quake Live",
-      "status": "stale",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -7291,7 +7296,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 1174083631
+        "download": 1190054903
       },
       "ports": [
         {
@@ -7333,15 +7338,15 @@
       "script": "8b46531b541c",
       "result": {
         "status": "verified",
-        "spec": "3110688aa236",
-        "date": "2026-12-30",
+        "spec": "c2e851f77067",
+        "date": "2026-12-31",
         "build": "1168250",
         "files": 29,
-        "bytes": 1174083631,
-        "first_start": 8.510670708,
-        "second_start": 14.51072759,
-        "stop": 3.514677964,
-        "memory_mb": 79,
+        "bytes": 1190054903,
+        "first_start": 6.00882454,
+        "second_start": 2.751816953,
+        "stop": 0.803037132,
+        "memory_mb": 74,
         "data_mb": 141,
         "ready": "port 30010 is open",
         "sockets": [
@@ -10342,7 +10347,7 @@
       "key": "the-ship",
       "name": "The Ship",
       "status": "draft",
-      "runtime": "wine",
+      "runtime": "srcds",
       "source": "steam",
       "needs": "steam-account",
       "notes": null,
@@ -10391,7 +10396,7 @@
         }
       ],
       "terms": null,
-      "script": "4309b0ac94b7",
+      "script": "7bb5fb753370",
       "result": null
     },
     {

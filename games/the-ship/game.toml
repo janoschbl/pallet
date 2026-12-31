@@ -1,13 +1,12 @@
 pallet = 1
 name = "The Ship"
 store_app = 2400
-runtime = "wine"
+runtime = "srcds"
 needs = "steam-account"
 draft = true
 
 [source]
 steam = 2403
-windows = true
 
 [ports]
 game = "udp"
@@ -17,16 +16,15 @@ srcds_map = { default = "batavier", max = 64 }
 max_players = { default = 8, min = 1, max = 32 }
 
 [launch]
-run = ["./srcds.exe", "-console", "-condebug", "-conclearlog", "-game", "ship", "+log", "on", "+map", "${srcds_map}", "+maxplayers", "${max_players}", "-port", "${port.game}", "+ip", "0.0.0.0", "-strictportbind"]
-display = true
-log = "ship/console.log"
+tty = true
+run = ["./srcds_run", "-console", "-norestart", "-game", "ship", "+log", "on", "+map", "${srcds_map}", "+maxplayers", "${max_players}", "-port", "${port.game}", "+ip", "0.0.0.0", "-strictportbind"]
 
 [ready]
 query = "game"
 timeout = 400
 
 [stop]
-signal = "INT"
+console = "quit"
 
 [size]
 memory = 4096
