@@ -86,6 +86,9 @@ impl Builder {
             std::fs::create_dir_all(to.parent().unwrap())?;
             std::fs::copy(blob, to)?;
         }
+        for x in &profile.extra {
+            archive::add_archive(&self.store, &dir, &x.url, &x.sha256, &x.archive, &x.into).await?;
+        }
         profile.apply(&dir)?;
 
         tracing::info!(game = %game.key, %version, "sealing");

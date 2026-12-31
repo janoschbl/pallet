@@ -3,8 +3,25 @@ name = "DayZ"
 store_app = 221100
 runtime = "steamrt-debian"
 needs = "steam-account"
+notes = "The server and mission licences allow non-commercial use only. Hosters need permission from Bohemia Interactive."
 source = { steam = 223350 }
 ports = { game = "udp", query = "udp" }
+
+# Steam ships the server without missions. Bohemia publishes them in this repository, one tag per game version.
+[[extra]]
+url = "https://github.com/BohemiaInteractive/DayZ-Central-Economy/archive/refs/tags/DZ_130.tar.gz"
+sha256 = "b13f4fa04a9d627f0c86165353590d51f5d1bef32f0e9c439b2b5b5f7ead2622"
+archive = "tar_gz"
+into = "missions-src"
+
+[[image]]
+mkdir = { path = "mpmissions" }
+
+[[image]]
+move = { from = "missions-src/dayzOffline.chernarusplus", to = "mpmissions/dayzOffline.chernarusplus" }
+
+[[image]]
+remove = { path = "missions-src" }
 
 [options]
 server_name = { default = "Pallet DayZ server", max = 64 }
@@ -14,24 +31,10 @@ max_players = { default = 40, min = 1, max = 127 }
 run = ["./DayZServer", "-config=${root}/serverDZ.cfg", "-port=${port.game}", "-BEpath=battleye", "-profiles=profiles", "-dologs", "-adminlog", "-netlog", "-freezecheck"]
 lib = [".", "linux64"]
 
+# The game ships this file, so only the keys are set.
 [[file]]
 path = "serverDZ.cfg"
-create = '''
-hostname = "${server_name|esc}";
-password = "";
-passwordAdmin = "${secret.admin}";
-maxPlayers = ${max_players};
-verifySignatures = 2;
-forceSameBuild = 1;
-steamQueryPort = ${port.query};
-class Missions
-{
-    class DayZ
-    {
-        template = "dayzOffline.chernarusplus";
-    };
-};
-'''
+set = { hostname = "\"${server_name|esc}\";", passwordAdmin = "\"${secret.admin}\";", maxPlayers = "${max_players};", steamQueryPort = "${port.query};" }
 
 [stop]
 signal = "INT"

@@ -1,0 +1,26 @@
+{
+  "status": "verified",
+  "spec": "aea9a897d4ee",
+  "date": "2026-12-31",
+  "build": "27630350",
+  "files": 1065,
+  "bytes": 14568379593,
+  "first_start": 44.806872578,
+  "second_start": 34.27758151,
+  "stop": 64.160795862,
+  "memory_mb": 557,
+  "data_mb": 140,
+  "ready": "answers queries on 30010",
+  "sockets": [
+    "tcp/30010",
+    "udp/30010",
+    "udp/30011",
+    "udp/30012"
+  ],
+  "query": {
+    "name": "Pallet Team Fortress 2",
+    "map": "ctf_2fort",
+    "players": 0,
+    "max_players": 24
+  }
+}

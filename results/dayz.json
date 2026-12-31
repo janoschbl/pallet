@@ -1,0 +1,25 @@
+{
+  "status": "verified",
+  "spec": "883c2eb75eda",
+  "date": "2026-12-31",
+  "build": "27258642",
+  "files": 400,
+  "bytes": 5661292226,
+  "first_start": 28.046002739,
+  "second_start": 22.533111491,
+  "stop": 65.668112647,
+  "memory_mb": 4889,
+  "data_mb": 145,
+  "ready": "port 30010 is open",
+  "sockets": [
+    "udp/30010",
+    "udp/30012",
+    "udp/30011"
+  ],
+  "query": {
+    "name": "Pallet DayZ server",
+    "map": "chernarusplus",
+    "players": 0,
+    "max_players": 40
+  }
+}

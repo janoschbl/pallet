@@ -20,6 +20,8 @@ create = '''
 ServerName=${server_name}
 MaxPlayers=${max_players}
 '''
+section = "/Script/RBZooKeeper.ZKServer"
+set = { ServerName = "${server_name}", MaxPlayers = "${max_players}" }
 
 [ready]
 port = "query"

@@ -87,6 +87,11 @@ pub fn sq(s: &str) -> String {
     format!("'{}'", s.replace('\'', r"'\''"))
 }
 
+/// The `${...}` names in a text, without `|esc`.
+pub fn names(t: &str) -> Vec<String> {
+    t.split("${").skip(1).filter_map(|p| p.split_once('}')).map(|(n, _)| n.trim_end_matches("|esc").to_string()).collect()
+}
+
 /// One bash word. `escape` runs text variables through `esc` (backslash and quote).
 fn word(parts: &[Part], escape: bool) -> String {
     let mut s = String::new();
@@ -354,6 +359,45 @@ max = { default = 3 }
         }
         let out = p.wait_with_output().unwrap();
         assert_eq!(String::from_utf8_lossy(&out.stdout), "sent say hello\nstopped\n");
+    }
+
+    /// Runs the runner's own `edit` on `file`.
+    fn edit(file: &str, style: &str, section: &str, set: &[(&str, &str)]) -> String {
+        use std::sync::atomic::{AtomicU32, Ordering};
+        static N: AtomicU32 = AtomicU32::new(0);
+        let at = RUNNER.find("edit() {").unwrap();
+        let end = at + RUNNER[at..].find("\n}\n").unwrap() + 3;
+        let path = std::env::temp_dir().join(format!("pallet-edit-{}-{}", std::process::id(), N.fetch_add(1, Ordering::Relaxed)));
+        std::fs::write(&path, file).unwrap();
+        let mut c = std::process::Command::new("bash");
+        c.args(["-c", &format!("die() {{ echo \"$1\" >&2; exit 64; }}\n{}\nedit \"$@\"", &RUNNER[at..end]), "x", style]).arg(&path).arg(section);
+        c.args(set.iter().flat_map(|(k, v)| [*k, *v]));
+        assert!(c.status().unwrap().success(), "{style} {file:?}");
+        let out = std::fs::read_to_string(&path).unwrap();
+        std::fs::remove_file(path).unwrap();
+        out
+    }
+
+    #[test]
+    fn edits_struct_lines_and_keys_of_two_words() {
+        let name = r#""a, (b) \"c\" & \\1""#;
+        let set = [("Name", name), ("Max", "9")];
+        for (from, to) in [
+            (r#"[S]|O=(On=True,Name="x, )",Max=3,ServerMax=4)|k=1"#, "[S]|O=(On=True,Name=@,Max=9,ServerMax=4)|k=1"),
+            (r#"[S]|O=(Max=,Name="")"#, "[S]|O=(Max=9,Name=@)"),
+            ("[S]|O=(ServerMax=4)", "[S]|O=(Name=@,Max=9,ServerMax=4)"),
+            ("[A]|O=(Max=1)|[S]|O=()|[B]|O=(Max=2)", "[A]|O=(Max=1)|[S]|O=(Name=@,Max=9)|[B]|O=(Max=2)"),
+        ] {
+            let lines = |s: &str| s.replace('|', "\n").replace('@', name) + "\n";
+            assert_eq!(edit(&lines(from), "inline", "S", &set), lines(to));
+        }
+        let quake = "set sv_hostname \"x\"\nset  sv_max 3 \nset sv_maxping 1\nseta b 2\n";
+        assert_eq!(
+            edit(quake, "key value", "", &[("set sv_hostname", "\"y\""), ("set sv_max", "8")]),
+            "set sv_hostname \"y\"\nset sv_max 8\nset sv_maxping 1\nseta b 2\n"
+        );
+        assert_eq!(edit("hostname \"x\"\nlog on\n", "key value", "", &[("hostname", "\"y\""), ("sv_lan", "0")]), "hostname \"y\"\nlog on\nsv_lan 0\n");
+        assert_eq!(edit("hostname = \"x\";  // n\nmax = 6;\n", "key=value", "", &[("hostname", "\"y\";")]), "hostname=\"y\";\nmax = 6;\n");
     }
 
     /// `pallet check` and the runner must agree on which option values are fine.

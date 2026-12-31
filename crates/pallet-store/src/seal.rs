@@ -43,6 +43,9 @@ pub struct Profile {
     /// Extra pinned downloads placed into the image (e.g. plugin modules).
     #[serde(default)]
     pub file: Vec<ExtraFile>,
+    /// Extra pinned archives unpacked next to the game (e.g. missions the publisher ships apart).
+    #[serde(default)]
+    pub extra: Vec<ExtraArchive>,
     #[serde(default)]
     pub fixup: Vec<Fixup>,
 }
@@ -52,6 +55,16 @@ pub struct ExtraFile {
     pub url: String,
     pub sha256: String,
     pub to: String,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct ExtraArchive {
+    pub url: String,
+    pub sha256: String,
+    /// `tar_gz`, `tar_xz`, `tar` or `zip`.
+    pub archive: String,
+    /// A new folder in the image.
+    pub into: String,
 }
 
 #[derive(Debug, Deserialize)]

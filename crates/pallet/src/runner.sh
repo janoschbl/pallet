@@ -81,8 +81,24 @@ edit() {
         }
       print out; next
     }
+    # One long line of `Key=value` pairs in brackets, as Unreal writes structs.
+    style == "inline" && inside && /=\(/ && !done {
+      out = $0
+      for (i = 1; i <= n; i++) {
+        if (match(out, "[(,][ \t]*" K[i] "=(\"([^\"\\\\]|\\\\.)*\"|[^,()]*)")) {
+          hit = substr(out, RSTART, RLENGTH); head = substr(hit, 1, index(hit, "="))
+          out = substr(out, 1, RSTART - 1) head V[i] substr(out, RSTART + RLENGTH)
+        } else add = add K[i] "=" V[i] ","
+      }
+      if (add != "") {
+        at = index(out, "=("); tail = substr(out, at + 2)
+        if (tail ~ /^[ \t]*\)/) sub(/,$/, "", add)
+        out = substr(out, 1, at + 1) add tail
+      }
+      print out; done = 1; next
+    }
     want != "" && /^[ \t]*\[.*\][ \t\r]*$/ {
-      if (inside) rest()
+      if (inside && style != "inline") rest()
       h = norm($0); h = norm(substr(h, 2, length(h) - 2)); inside = h == want; if (inside) found = 1
       print; next
     }
@@ -90,7 +106,12 @@ edit() {
       if (inside) {
         key = $0
         if (style == "key: value") sub(/:.*/, "", key)
-        else if (style == "key value") { sub(/^[ \t]+/, "", key); sub(/[ \t].*/, "", key) }
+        else if (style == "key value") {
+          # A key may be several words, such as `set sv_hostname`.
+          gsub(/[ \t]+/, " ", key); key = norm(key); word = key; sub(/ .*/, "", word)
+          for (i = 1; i <= n; i++) if (index(key " ", L[i] " ") == 1) word = L[i]
+          key = word
+        }
         else if (key ~ /=/) sub(/=.*/, "", key)
         else key = ""
         key = norm(key)
@@ -100,6 +121,7 @@ edit() {
     }
     END {
       if (style == "json") { for (i = 1; i <= n; i++) if (!seen[i]) { print "no key " K[i] > "/dev/stderr"; exit 3 } }
+      else if (style == "inline") { if (!done) { print "no line with =( to change" > "/dev/stderr"; exit 3 } }
       else if (want == "" || inside) rest()
       else if (!found) { print ""; print "[" ENVIRON["SECTION"] "]"; rest() }
     }' "$file" > "$file.new" || { rm -f -- "$file.new"; die "could not update $file"; }

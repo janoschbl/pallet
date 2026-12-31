@@ -8,7 +8,7 @@ notes = "Exits with code 139 after /quit. That is the publisher's build, the wor
 url = "https://registry-1.docker.io/v2/tiltedphoques/st-reborn-server/blobs/sha256:f86a62c496b4f471986bfa29ca59aaa965699cc539065c77728c75f841b40256"
 version = "1.8.0"
 sha256 = "f86a62c496b4f471986bfa29ca59aaa965699cc539065c77728c75f841b40256"
-archive = "oci_layer_tar_gz"
+archive = "tar_gz"
 into = "skyrim-together-reborn"
 
 [ports]

@@ -1,0 +1,25 @@
+{
+  "status": "verified",
+  "spec": "f8076db7b6cc",
+  "date": "2026-12-31",
+  "build": "25381690",
+  "files": 458,
+  "bytes": 1057637225,
+  "first_start": 93.823317841,
+  "second_start": 21.517351377,
+  "stop": 1.306745651,
+  "memory_mb": 1761,
+  "data_mb": 1648,
+  "ready": "answers queries on 30011",
+  "sockets": [
+    "udp/13000",
+    "udp/30011",
+    "udp/30010"
+  ],
+  "query": {
+    "name": "Pelican",
+    "map": "coldmap1",
+    "players": 0,
+    "max_players": 32
+  }
+}

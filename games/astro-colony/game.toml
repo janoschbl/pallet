@@ -25,6 +25,8 @@ ShouldLoadLatestSavegame=1
 AutosaveInterval=10.0
 AutosavesCount=5
 '''
+section = "/Script/ACFeature.EHServerSubsystem"
+set = { ServerName = "${server_name}", MaxPlayers = "${max_players}" }
 
 # Players connect through Steam, so the game port never opens.
 [ready]

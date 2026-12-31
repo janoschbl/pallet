@@ -25,6 +25,8 @@ Password=
 PVP=true
 SaveBackups=true
 '''
+section = "/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C"
+set = { ServerName = "${server_name}", MaxPlayers = "${max_players}" }
 
 # Not yet confirmed: the engine config saved by the first run seems to block the next start.
 [[file]]

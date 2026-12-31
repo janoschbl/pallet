@@ -1,0 +1,26 @@
+{
+  "status": "verified",
+  "spec": "f0b3dbeb0c91",
+  "date": "2026-12-31",
+  "build": "25600558",
+  "files": 993,
+  "bytes": 5444754856,
+  "first_start": 24.02226808,
+  "second_start": 19.770766249,
+  "stop": 4.310854789,
+  "memory_mb": 1381,
+  "data_mb": 140,
+  "ready": "port 30010 is open",
+  "sockets": [
+    "udp/30010",
+    "udp/30012",
+    "udp/30014",
+    "udp/30011"
+  ],
+  "query": {
+    "name": "Pallet Arma 3 server",
+    "map": "Stratis",
+    "players": 0,
+    "max_players": 10
+  }
+}

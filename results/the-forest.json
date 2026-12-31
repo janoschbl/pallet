@@ -1,0 +1,24 @@
+{
+  "status": "verified",
+  "spec": "ec3b63baff91",
+  "date": "2026-12-31",
+  "build": "3488796",
+  "files": 224,
+  "bytes": 1860895122,
+  "first_start": 68.053849553,
+  "second_start": 10.764424968,
+  "stop": 3.331225617,
+  "memory_mb": 1186,
+  "data_mb": 1647,
+  "ready": "answers queries on 30012",
+  "sockets": [
+    "udp/30012",
+    "udp/30010"
+  ],
+  "query": {
+    "name": "Pallet The Forest",
+    "map": "Normal",
+    "players": 0,
+    "max_players": 10
+  }
+}

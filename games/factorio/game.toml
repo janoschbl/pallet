@@ -45,6 +45,7 @@ create = '''
   "only_admins_can_pause_the_game": true
 }
 '''
+set = { name = "${server_name}", max_players = "${max_players}" }
 
 [stop]
 signal = "INT"

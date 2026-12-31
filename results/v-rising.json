@@ -1,0 +1,17 @@
+{
+  "status": "failed",
+  "reason": "start 1: not ready after 400 s, it opened udp/30011, udp/30010",
+  "spec": "f796bbeab189",
+  "date": "2026-12-31",
+  "build": "27503232",
+  "files": 681,
+  "bytes": 2120105187,
+  "first_start": null,
+  "second_start": null,
+  "stop": null,
+  "memory_mb": null,
+  "data_mb": null,
+  "ready": null,
+  "sockets": [],
+  "query": null
+}

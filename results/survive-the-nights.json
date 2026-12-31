@@ -1,0 +1,24 @@
+{
+  "status": "verified",
+  "spec": "df4ad719c6ba",
+  "date": "2026-12-31",
+  "build": "26403762",
+  "files": 273,
+  "bytes": 848160052,
+  "first_start": 6.005951497,
+  "second_start": 5.7545634759999995,
+  "stop": 70.770670318,
+  "memory_mb": 2284,
+  "data_mb": 216,
+  "ready": "port 7950 is open",
+  "sockets": [
+    "udp/7951",
+    "udp/7950"
+  ],
+  "query": {
+    "name": "New Private Server",
+    "map": "Black_Island",
+    "players": 0,
+    "max_players": 20
+  }
+}

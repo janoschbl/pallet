@@ -21,6 +21,8 @@ hostname "${server_name|esc}"
 sv_lan 0
 log on
 '''
+style = "key value"
+set = { hostname = "\"${server_name|esc}\"" }
 
 [ready]
 query = "game"

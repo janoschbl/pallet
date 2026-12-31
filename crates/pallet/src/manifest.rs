@@ -41,6 +41,9 @@ pub struct Game {
     /// Values read from a file the game ships, usable as `${read.<name>}`.
     #[serde(default)]
     pub read: IndexMap<String, ReadRule>,
+    /// More pinned archives next to the source, unpacked before the `image` steps.
+    #[serde(default)]
+    pub extra: Vec<Extra>,
     /// Steps on the image before it is sealed. They run once per build.
     #[serde(default)]
     pub image: Vec<ImageStep>,
@@ -101,6 +104,17 @@ pub struct Latest {
     pub url: String,
     /// Regular expression with one group around the version.
     pub find: String,
+}
+
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Extra {
+    pub url: String,
+    pub sha256: String,
+    /// `tar_gz`, `tar_xz` or `zip`.
+    pub archive: String,
+    /// A new folder in the image.
+    pub into: String,
 }
 
 impl Source {
@@ -287,7 +301,7 @@ pub struct FileRule {
     /// `[section]` the keys live in.
     #[serde(default)]
     pub section: Option<String>,
-    /// `key=value`, `key: value`, `key value` or `json`; guessed from the file name.
+    /// `key=value`, `key: value`, `key value`, `json` or `inline`; guessed from the file name.
     #[serde(default)]
     pub style: Option<String>,
 }
@@ -494,6 +508,23 @@ impl Catalog {
         if s.github.is_some() && s.url.is_none() {
             e.push("source.github is not pinned yet, run `pallet update`".into());
         }
+        for x in &g.extra {
+            if !x.url.starts_with("https://") {
+                e.push("extra.url must be https".into());
+            }
+            if x.sha256.len() != 64 || !x.sha256.bytes().all(|b| b.is_ascii_hexdigit()) {
+                e.push("extra: a download needs its sha256".into());
+            }
+            if !matches!(x.archive.as_str(), "tar_gz" | "tar_xz" | "zip") {
+                e.push(format!("extra.archive {:?} is not tar_gz, tar_xz or zip", x.archive));
+            }
+            if x.into.split('/').any(|c| matches!(c, "" | "." | "..")) {
+                e.push(format!("extra.into {:?} has to be a folder inside the image", x.into));
+            }
+        }
+        if s.minecraft.is_some() && !g.extra.is_empty() {
+            e.push("extra does not work with a minecraft source".into());
+        }
         let exe = g.launch.run.first().map(|r| r.to_ascii_lowercase().ends_with(".exe")).unwrap_or(false);
         if g.launch.run.is_empty() {
             e.push("launch.run is empty".into());
@@ -581,7 +612,15 @@ impl Catalog {
             if ways == 0 && f.set.is_empty() {
                 e.push(format!("file {}: nothing to do", f.path));
             }
-            if !matches!(f.style(), "key=value" | "key: value" | "key value" | "json") {
+            // `create` runs once. A value the customer can change has to be in a `set` too.
+            for name in f.create.iter().flat_map(|t| crate::compile::names(t)) {
+                let live = name.starts_with("port.") || g.options.contains_key(&name);
+                let kept = g.file.iter().filter(|o| o.path == f.path).flat_map(|o| o.set.values()).filter_map(|v| v.as_str()).any(|v| crate::compile::names(v).contains(&name));
+                if live && !kept {
+                    e.push(format!("file {}: ${{{name}}} is only in create, a later change of it would do nothing. Add it to set", f.path));
+                }
+            }
+            if !matches!(f.style(), "key=value" | "key: value" | "key value" | "json" | "inline") {
                 e.push(format!("file {}: unknown style {:?}", f.path, f.style()));
             }
         }

@@ -47,6 +47,13 @@ master_ip = 127.0.0.1
 master_port = 10888
 cluster_key = ${random}
 '''
+section = "NETWORK"
+set = { cluster_name = "${server_name}" }
+
+[[file]]
+path = "data/klei/Cluster_1/cluster.ini"
+section = "GAMEPLAY"
+set = { max_players = "${max_players}" }
 
 [[file]]
 path = "data/klei/Cluster_1/Master/server.ini"

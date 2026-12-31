@@ -3,27 +3,25 @@ name = "Assetto Corsa"
 store_app = 244210
 needs = "steam-account"
 runtime = "steamrt-debian"
-draft = true
-notes = "Steam lists no Linux build of this server."
 
 [source]
 steam = 302550
 
 [ports]
-game = "udp"
+game = "both"
 http = "tcp"
 
 [options]
 hostname = { default = "Pallet Assetto Corsa", max = 45 }
 password = { secret = true }
+public = { default = 0, min = 0, max = 1 }
 
 [launch]
 run = ["./acServer"]
-lib = ["linux64"]
 
 [[file]]
 path = "cfg/server_cfg.ini"
-set = { NAME = "${hostname}", PASSWORD = "${password}", ADMIN_PASSWORD = "${secret.admin}", UDP_PORT = "${port.game}", TCP_PORT = "${port.game}", HTTP_PORT = "${port.http}" }
+set = { NAME = "${hostname}", PASSWORD = "${password}", ADMIN_PASSWORD = "${secret.admin}", UDP_PORT = "${port.game}", TCP_PORT = "${port.game}", HTTP_PORT = "${port.http}", REGISTER_TO_LOBBY = "${public}" }
 
 [ready]
 timeout = 400
@@ -32,4 +30,4 @@ timeout = 400
 signal = "INT"
 
 [size]
-memory = 4096
+memory = 1024

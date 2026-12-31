@@ -32,7 +32,12 @@ autoSaveSec=300
 savePath=${root}/DedicatedServerSave/
 '''
 section = "Host"
-set = { port = "${port.game}" }
+set = { port = "${port.game}", maxPlayerNumber = "${max_players}" }
+
+[[file]]
+path = "ServerSetting.ini"
+section = "GameWorld"
+set = { name = "${world_name}" }
 
 [[file]]
 path = "DedicatedServerSave/.keep"

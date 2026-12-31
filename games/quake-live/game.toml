@@ -22,6 +22,8 @@ set g_password ""
 set zmq_rcon_enable "0"
 set zmq_stats_enable "0"
 '''
+style = "key value"
+set = { "set sv_hostname" = "\"${server_name|esc}\"", "set sv_maxClients" = "\"${max_players}\"" }
 
 [stop]
 console = "quit"

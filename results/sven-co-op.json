@@ -1,0 +1,23 @@
+{
+  "status": "verified",
+  "spec": "be3c27342cc7",
+  "date": "2026-12-31",
+  "build": "16648738",
+  "files": 10085,
+  "bytes": 2835453827,
+  "first_start": 9.007714274,
+  "second_start": 8.005789371,
+  "stop": 0.803450012,
+  "memory_mb": 160,
+  "data_mb": 140,
+  "ready": "answers queries on 30010",
+  "sockets": [
+    "udp/30010"
+  ],
+  "query": {
+    "name": "Pallet Sven Co-op",
+    "map": "svencoop1",
+    "players": 0,
+    "max_players": 12
+  }
+}

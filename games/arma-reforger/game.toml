@@ -44,6 +44,7 @@ create = '''
   "operating": { "lobbyPlayerSynchronise": true, "playerSaveTime": 120 }
 }
 '''
+set = { bindPort = "${port.game}", publicPort = "${port.game}", port = "${port.query}", name = "${server_name}", scenarioId = "${scenario}", maxPlayers = "${max_players}" }
 
 [[file]]
 path = "data/workshop/.keep"

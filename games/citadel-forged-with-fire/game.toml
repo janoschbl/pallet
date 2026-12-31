@@ -29,6 +29,12 @@ section = "UWorks"
 set = { ConnectionPort = "${port.game}", QueryPort = "${port.query}" }
 
 [[file]]
+path = "Config/Game.ini"
+style = "inline"
+section = "/Script/Citadel.CitadelGameInstance"
+set = { ServerName = "\"${server_name|esc}\"", PlayerLimit = "${max_players}" }
+
+[[file]]
 path = "Citadel/Saved/Config/LinuxServer"
 link = "../../../Config"
 

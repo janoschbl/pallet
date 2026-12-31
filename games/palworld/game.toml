@@ -24,6 +24,9 @@ create = '''
 [/Script/Pal.PalGameWorldSettings]
 OptionSettings=(RCONEnabled=True,RCONPort=${port.rcon},AdminPassword="${secret.admin}",ServerName="${server_name|esc}",ServerPlayerMaxNum=${max_players})
 '''
+style = "inline"
+section = "/Script/Pal.PalGameWorldSettings"
+set = { RCONPort = "${port.rcon}", ServerName = "\"${server_name|esc}\"", ServerPlayerMaxNum = "${max_players}" }
 
 [stop]
 rcon = "shutdown 5"

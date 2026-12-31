@@ -113,15 +113,16 @@ A list of `[[file]]` blocks with a `path` and one or more of these:
 
 | Field | Meaning |
 |---|---|
-| `create` | Content for a file that does not exist yet |
+| `create` | Content for a file that does not exist yet. A value the customer can change goes into `set` as well |
 | `write` | Content for every start |
 | `copy` | Start from a file the game ships |
 | `link` | Make the path a link to this target |
 | `set` | Keys to set on every start. The rest of the file stays as it is |
-| `section`, `style` | Where the keys are, and how they look: `key=value`, `key: value`, `key value` or `json` |
+| `section`, `style` | Where the keys are, and how they look: `key=value`, `key: value`, `key value`, `json` or `inline` (`Key=value` pairs in one line, `Settings=(A=1,B=2)`) |
 
 ## Other steps
 
+- **`[[extra]]`** adds one more pinned archive next to the source, before the image steps: `url`, `sha256`, `archive` (`tar_gz`, `tar_xz`, `zip`) and `into`, a folder the game does not have yet.
 - **`[[image]]`** changes the download before it is sealed: `copy`, `move`, `chmod`, `mkdir`, `remove`, `write`.
 - **`[[prepare]]`** is a command for the first start. It has `run`, `creates` (skip once this file exists) and `timeout`.
 - **`[read]`** takes a value out of a shipped file: `build = { file = "version.txt", find = "([0-9]+)" }`, then `${read.build}`.

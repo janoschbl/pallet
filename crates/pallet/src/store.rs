@@ -62,14 +62,15 @@ fn executable(g: &Game) -> String {
 
 /// Changes to the image, in the form of a `pallet-store` build profile.
 pub fn profile(g: &Game) -> Result<Option<String>> {
-    if g.image.is_empty() {
+    if g.image.is_empty() && g.extra.is_empty() {
         return Ok(None);
     }
     #[derive(serde::Serialize)]
     struct P<'a> {
+        extra: &'a [crate::manifest::Extra],
         fixup: &'a [crate::manifest::ImageStep],
     }
-    Ok(Some(toml::to_string(&P { fixup: &g.image })?))
+    Ok(Some(toml::to_string(&P { extra: &g.extra, fixup: &g.image })?))
 }
 
 /// The build line a test uses: the first Steam branch (`public` if none is listed), or a Minecraft type and version.

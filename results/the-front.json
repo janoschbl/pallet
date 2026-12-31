@@ -1,0 +1,26 @@
+{
+  "status": "verified",
+  "spec": "6a79186d76fa",
+  "date": "2026-12-31",
+  "build": "21612623",
+  "files": 283,
+  "bytes": 3466940475,
+  "first_start": 39.880009682,
+  "second_start": 38.118653348,
+  "stop": 25.131330092,
+  "memory_mb": 5438,
+  "data_mb": 148,
+  "ready": "port 30010 is open",
+  "sockets": [
+    "udp/30012",
+    "udp/30010",
+    "local-tcp/30013",
+    "udp/30011"
+  ],
+  "query": {
+    "name": "90300840339912713",
+    "map": "CooolMap",
+    "players": 0,
+    "max_players": 200
+  }
+}
