@@ -134,6 +134,9 @@ fi
 # The kernel default of 4096 open files is too low for servers that keep every
 # asset open (PixARK, Outpost Zero). Wine raises itself to the hard limit.
 ulimit -Hn 524288; ulimit -Sn 65536
+# Big Windows servers split their memory into more pieces than the default of
+# 65530 allows and then report "out of memory" with gigabytes free (Outlaws).
+echo 1048576 > /proc/sys/vm/max_map_count
 
 log "launching ${STEAM_GAME_KEY}"
 PATH="$RUNTIME_PATH" HOME=/home/container USER=container \

@@ -12,14 +12,16 @@ max_players = { default = 20, min = 1, max = 70 }
 
 [launch]
 run = ["./ShooterGame/Binaries/Win64/PixARKServer.exe", "CubeWorld_Light?listen?DelayRegisterServer=True?bRawSockets=True?SessionName=${server_name}?AltSaveDirectoryName=${world_name}?ServerAdminPassword=${secret.admin}?MaxPlayers=${max_players}?RCONEnabled=True?RCONPort=${port.rcon}", "-ConfigsUseAltDir", "-server", "-gameplaylogging", "-log", "-CULTUREFORCOOKING=en", "-NoBattlEye", "-QueryPort=${port.query}", "-Port=${port.game}", "-CubePort=${port.cube}", "-cubeworld=${world_name}", "-nosteamclient", "-NoHangDetection"]
+display = true
 
 [ready]
-query = "query"
-timeout = 600
+port = "rcon"
+timeout = 1800
 
 [stop]
 rcon = "DoExit"
 save = "saveworld"
 
 [size]
-memory = 6144
+memory = 8192
+cpus = 4

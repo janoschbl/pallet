@@ -1,0 +1,25 @@
+{
+  "status": "verified",
+  "spec": "69b183923553",
+  "date": "2027-01-01",
+  "build": "10837725",
+  "files": 64147,
+  "bytes": 5100092292,
+  "first_start": 74.801811176,
+  "second_start": 78.807492366,
+  "stop": 1.584767161,
+  "memory_mb": 3534,
+  "data_mb": 140,
+  "ready": "answers queries on 30012",
+  "sockets": [
+    "udp/30012",
+    "udp/30010",
+    "udp/30011"
+  ],
+  "query": {
+    "name": "Pallet ARK SOTF - (v475.33)",
+    "map": "TheIsland_SOTF",
+    "players": 0,
+    "max_players": 40
+  }
+}

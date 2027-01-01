@@ -1,7 +1,7 @@
 {
   "status": "failed",
-  "reason": "start 1: the server ended before it was ready, it opened udp/30011",
-  "spec": "874fb5b1e10f",
+  "reason": "start 1: not ready after 1800 s, it opened udp/30011",
+  "spec": "6e7b99fd814c",
   "date": "2027-01-01",
   "build": "27776636",
   "files": 68634,

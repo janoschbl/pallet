@@ -15,8 +15,16 @@ mode = { default = "PVP", choices = ["PVP", "PVE", "RP"] }
 [launch]
 run = ["./OutlawsServer.exe", "/Game/Maps/MainMap/MainMap", "-log", "-port=${port.game}", "-queryport=${port.query}", "-servername=${server_name}", "-PlayerCount=${max_players}", "-Type=${mode}", "-ServerPassword=${server_password}", "-AdminPassword=${secret.admin}"]
 display = true
-# Steam asks for a proxy over DHCP, a function Wine does not have.
-env = { SteamAppId = "840800", WINEDLLOVERRIDES = "dhcpcsvc=d" }
+env = { SteamAppId = "840800" }
+
+# No proxy search: it asks over DHCP, a function Wine does not have, and the server crashes.
+[[prepare]]
+run = ["bash", "-c", '''
+wine reg add 'HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings\Connections' /v DefaultConnectionSettings /t REG_BINARY /d 4600000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 /f
+wineserver -w
+echo done > .windows-prefix/no-proxy-search
+''']
+creates = ".windows-prefix/no-proxy-search"
 
 [ready]
 query = "query"

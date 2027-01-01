@@ -12,9 +12,11 @@ server_password = { secret = true }
 max_players = { default = 40, min = 1, max = 40 }
 
 [launch]
-run = ["./Server.exe", "-batchmode", "-nographics"]
+# Server.exe is only a .NET launcher for this.
+run = ["./Heat.exe", "-batchmode", "-nographics", "-logFile", "heat.log"]
 display = true
-env = { SteamAppId = "656240", WINEDLLOVERRIDES = "mscoree=n,b", WINEDEBUG = "err+module" }
+log = "heat.log"
+env = { SteamAppId = "656240" }
 
 [[file]]
 path = "Configuration/ServerSettings.cfg"

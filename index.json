@@ -435,7 +435,7 @@
     {
       "key": "ark-survival-of-the-fittest",
       "name": "ARK: Survival of the Fittest",
-      "status": "untested",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -446,7 +446,7 @@
         "cpus": 4,
         "disk": 20,
         "snapshot": true,
-        "download": null
+        "download": 5100092292
       },
       "ports": [
         {
@@ -510,7 +510,31 @@
       ],
       "terms": null,
       "script": "aa4691e87634",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "69b183923553",
+        "date": "2027-01-01",
+        "build": "10837725",
+        "files": 64147,
+        "bytes": 5100092292,
+        "first_start": 74.801811176,
+        "second_start": 78.807492366,
+        "stop": 1.584767161,
+        "memory_mb": 3534,
+        "data_mb": 140,
+        "ready": "answers queries on 30012",
+        "sockets": [
+          "udp/30012",
+          "udp/30010",
+          "udp/30011"
+        ],
+        "query": {
+          "name": "Pallet ARK SOTF - (v475.33)",
+          "map": "TheIsland_SOTF",
+          "players": 0,
+          "max_players": 40
+        }
+      }
     },
     {
       "key": "arma-3",
@@ -2507,7 +2531,7 @@
     {
       "key": "dark-and-light",
       "name": "Dark and Light",
-      "status": "draft",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -2595,20 +2619,23 @@
       "terms": null,
       "script": "832a1a46b1d5",
       "result": {
-        "status": "failed",
-        "reason": "start 1: not ready after 900 s, it opened udp/30010, tcp/30013, udp/14001",
-        "spec": "4118f86dbc7d",
+        "status": "verified",
+        "spec": "1463859513a9",
         "date": "2027-01-01",
         "build": "4376452",
         "files": 40227,
         "bytes": 4077720690,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
+        "first_start": 204.411879414,
+        "second_start": 115.358993771,
+        "stop": 10.555644088,
+        "memory_mb": 3165,
+        "data_mb": 1695,
+        "ready": "port 30013 is open",
+        "sockets": [
+          "udp/30010",
+          "tcp/30013",
+          "udp/14001"
+        ],
         "query": null
       }
     },
@@ -4466,7 +4493,7 @@
     {
       "key": "heat",
       "name": "Heat",
-      "status": "draft",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -4544,22 +4571,26 @@
         }
       ],
       "terms": null,
-      "script": "7d8cbb0155b4",
+      "script": "370fdb48cc70",
       "result": {
-        "status": "failed",
-        "reason": "start 1: the server ended before it was ready, it opened no ports",
-        "spec": "a387f71c703f",
+        "status": "verified",
+        "spec": "8bf3d09bd352",
         "date": "2027-01-01",
         "build": "6929872",
         "files": 168,
         "bytes": 11375224840,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
+        "first_start": 148.60689592,
+        "second_start": 61.046560947,
+        "stop": 2.508252503,
+        "memory_mb": 3113,
+        "data_mb": 1648,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "tcp/11000",
+          "udp/30010",
+          "tcp/17450",
+          "udp/27015"
+        ],
         "query": null
       }
     },
@@ -7143,7 +7174,7 @@
     {
       "key": "outlaws-of-the-old-west",
       "name": "Outlaws of the Old West",
-      "status": "draft",
+      "status": "failed",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -7237,11 +7268,11 @@
         }
       ],
       "terms": null,
-      "script": "d5f7c3c75708",
+      "script": "fab6454d337f",
       "result": {
         "status": "failed",
-        "reason": "start 1: the server ended before it was ready, it opened udp/30012",
-        "spec": "e4a25a7e1283",
+        "reason": "start 1: the server ended before it was ready, it opened udp/30012, udp/30011",
+        "spec": "bc5ab4abb714",
         "date": "2027-01-01",
         "build": "5113531",
         "files": 38,
@@ -7532,8 +7563,8 @@
       "notes": null,
       "store_app": 593600,
       "size": {
-        "memory": 6144,
-        "cpus": 2,
+        "memory": 8192,
+        "cpus": 4,
         "disk": 20,
         "snapshot": false,
         "download": 2519753981
@@ -7611,11 +7642,11 @@
         }
       ],
       "terms": null,
-      "script": "296a559a4cd1",
+      "script": "00b71df2c710",
       "result": {
         "status": "failed",
-        "reason": "start 1: the server ended before it was ready, it opened udp/30011",
-        "spec": "874fb5b1e10f",
+        "reason": "start 1: not ready after 1800 s, it opened udp/30011",
+        "spec": "6e7b99fd814c",
         "date": "2027-01-01",
         "build": "27776636",
         "files": 68634,
