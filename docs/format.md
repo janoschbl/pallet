@@ -122,7 +122,7 @@ A list of `[[file]]` blocks with a `path` and one or more of these:
 
 ## Other steps
 
-- **`[[extra]]`** adds one more pinned archive next to the source, before the image steps: `url`, `sha256`, `archive` (`tar_gz`, `tar_xz`, `zip`) and `into`, a folder the game does not have yet.
+- **`[[extra]]`** adds one more pinned archive next to the source, before the image steps: `url`, `sha256`, `archive` (`tar_gz`, `tar_xz`, `zip`, or `file` for a single file) and `into`, a folder (or file name) the game does not have yet.
 - **`[[image]]`** changes the download before it is sealed: `copy`, `move`, `chmod`, `mkdir`, `remove`, `write`.
 - **`[[prepare]]`** is a command for the first start. It has `run`, `creates` (skip once this file exists) and `timeout`.
 - **`[read]`** takes a value out of a shipped file: `build = { file = "version.txt", find = "([0-9]+)" }`, then `${read.build}`.

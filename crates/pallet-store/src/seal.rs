@@ -61,9 +61,9 @@ pub struct ExtraFile {
 pub struct ExtraArchive {
     pub url: String,
     pub sha256: String,
-    /// `tar_gz`, `tar_xz`, `tar` or `zip`.
+    /// `tar_gz`, `tar_xz`, `tar`, `zip`, or `file` for a single file.
     pub archive: String,
-    /// A new folder in the image.
+    /// A new folder in the image, or the path of the single file.
     pub into: String,
 }
 
@@ -184,12 +184,26 @@ pub enum Owner {
 /// `skip` names top-level entries that stay out of the image (e.g. SteamCMD's
 /// own `steamapps` bookkeeping).
 pub fn seal(store: &Store, dir: &Path, owner: Owner, skip: &[&str]) -> Result<Sealed> {
-    seal_with(store, dir, owner, skip, &[])
+    seal_in(store, dir, owner, skip, &[], false)
+}
+
+/// `seal` that deletes `dir` while it goes, which halves the disk a large game needs.
+pub fn seal_consuming(store: &Store, dir: &Path, owner: Owner, skip: &[&str]) -> Result<Sealed> {
+    let sealed = seal_in(store, dir, owner, skip, &[], true);
+    // Also after an error: a half-deleted folder must not pass for a finished download.
+    let gone = std::fs::remove_dir_all(dir);
+    let sealed = sealed?;
+    gone?;
+    Ok(sealed)
 }
 
 /// `seal` with extra mkfs.erofs options (e.g. `-Ededupe` for prefixes, whose
 /// DLLs repeat across system32, syswow64 and winsxs).
 pub fn seal_with(store: &Store, dir: &Path, owner: Owner, skip: &[&str], extra: &[&str]) -> Result<Sealed> {
+    seal_in(store, dir, owner, skip, extra, false)
+}
+
+fn seal_in(store: &Store, dir: &Path, owner: Owner, skip: &[&str], extra: &[&str], consume: bool) -> Result<Sealed> {
     let mut entries = Vec::new();
     let mut bytes = 0u64;
     for entry in walkdir::WalkDir::new(dir).sort_by_file_name() {
@@ -214,7 +228,7 @@ pub fn seal_with(store: &Store, dir: &Path, owner: Owner, skip: &[&str], extra: 
     if cfs_enabled() {
         let known = entries.iter().map(|e| (e.path.clone(), (e.size, e.sha256.clone()))).collect();
         let tree = crate::cas::scan(dir, &owner, skip, Some(&known))?;
-        let cfs = crate::cas::commit(store, &tree)?;
+        let cfs = if consume { crate::cas::commit_consuming(store, &tree)? } else { crate::cas::commit(store, &tree)? };
         crate::store::write_json(&store.files_path(&cfs.meta), &entries)?;
         return Ok(Sealed {
             image: ImageRef { format: "composefs".into(), sha256: cfs.meta.clone(), size: cfs.meta_size },

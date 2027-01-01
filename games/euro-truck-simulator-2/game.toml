@@ -2,16 +2,36 @@ pallet = 1
 name = "Euro Truck Simulator 2"
 store_app = 227300
 runtime = "steamrt-debian"
-needs = "client-files"
-notes = "Export server_packages.sii and server_packages.dat from the game client (console: export_server_packages) and upload them to 'data/scs-ets2/Euro Truck Simulator 2'."
+notes = "Starts with the map of the base game, without DLC. For your own DLC and mods, export server_packages.sii and .dat from the game (console: export_server_packages) and replace the two files in 'data/scs-ets2/Euro Truck Simulator 2'."
 source = { steam = 1948160 }
 ports = { game = "both", query = { proto = "both", offset = 1 } }
+
+# The server does not start without these two map files.
+[[extra]]
+url = "https://raw.githubusercontent.com/ptero-eggs/game-eggs/main/truck-simulator/euro-truck-simulator2/ets2-files/server_packages.sii"
+sha256 = "87c192641c26bd525c98c58af75c23bc7bbec25d17445514eb0808b1a5c2c138"
+archive = "file"
+into = "default-map/server_packages.sii"
+
+[[extra]]
+url = "https://raw.githubusercontent.com/ptero-eggs/game-eggs/main/truck-simulator/euro-truck-simulator2/ets2-files/server_packages.dat"
+sha256 = "1ef4ac7e1a85ff68357903803a461193ca9e349c7cef10756a45a038521f9a7c"
+archive = "file"
+into = "default-map/server_packages.dat"
 
 [launch]
 run = ["./eurotrucks2_server"]
 dir = "bin/linux_x64"
 lib = ["linux64"]
 env = { XDG_DATA_HOME = "${root}/data/scs-ets2" }
+
+[[file]]
+path = "data/scs-ets2/Euro Truck Simulator 2/server_packages.sii"
+copy = "default-map/server_packages.sii"
+
+[[file]]
+path = "data/scs-ets2/Euro Truck Simulator 2/server_packages.dat"
+copy = "default-map/server_packages.dat"
 
 [[prepare]]
 run = ["./eurotrucks2_server"]

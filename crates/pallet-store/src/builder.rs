@@ -5,7 +5,7 @@ use std::path::PathBuf;
 
 use crate::catalog::{Game, Source};
 use crate::runtime::RuntimeId;
-use crate::seal::{seal, Owner, Profile};
+use crate::seal::{seal, seal_consuming, Owner, Profile};
 use crate::sources::{archive, mcjars, oci, steamcmd};
 use crate::store::{Kind, Manifest, Store};
 
@@ -94,10 +94,11 @@ impl Builder {
         tracing::info!(game = %game.key, %version, "sealing");
         let store = self.store.clone();
         let staged = dir.clone();
-        let sealed = tokio::task::spawn_blocking(move || seal(&store, &staged, Owner::Force(1000, 1000), &[])).await??;
-        if req.drop_staging {
-            std::fs::remove_dir_all(&dir)?;
-        }
+        let sealed = tokio::task::spawn_blocking(move || {
+            let seal = if req.drop_staging { seal_consuming } else { seal };
+            seal(&store, &staged, Owner::Force(1000, 1000), &[])
+        })
+        .await??;
 
         let manifest = Manifest {
             schema: 1,

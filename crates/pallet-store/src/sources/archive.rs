@@ -16,16 +16,21 @@ pub async fn stage_archive(store: &Store, dir: &Path, url: &str, sha256: &str, a
     unpack(blob, target, archive_type).await
 }
 
-/// Unpack one more pinned archive into a folder the game does not have yet.
+/// Unpack one more pinned archive into a folder the game does not have yet, or put one pinned file there.
 pub async fn add_archive(store: &Store, dir: &Path, url: &str, sha256: &str, archive_type: &str, into: &str) -> Result<()> {
     if into.is_empty() || into.starts_with('/') || into.split('/').any(|c| matches!(c, "" | "." | "..")) {
         bail!("extra download target escapes the image: {into:?}");
     }
     let target = dir.join(into);
     if target.symlink_metadata().is_ok() {
-        bail!("the game already has {into}, an extra download needs a new folder");
+        bail!("the game already has {into}, an extra download needs a new name");
     }
     let (blob, _) = fetch_blob(store, &http(), url, Some(sha256), None).await?;
+    if archive_type == "file" {
+        std::fs::create_dir_all(target.parent().unwrap_or(dir))?;
+        std::fs::copy(blob, target)?;
+        return Ok(());
+    }
     unpack(blob, target, archive_type).await
 }
 
@@ -97,6 +102,9 @@ mod tests {
         let add = |into: &'static str| add_archive(&store, &game, "https://example.invalid/x", &sha, "tar_gz", into);
         add("missions").await.unwrap();
         assert_eq!(std::fs::read(game.join("missions/mission/init.c")).unwrap(), b"ok");
+        let one = |into: &'static str| add_archive(&store, &game, "https://example.invalid/x", &sha, "file", into);
+        one("maps/default.dat").await.unwrap();
+        assert!(game.join("maps/default.dat").is_file() && one("maps/default.dat").await.is_err());
         for bad in ["addons", "missions", "../out", "/abs", "", ".", "a/../../b", "a//b"] {
             assert!(add(bad).await.is_err(), "{bad:?} was accepted");
         }

@@ -2,13 +2,13 @@ pallet = 1
 name = "Don't Starve Together"
 store_app = 322330
 runtime = "steamrt-debian"
-needs = "token"
-notes = "Every server needs a cluster token from https://accounts.klei.com."
+notes = "Starts offline, for players in the same network. To open it to the internet, set offline = false and a free cluster token from https://accounts.klei.com."
 source = { steam = 343050 }
 ports = { game = "udp", caves = "udp" }
 
 [options]
-cluster_token = { required = true, secret = true, label = "Klei cluster token" }
+offline = { default = true }
+cluster_token = { secret = true, label = "Klei cluster token" }
 server_name = { default = "Pallet Don't Starve Together", max = 64 }
 max_players = { default = 6, min = 1, max = 64 }
 
@@ -35,6 +35,7 @@ pause_when_empty = true
 cluster_name = ${server_name}
 cluster_intention = cooperative
 cluster_password =
+offline_cluster = ${offline}
 
 [MISC]
 console_enabled = true
@@ -48,7 +49,7 @@ master_port = 10888
 cluster_key = ${random}
 '''
 section = "NETWORK"
-set = { cluster_name = "${server_name}" }
+set = { cluster_name = "${server_name}", offline_cluster = "${offline}" }
 
 [[file]]
 path = "data/klei/Cluster_1/cluster.ini"

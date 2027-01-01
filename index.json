@@ -198,8 +198,8 @@
       "status": "untested",
       "runtime": "steamrt-debian",
       "source": "steam",
-      "needs": "client-files",
-      "notes": "Export server_packages.sii and server_packages.dat from the game client (console: export_server_packages) and upload them to 'data/scs-ats/American Truck Simulator'.",
+      "needs": null,
+      "notes": "Starts with the map of the base game, without DLC. For your own DLC and mods, export server_packages.sii and .dat from the game (console: export_server_packages) and replace the two files in 'data/scs-ats/American Truck Simulator'.",
       "store_app": 270880,
       "size": {
         "memory": 2048,
@@ -228,7 +228,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "cd9b669a4a91",
+      "script": "a5655e5e1eba",
       "result": null
     },
     {
@@ -2935,8 +2935,8 @@
       "status": "untested",
       "runtime": "steamrt-debian",
       "source": "steam",
-      "needs": "token",
-      "notes": "Every server needs a cluster token from https://accounts.klei.com.",
+      "needs": null,
+      "notes": "Starts offline, for players in the same network. To open it to the internet, set offline = false and a free cluster token from https://accounts.klei.com.",
       "store_app": 322330,
       "size": {
         "memory": 2048,
@@ -2965,6 +2965,18 @@
       ],
       "options": [
         {
+          "name": "offline",
+          "env": "OFFLINE",
+          "type": "switch",
+          "default": true,
+          "min": null,
+          "max": null,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
           "name": "cluster_token",
           "env": "CLUSTER_TOKEN",
           "type": "text",
@@ -2972,7 +2984,7 @@
           "min": null,
           "max": null,
           "choices": [],
-          "required": true,
+          "required": false,
           "secret": true,
           "label": "Klei cluster token"
         },
@@ -3002,7 +3014,7 @@
         }
       ],
       "terms": null,
-      "script": "59a45fcc0c86",
+      "script": "00c49015fe3f",
       "result": null
     },
     {
@@ -3380,8 +3392,8 @@
       "status": "untested",
       "runtime": "steamrt-debian",
       "source": "steam",
-      "needs": "client-files",
-      "notes": "Export server_packages.sii and server_packages.dat from the game client (console: export_server_packages) and upload them to 'data/scs-ets2/Euro Truck Simulator 2'.",
+      "needs": null,
+      "notes": "Starts with the map of the base game, without DLC. For your own DLC and mods, export server_packages.sii and .dat from the game (console: export_server_packages) and replace the two files in 'data/scs-ets2/Euro Truck Simulator 2'.",
       "store_app": 227300,
       "size": {
         "memory": 2048,
@@ -3410,7 +3422,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "94f5177488d0",
+      "script": "eb2d5969407a",
       "result": null
     },
     {
@@ -6650,8 +6662,8 @@
       "status": "untested",
       "runtime": "steamrt-ubuntu",
       "source": "steam",
-      "needs": "token",
-      "notes": "Every server needs an API key from https://pavlov-ms.vankrupt.com/servers/v1/key.",
+      "needs": null,
+      "notes": "Without a free API key from https://pavlov-ms.vankrupt.com/servers/v1/key it runs, but is not in the server list.",
       "store_app": 555160,
       "size": {
         "memory": 2048,
@@ -6687,7 +6699,7 @@
           "min": null,
           "max": null,
           "choices": [],
-          "required": true,
+          "required": false,
           "secret": true,
           "label": "Pavlov server key"
         },
@@ -6717,14 +6729,14 @@
         }
       ],
       "terms": null,
-      "script": "249a6a73e977",
+      "script": "2f760a961ba7",
       "result": null
     },
     {
       "key": "pixark",
       "name": "PixARK",
-      "status": "failed",
-      "runtime": "wine",
+      "status": "untested",
+      "runtime": "proton-ge8",
       "source": "steam",
       "needs": null,
       "notes": "Loads for about a minute, then exits because it cannot open assets that are in the image. Unsolved.",
@@ -6809,7 +6821,7 @@
         }
       ],
       "terms": null,
-      "script": "0a33a22d3c2f",
+      "script": "7e581c2123f4",
       "result": {
         "status": "failed",
         "reason": "start 1: the server ended before it was ready, it opened udp/30011",
@@ -10300,8 +10312,8 @@
       "status": "untested",
       "runtime": "steamrt-debian",
       "source": "steam",
-      "needs": "token",
-      "notes": "Evrima servers need the EOS client ID and secret the publisher posts for server owners.",
+      "needs": null,
+      "notes": null,
       "store_app": 376210,
       "size": {
         "memory": 8192,
@@ -10325,24 +10337,24 @@
           "name": "eos_client_id",
           "env": "EOS_CLIENT_ID",
           "type": "text",
-          "default": null,
+          "default": "xyza7891gk5PRo3J7G9puCJGFJjmEguW",
           "min": null,
           "max": null,
           "choices": [],
-          "required": true,
-          "secret": true,
+          "required": false,
+          "secret": false,
           "label": "EOS client ID"
         },
         {
           "name": "eos_client_secret",
           "env": "EOS_CLIENT_SECRET",
           "type": "text",
-          "default": null,
+          "default": "pKWl6t5i9NJK8gTpVlAxzENZ65P8hYzodV8Dqe5Rlc8",
           "min": null,
           "max": null,
           "choices": [],
-          "required": true,
-          "secret": true,
+          "required": false,
+          "secret": false,
           "label": "EOS client secret"
         },
         {
@@ -10371,7 +10383,7 @@
         }
       ],
       "terms": null,
-      "script": "b7431e558eb1",
+      "script": "a73b50613a1a",
       "result": null
     },
     {
@@ -10518,8 +10530,8 @@
       "status": "draft",
       "runtime": "steamrt-debian",
       "source": "steam",
-      "needs": "token",
-      "notes": null,
+      "needs": null,
+      "notes": "Without the two free login tokens it runs, but is not in the server list.",
       "store_app": 394690,
       "size": {
         "memory": 4096,
@@ -10603,7 +10615,7 @@
           "min": null,
           "max": null,
           "choices": [],
-          "required": true,
+          "required": false,
           "secret": true,
           "label": "Steam Login Token"
         },
@@ -10615,7 +10627,7 @@
           "min": null,
           "max": null,
           "choices": [],
-          "required": true,
+          "required": false,
           "secret": true,
           "label": "Tower Login Token"
         },
@@ -10636,7 +10648,7 @@
         }
       ],
       "terms": null,
-      "script": "978847ea9f85",
+      "script": "cf82f37c4eb5",
       "result": null
     },
     {

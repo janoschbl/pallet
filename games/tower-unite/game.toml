@@ -2,7 +2,7 @@ pallet = 1
 name = "Tower Unite"
 store_app = 394690
 runtime = "steamrt-debian"
-needs = "token"
+notes = "Without the two free login tokens it runs, but is not in the server list."
 draft = true
 
 [source]
@@ -16,8 +16,8 @@ query = "udp"
 game_map = { default = "/Game/Maps/C_Condo", choices = ["/Game/Maps/C_Condo", "/Game/Maps/C_House", "/Game/Maps/C_SmoothDirt", "/Game/Maps/C_Lobby1", "/Game/Maps/C_SmoothAutumn", "/Game/Maps/C_Underwater", "/Game/Maps/C_Highrise", "/Game/Maps/C_Studio", "/Game/Maps/C_Theatre", "/Game/Maps/C_Courtyard", "/Game/Maps/C_IcePlanet"] }
 server_title = { default = "My Dedicated Condo", max = 64 }
 max_players = { default = 32, min = 2, max = 64 }
-steam_login_token = { required = true, secret = true, label = "Steam Login Token" }
-tower_login_token = { required = true, secret = true, label = "Tower Login Token" }
+steam_login_token = { secret = true, label = "Steam Login Token" }
+tower_login_token = { secret = true, label = "Tower Login Token" }
 auto_save = { default = "True", choices = ["True", "False"] }
 
 [launch]

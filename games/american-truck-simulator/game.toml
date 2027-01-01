@@ -2,16 +2,36 @@ pallet = 1
 name = "American Truck Simulator"
 store_app = 270880
 runtime = "steamrt-debian"
-needs = "client-files"
-notes = "Export server_packages.sii and server_packages.dat from the game client (console: export_server_packages) and upload them to 'data/scs-ats/American Truck Simulator'."
+notes = "Starts with the map of the base game, without DLC. For your own DLC and mods, export server_packages.sii and .dat from the game (console: export_server_packages) and replace the two files in 'data/scs-ats/American Truck Simulator'."
 source = { steam = 2239530 }
 ports = { game = "both", query = { proto = "both", offset = 1 } }
+
+# The server does not start without these two map files.
+[[extra]]
+url = "https://raw.githubusercontent.com/ptero-eggs/game-eggs/main/truck-simulator/american-truck-simulator/ats-files/server_packages.sii"
+sha256 = "a4f6d740629ac196c57f1037e6f8d06d21e7a3abe7a2b0b9b5c0613756a61b50"
+archive = "file"
+into = "default-map/server_packages.sii"
+
+[[extra]]
+url = "https://raw.githubusercontent.com/ptero-eggs/game-eggs/main/truck-simulator/american-truck-simulator/ats-files/server_packages.dat"
+sha256 = "08ce75d97d33e23f30f5286fba094392a59fcce28e5e752d0eb46a32e2683931"
+archive = "file"
+into = "default-map/server_packages.dat"
 
 [launch]
 run = ["./amtrucks_server"]
 dir = "bin/linux_x64"
 lib = ["linux64"]
 env = { XDG_DATA_HOME = "${root}/data/scs-ats" }
+
+[[file]]
+path = "data/scs-ats/American Truck Simulator/server_packages.sii"
+copy = "default-map/server_packages.sii"
+
+[[file]]
+path = "data/scs-ats/American Truck Simulator/server_packages.dat"
+copy = "default-map/server_packages.dat"
 
 [[prepare]]
 run = ["./amtrucks_server"]

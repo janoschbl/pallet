@@ -2,13 +2,12 @@ pallet = 1
 name = "Pavlov VR"
 store_app = 555160
 runtime = "steamrt-ubuntu"
-needs = "token"
-notes = "Every server needs an API key from https://pavlov-ms.vankrupt.com/servers/v1/key."
+notes = "Without a free API key from https://pavlov-ms.vankrupt.com/servers/v1/key it runs, but is not in the server list."
 source = { steam = 622970 }
 ports = { game = "udp", second = { proto = "udp", offset = 400 } }
 
 [options]
-api_key = { required = true, secret = true, label = "Pavlov server key" }
+api_key = { secret = true, label = "Pavlov server key" }
 server_name = { default = "Pallet Pavlov", max = 64 }
 max_players = { default = 24, min = 1, max = 24 }
 

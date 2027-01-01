@@ -1,7 +1,7 @@
 pallet = 1
 name = "PixARK"
 store_app = 593600
-runtime = "wine"
+runtime = "proton-ge8"
 notes = "Loads for about a minute, then exits because it cannot open assets that are in the image. Unsolved."
 source = { steam = 824360, windows = true }
 ports = { game = "udp", query = "udp", rcon = "tcp", cube = "tcp" }

@@ -111,9 +111,9 @@ pub struct Latest {
 pub struct Extra {
     pub url: String,
     pub sha256: String,
-    /// `tar_gz`, `tar_xz` or `zip`.
+    /// `tar_gz`, `tar_xz`, `zip`, or `file` for a single file.
     pub archive: String,
-    /// A new folder in the image.
+    /// A new folder in the image, or the path of the single file.
     pub into: String,
 }
 
@@ -515,8 +515,8 @@ impl Catalog {
             if x.sha256.len() != 64 || !x.sha256.bytes().all(|b| b.is_ascii_hexdigit()) {
                 e.push("extra: a download needs its sha256".into());
             }
-            if !matches!(x.archive.as_str(), "tar_gz" | "tar_xz" | "zip") {
-                e.push(format!("extra.archive {:?} is not tar_gz, tar_xz or zip", x.archive));
+            if !matches!(x.archive.as_str(), "tar_gz" | "tar_xz" | "zip" | "file") {
+                e.push(format!("extra.archive {:?} is not tar_gz, tar_xz, zip or file", x.archive));
             }
             if x.into.split('/').any(|c| matches!(c, "" | "." | "..")) {
                 e.push(format!("extra.into {:?} has to be a folder inside the image", x.into));

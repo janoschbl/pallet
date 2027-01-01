@@ -33,6 +33,10 @@ use crate::store::Store;
 /// Files up to this size are stored inline in the metadata image.
 const INLINE_MAX: u64 = 64;
 
+/// Contents of one pack at most, before compression. mkfs.erofs spools what it reads, so a
+/// pack needs up to twice this much free disk while it is written.
+const PACK_MAX: u64 = 8 << 30;
+
 /// One fixed modification time for every file (2023-11-14), so images stay
 /// reproducible. Not 0: Unturned refuses a steamclient.so older than its
 /// 2021 redist date and then loops on a NullReferenceException.
@@ -204,6 +208,16 @@ fn escape_xattr(bytes: &[u8]) -> String {
 /// Store the objects of `tree` that no pack has yet as one new pack, then
 /// write its metadata image. Returns the composefs description.
 pub fn commit(store: &Store, tree: &Tree) -> Result<Cfs> {
+    commit_in(store, tree, false, PACK_MAX)
+}
+
+/// `commit` that deletes each source file as soon as its pack is written, so a large
+/// game needs little more disk than its own size. The tree is unusable afterwards.
+pub fn commit_consuming(store: &Store, tree: &Tree) -> Result<Cfs> {
+    commit_in(store, tree, true, PACK_MAX)
+}
+
+fn commit_in(store: &Store, tree: &Tree, consume: bool, pack_max: u64) -> Result<Cfs> {
     let mut index = PackIndex::load(store)?;
     let mut fresh: BTreeMap<&str, &Object> = BTreeMap::new();
     for o in &tree.objects {
@@ -212,10 +226,38 @@ pub fn commit(store: &Store, tree: &Tree) -> Result<Cfs> {
         }
     }
     let new_bytes = fresh.values().map(|o| o.size).sum();
-    if !fresh.is_empty() {
-        let pack = write_pack(store, fresh.values().copied())?;
-        for h in fresh.keys() {
-            index.owner.insert(h.to_string(), pack.clone());
+    let mut sources: HashMap<&str, Vec<&Path>> = HashMap::new();
+    if consume {
+        for o in &tree.objects {
+            sources.entry(&o.hash).or_default().push(&o.src);
+        }
+    }
+    let discard = |sources: &mut HashMap<&str, Vec<&Path>>, hash: &str| -> Result<()> {
+        for p in sources.remove(hash).unwrap_or_default() {
+            std::fs::remove_file(p).with_context(|| format!("deleting {}", p.display()))?;
+        }
+        Ok(())
+    };
+    for o in &tree.objects {
+        if index.owner.contains_key(&o.hash) {
+            discard(&mut sources, &o.hash)?;
+        }
+    }
+    let mut groups: Vec<(u64, Vec<&Object>)> = Vec::new();
+    for o in fresh.into_values() {
+        match groups.last_mut() {
+            Some((size, group)) if *size + o.size <= pack_max => {
+                *size += o.size;
+                group.push(o);
+            }
+            _ => groups.push((o.size, vec![o])),
+        }
+    }
+    for (_, group) in groups {
+        let pack = write_pack(store, group.iter().copied())?;
+        for o in group {
+            index.owner.insert(o.hash.clone(), pack.clone());
+            discard(&mut sources, &o.hash)?;
         }
     }
     let packs: BTreeSet<String> = tree.objects.iter().map(|o| index.owner[&o.hash].clone()).collect();
@@ -522,4 +564,52 @@ fn attached(image: &Path) -> bool {
     procs.flatten().any(|p| {
         std::fs::read(p.path().join("cmdline")).is_ok_and(|c| String::from_utf8_lossy(&c).contains(&needle))
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn splits_packs_and_deletes_what_is_packed() {
+        let tool = std::env::var("PALLET_MKFS_EROFS").unwrap_or_else(|_| "mkfs.erofs".into());
+        if Command::new(tool).arg("--version").output().is_err() || Command::new("mkcomposefs").arg("--version").output().is_err() {
+            eprintln!("skipped: needs mkfs.erofs and mkcomposefs");
+            return;
+        }
+        let root = std::env::temp_dir().join(format!("pallet-cas-{}", uniq()));
+        let (one, two) = (root.join("one"), root.join("two"));
+        for d in [&one, &two] {
+            std::fs::create_dir_all(d.join("sub")).unwrap();
+            for i in 0..10u8 {
+                std::fs::write(d.join(format!("f{i}")), vec![i; 1000]).unwrap();
+            }
+            std::fs::write(d.join("sub/same-as-f0"), vec![0u8; 1000]).unwrap();
+            std::fs::write(d.join("tiny"), "x").unwrap();
+        }
+        let scan = |d: &Path| scan(d, &Owner::Force(1000, 1000), &[], None).unwrap();
+        let store = |n: &str| {
+            let s = Store { root: root.join(n) };
+            std::fs::create_dir_all(&s.root).unwrap();
+            s
+        };
+        let (split, whole) = (store("split"), store("whole"));
+        let kept = commit(&whole, &scan(&two)).unwrap();
+        assert_eq!(kept.packs.len(), 1);
+        assert!(two.join("f3").is_file() && two.join("sub/same-as-f0").is_file());
+
+        let cfs = commit_in(&split, &scan(&one), true, 3000).unwrap();
+        assert_eq!((cfs.packs.len(), cfs.objects, cfs.new_bytes), (4, 10, 10_000));
+        // The image names contents, not packs, so the split does not change it.
+        assert_eq!(cfs.meta, kept.meta);
+        let left: Vec<_> = walkdir::WalkDir::new(&one).into_iter().flatten().filter(|e| e.file_type().is_file()).map(|e| e.file_name().to_owned()).collect();
+        assert_eq!(left, ["tiny"]);
+        assert_eq!(PackIndex::load(&split).unwrap().owner.len(), 10);
+
+        // A second build of the same files needs no new pack.
+        let again = commit_consuming(&split, &scan(&two)).unwrap();
+        assert_eq!((again.packs, again.new_bytes), (cfs.packs, 0));
+        assert!(!two.join("f3").exists());
+        std::fs::remove_dir_all(root).unwrap();
+    }
 }

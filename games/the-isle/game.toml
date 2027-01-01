@@ -2,14 +2,14 @@ pallet = 1
 name = "The Isle: Evrima"
 store_app = 376210
 runtime = "steamrt-debian"
-needs = "token"
-notes = "Evrima servers need the EOS client ID and secret the publisher posts for server owners."
-source = { steam = 412680, branches = ["public", "evrima"] }
+source = { steam = 412680, branches = ["evrima"] }
 ports = { game = "udp" }
 
+# One ID and secret for every server, published by the developer for all server owners:
+# https://steamcommunity.com/app/376210/discussions/17/5315953514596839550/
 [options]
-eos_client_id = { required = true, secret = true, label = "EOS client ID" }
-eos_client_secret = { required = true, secret = true, label = "EOS client secret" }
+eos_client_id = { default = "xyza7891gk5PRo3J7G9puCJGFJjmEguW", label = "EOS client ID" }
+eos_client_secret = { default = "pKWl6t5i9NJK8gTpVlAxzENZ65P8hYzodV8Dqe5Rlc8", label = "EOS client secret" }
 server_name = { default = "Pallet The Isle Evrima", max = 70 }
 max_players = { default = 100, min = 1, max = 100 }
 

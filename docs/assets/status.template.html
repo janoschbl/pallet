@@ -198,6 +198,37 @@
     [data-status="t"] { color: var(--retest); }
     [data-status="o"] { color: var(--open); }
 
+    button.status {
+      margin: -8px -6px;
+      padding: 8px 6px;
+      border: 0;
+      border-radius: 5px;
+      background: none;
+      cursor: help;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button.status span { text-decoration: underline dotted; text-decoration-color: var(--dim); text-underline-offset: 4px; }
+    button.status:hover span, button.status[aria-expanded="true"] span { text-decoration-color: currentColor; }
+    button.status:focus-visible { outline: 1px solid var(--accent); }
+
+    .tip {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      width: max-content;
+      max-width: min(300px, calc(100vw - 28px));
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      background: #1f160e;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .tip[hidden] { display: none; }
+
     .empty {
       padding: 32px 8px;
       border-bottom: 1px solid var(--border);
@@ -215,6 +246,7 @@
       .search-row { flex-basis: 100%; }
       .filter { width: 100%; }
       .game-row { grid-template-columns: 82px minmax(0, 1fr) 44px 118px; gap: 9px; padding-inline: 4px; }
+      .game-name { white-space: normal; }
       .status { font-size: 10.5px; gap: 5px; }
     }
 
@@ -250,6 +282,8 @@
     </section>
   </main>
 
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+
   <script>
     const STATUSES = {
       w: { label: "Working", icon: "working", order: 0 },
@@ -264,7 +298,7 @@
     /* Where the picture of each game is. */
     const COVERS = /*COVERS*/;
 
-    /* [key, name, status, restart in seconds or null] */
+    /* [key, name, status, restart in seconds or null, why it does not run or null] */
     const GAMES = /*GAMES*/;
 
     const DISPLAY_GAMES = GAMES;
@@ -290,7 +324,7 @@
       const visibleGames = sortedGames.filter(({ game }) => game[1].toLocaleLowerCase().includes(needle));
 
       gamesElement.innerHTML = visibleGames.length ? visibleGames.map(({ game }) => {
-        const [slug, name, statusKey, boot] = game;
+        const [slug, name, statusKey, boot, why] = game;
         const status = STATUSES[statusKey];
         const imageSource = COVERS[slug];
         const image = imageSource
@@ -301,12 +335,56 @@
           <span class="game-icon" aria-hidden="true">${name.trim().replace(/^[^a-z0-9]+/i, "").charAt(0).toUpperCase() || "?"}${image}</span>
           <span class="game-main"><span class="game-name" title="${name.replaceAll("&", "&amp;").replaceAll("\"", "&quot;")}">${name}</span></span>
           <span class="boot">${boot == null ? "" : boot.toFixed(1) + " s"}</span>
-          <span class="status" data-status="${statusKey}">${icon(status.icon)}${status.label}</span>
+          ${why
+            ? `<button class="status" type="button" data-status="${statusKey}" aria-expanded="false">${icon(status.icon)}<span>${status.label}</span></button>`
+            : `<span class="status" data-status="${statusKey}">${icon(status.icon)}${status.label}</span>`}
         </li>`;
       }).join("") : `<li class="empty">No matching games.</li>`;
     }
 
-    filterElement.addEventListener("input", event => renderGames(event.target.value));
+    /* Why a game does not run: on hover and focus, and on tap. */
+    const tip = document.querySelector("#tip");
+    const reasons = new Map(DISPLAY_GAMES.map(game => [game[0], game[4]]));
+    let tipOwner = null;
+    let pinned = false;
+
+    function showTip(button) {
+      if (tipOwner !== button) hideTip();
+      tipOwner = button;
+      tip.textContent = reasons.get(button.closest("li").id);
+      tip.hidden = false;
+      button.setAttribute("aria-expanded", "true");
+      button.setAttribute("aria-describedby", "tip");
+      const box = button.getBoundingClientRect();
+      const left = Math.min(Math.max(14, box.right - tip.offsetWidth), document.documentElement.clientWidth - tip.offsetWidth - 14);
+      const below = box.bottom + 4 + tip.offsetHeight <= innerHeight;
+      tip.style.left = `${left + scrollX}px`;
+      tip.style.top = `${(below ? box.bottom + 4 : box.top - 4 - tip.offsetHeight) + scrollY}px`;
+    }
+
+    function hideTip() {
+      tipOwner?.setAttribute("aria-expanded", "false");
+      tipOwner?.removeAttribute("aria-describedby");
+      tipOwner = null;
+      pinned = false;
+      tip.hidden = true;
+    }
+
+    const tipButton = event => event.target.closest?.("button.status");
+    gamesElement.addEventListener("pointerover", event => { if (event.pointerType === "mouse" && !pinned && tipButton(event)) showTip(tipButton(event)); });
+    gamesElement.addEventListener("pointerout", event => { if (event.pointerType === "mouse" && !pinned && tipButton(event)) hideTip(); });
+    gamesElement.addEventListener("focusin", event => { if (tipButton(event)?.matches(":focus-visible")) showTip(tipButton(event)); });
+    gamesElement.addEventListener("focusout", hideTip);
+    document.addEventListener("click", event => {
+      const button = tipButton(event);
+      if (!button || (pinned && tipOwner === button)) return hideTip();
+      showTip(button);
+      pinned = true;
+    });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") hideTip(); });
+    addEventListener("resize", hideTip);
+
+    filterElement.addEventListener("input", event => { hideTip(); renderGames(event.target.value); });
     renderLegend();
     renderGames();
   </script>
