@@ -3,17 +3,46 @@ name = "Solace Crafting"
 store_app = 670260
 runtime = "wine"
 draft = true
-notes = "The egg does not pass the game port to the server, check [ports]."
 
 [source]
 steam = 1086950
 
 [ports]
-game = "udp"
+game = "tcp"
+query = "udp"
+
+[options]
+server_name = { default = "Pallet Solace Crafting", max = 64 }
+server_password = { secret = true }
+admin_password = { secret = true }
+max_players = { default = 12 }
 
 # A Linux build, but it opens a GTK file dialog library that wants a screen.
 [launch]
 run = ["xvfb-run", "-a", "./Solace Crafting.x86_64", "-batchmode", "-nographics"]
+
+[[file]]
+path = ".config/unity3d/Big Kitty Games/Solace Crafting/servercfg.dat"
+style = "json"
+create = '''
+{
+    "name": "",
+    "description": "",
+    "port": 27015,
+    "steamQueryPort": 27016,
+    "isPrivate": false,
+    "password": "",
+    "requireSteamID": true,
+    "maxPlayers": 12,
+    "allowAdmin": true,
+    "adminPassword": "",
+    "allowModerator": false,
+    "moderatorPassword": "",
+    "worldSaveToUse": "MultiplayerWorld",
+    "autoRestart": 0
+}
+'''
+set = { name = "${server_name}", port = "${port.game}", steamQueryPort = "${port.query}", password = "${server_password}", maxPlayers = "${max_players}", adminPassword = "${admin_password}" }
 
 [ready]
 timeout = 400

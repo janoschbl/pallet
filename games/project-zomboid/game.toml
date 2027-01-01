@@ -9,10 +9,9 @@ ports = { game = "udp", steam = "udp" }
 server_name = { default = "pallet", word = true }
 admin_user = { default = "admin", word = true }
 
+# The start script puts the Java that comes with the game on the path.
 [launch]
-run = ["./ProjectZomboid64", "-port", "${port.game}", "-udpport", "${port.steam}", "-cachedir=${root}/.cache", "-servername", "${server_name}", "-adminusername", "${admin_user}", "-adminpassword", "${secret.admin}"]
-lib = ["linux64", "natives", ".", "jre64/lib/amd64"]
-env = { LD_PRELOAD = "libjsig.so" }
+run = ["bash", "start-server.sh", "-port", "${port.game}", "-udpport", "${port.steam}", "-cachedir=${root}/.cache", "-servername", "${server_name}", "-adminusername", "${admin_user}", "-adminpassword", "${secret.admin}"]
 
 [ready]
 query = "game"

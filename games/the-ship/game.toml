@@ -15,7 +15,13 @@ game = "udp"
 srcds_map = { default = "batavier", max = 64 }
 max_players = { default = 8, min = 1, max = 32 }
 
+# It looks for the lower-case name only.
+[[image]]
+copy = { from = "ship/GameInfo.txt", to = "ship/gameinfo.txt" }
+
+# Its libraries from 2006 ask for an executable stack, which new system libraries refuse by default.
 [launch]
+env = { GLIBC_TUNABLES = "glibc.rtld.execstack=2" }
 tty = true
 run = ["./srcds_run", "-console", "-norestart", "-game", "ship", "+log", "on", "+map", "${srcds_map}", "+maxplayers", "${max_players}", "-port", "${port.game}", "+ip", "0.0.0.0", "-strictportbind"]
 
@@ -23,8 +29,9 @@ run = ["./srcds_run", "-console", "-norestart", "-game", "ship", "+log", "on", "
 query = "game"
 timeout = 400
 
+# It does not react to "quit". Nothing is saved, so the signal is enough.
 [stop]
-console = "quit"
+signal = "INT"
 
 [size]
 memory = 4096

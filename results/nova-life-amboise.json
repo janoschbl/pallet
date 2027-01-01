@@ -1,17 +1,19 @@
 {
-  "status": "failed",
-  "reason": "start 1: the server ended before it was ready, it opened tcp/30010, udp/30011",
+  "status": "verified",
   "spec": "81d092853e8d",
   "date": "2027-01-01",
   "build": "22618235",
   "files": 271,
   "bytes": 8205417074,
-  "first_start": null,
-  "second_start": null,
-  "stop": null,
-  "memory_mb": null,
-  "data_mb": null,
-  "ready": null,
-  "sockets": [],
+  "first_start": 60.823615781,
+  "second_start": 60.574009755,
+  "stop": 5.818715027,
+  "memory_mb": 4354,
+  "data_mb": 148,
+  "ready": "the log says so",
+  "sockets": [
+    "tcp/30010",
+    "udp/30011"
+  ],
   "query": null
 }

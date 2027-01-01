@@ -9,9 +9,13 @@ ports = { game = "udp", listing = { proto = "both", fixed = 27016 } }
 server_name = { default = "Pallet Longvinter server", max = 64 }
 max_players = { default = 32, min = 1, max = 64 }
 
-# With an Engine.ini from an earlier run the server does not find its Epic settings and exits.
+# The shipped Engine.ini holds the Epic settings. The server deletes it while it runs and cannot start
+# without it, so every start puts it back.
+[[image]]
+copy = { from = "Longvinter/Saved/Config/LinuxServer/Engine.ini", to = "engine-shipped.ini" }
+
 [launch]
-run = ["bash", "-c", "rm -f Longvinter/Saved/Config/LinuxServer/Engine.ini; exec ./LongvinterServer.sh \"$@\"", "longvinter", "-port=${port.game}"]
+run = ["bash", "-c", "cp -f engine-shipped.ini Longvinter/Saved/Config/LinuxServer/Engine.ini; exec ./LongvinterServer.sh \"$@\"", "longvinter", "-port=${port.game}"]
 
 [[file]]
 path = "Longvinter/Saved/Config/LinuxServer/Game.ini"

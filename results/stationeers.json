@@ -1,17 +1,18 @@
 {
-  "status": "failed",
-  "reason": "start 1: not ready after 300 s, it opened no ports",
-  "spec": "fbdf57e40c35",
-  "date": "2026-12-31",
+  "status": "verified",
+  "spec": "d6eb9df87d1a",
+  "date": "2027-01-01",
   "build": "27493590",
   "files": 1036,
-  "bytes": 5111323566,
-  "first_start": null,
-  "second_start": null,
-  "stop": null,
-  "memory_mb": null,
-  "data_mb": null,
-  "ready": null,
-  "sockets": [],
+  "bytes": 5127294838,
+  "first_start": 114.870890128,
+  "second_start": 117.377619045,
+  "stop": 3.207315881,
+  "memory_mb": 7046,
+  "data_mb": 235,
+  "ready": "port 30010 is open",
+  "sockets": [
+    "udp/30010"
+  ],
   "query": null
 }

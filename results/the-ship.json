@@ -1,0 +1,22 @@
+{
+  "status": "verified",
+  "spec": "ddeed6a6d18d",
+  "date": "2027-01-01",
+  "build": "65017",
+  "files": 21628,
+  "bytes": 1613612896,
+  "first_start": 7.760334978,
+  "second_start": 9.010547392,
+  "stop": 0.604168395,
+  "memory_mb": 169,
+  "data_mb": 138,
+  "ready": "answers queries on 30010",
+  "sockets": [
+    "tcp/30010",
+    "udp/27005",
+    "udp/27020",
+    "udp/30010",
+    "udp/26900"
+  ],
+  "query": null
+}

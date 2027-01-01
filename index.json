@@ -1196,7 +1196,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 338647620
+        "download": 354618892
       },
       "ports": [
         {
@@ -1255,18 +1255,18 @@
         }
       ],
       "terms": null,
-      "script": "a32539d2eff1",
+      "script": "827e66db0b13",
       "result": {
         "status": "verified",
-        "spec": "4d83b8534988",
-        "date": "2026-12-31",
+        "spec": "23489b52c7e7",
+        "date": "2027-01-01",
         "build": "27568457",
         "files": 1110,
-        "bytes": 338647620,
-        "first_start": 39.323990189,
-        "second_start": 50.960430582,
-        "stop": 63.230869418,
-        "memory_mb": 312,
+        "bytes": 354618892,
+        "first_start": 18.013727297,
+        "second_start": 15.012725715,
+        "stop": 0.503620861,
+        "memory_mb": 283,
         "data_mb": 140,
         "ready": "port 30010 is open",
         "sockets": [
@@ -2227,7 +2227,7 @@
     {
       "key": "cubic-odyssey",
       "name": "Cubic Odyssey",
-      "status": "failed",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -2376,21 +2376,20 @@
         }
       ],
       "terms": null,
-      "script": "2fbdc2df8356",
+      "script": "e61ce8d9b4ba",
       "result": {
-        "status": "failed",
-        "reason": "start 1: not ready after 400 s, it opened no ports",
-        "spec": "315d73c98d95",
-        "date": "2026-12-31",
+        "status": "verified",
+        "spec": "b3194a80b48f",
+        "date": "2027-01-01",
         "build": "27574003",
         "files": 12366,
         "bytes": 1225437061,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
+        "first_start": 80.810845843,
+        "second_start": 18.013083553,
+        "stop": 1.206260239,
+        "memory_mb": 371,
+        "data_mb": 1643,
+        "ready": "the log says so",
         "sockets": [],
         "query": null
       }
@@ -4942,7 +4941,7 @@
     {
       "key": "longvinter",
       "name": "Longvinter",
-      "status": "untested",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -4953,7 +4952,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 2009828426
+        "download": 2009829557
       },
       "ports": [
         {
@@ -5000,22 +4999,23 @@
         }
       ],
       "terms": null,
-      "script": "6dad9c20f7e3",
+      "script": "e5f126e810ac",
       "result": {
-        "status": "failed",
-        "reason": "start 1: the server ended before it was ready, it opened no ports",
-        "spec": "cffcbf241cca",
-        "date": "2026-12-31",
+        "status": "verified",
+        "spec": "b21525f15a95",
+        "date": "2027-01-01",
         "build": "27764265",
-        "files": 140,
-        "bytes": 2009828426,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
+        "files": 141,
+        "bytes": 2009829557,
+        "first_start": 19.029236666,
+        "second_start": 20.282043379,
+        "stop": 5.610921953,
+        "memory_mb": 2299,
+        "data_mb": 330,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "udp/30010"
+        ],
         "query": null
       }
     },
@@ -6317,7 +6317,7 @@
     {
       "key": "nova-life-amboise",
       "name": "Nova-Life: Amboise",
-      "status": "failed",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -6369,20 +6369,22 @@
       "terms": null,
       "script": "503958bf8fa8",
       "result": {
-        "status": "failed",
-        "reason": "start 1: the server ended before it was ready, it opened tcp/30010, udp/30011",
+        "status": "verified",
         "spec": "81d092853e8d",
         "date": "2027-01-01",
         "build": "22618235",
         "files": 271,
         "bytes": 8205417074,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
+        "first_start": 60.823615781,
+        "second_start": 60.574009755,
+        "stop": 5.818715027,
+        "memory_mb": 4354,
+        "data_mb": 148,
+        "ready": "the log says so",
+        "sockets": [
+          "tcp/30010",
+          "udp/30011"
+        ],
         "query": null
       }
     },
@@ -7051,7 +7053,7 @@
     {
       "key": "project-zomboid",
       "name": "Project Zomboid",
-      "status": "failed",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -7062,7 +7064,7 @@
         "cpus": 4,
         "disk": 20,
         "snapshot": true,
-        "download": 7336175950
+        "download": 7352147222
       },
       "ports": [
         {
@@ -7109,23 +7111,30 @@
         }
       ],
       "terms": null,
-      "script": "f5b857217572",
+      "script": "c4848f1d0ec5",
       "result": {
-        "status": "failed",
-        "reason": "start 1: the server ended before it was ready, it opened no ports",
-        "spec": "017a8e7a07e7",
-        "date": "2026-12-31",
+        "status": "verified",
+        "spec": "1903f1b3debe",
+        "date": "2027-01-01",
         "build": "27379959",
         "files": 39145,
-        "bytes": 7336175950,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
-        "query": null
+        "bytes": 7352147222,
+        "first_start": 142.034611725,
+        "second_start": 127.518600562,
+        "stop": 21.5278098,
+        "memory_mb": 1393,
+        "data_mb": 167,
+        "ready": "answers queries on 30010",
+        "sockets": [
+          "udp/30010",
+          "udp/30011"
+        ],
+        "query": {
+          "name": "My PZ Server",
+          "map": "Muldraugh, KY",
+          "players": 0,
+          "max_players": 32
+        }
       }
     },
     {
@@ -8104,48 +8113,112 @@
     {
       "key": "solace-crafting",
       "name": "Solace Crafting",
-      "status": "draft",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
-      "notes": "The egg does not pass the game port to the server, check [ports].",
+      "notes": null,
       "store_app": 670260,
       "size": {
         "memory": 4096,
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 928352283
+        "download": 944323555
       },
       "ports": [
         {
           "name": "game",
           "env": "SERVER_PORT",
+          "proto": "tcp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        },
+        {
+          "name": "query",
+          "env": "QUERY_PORT",
           "proto": "udp",
           "fixed": null,
           "offset": null,
           "private": false
         }
       ],
-      "options": [],
+      "options": [
+        {
+          "name": "server_name",
+          "env": "SERVER_NAME",
+          "type": "text",
+          "default": "Pallet Solace Crafting",
+          "min": null,
+          "max": 64,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "server_password",
+          "env": "SERVER_PASSWORD",
+          "type": "text",
+          "default": null,
+          "min": null,
+          "max": null,
+          "choices": [],
+          "required": false,
+          "secret": true,
+          "label": null
+        },
+        {
+          "name": "admin_password",
+          "env": "ADMIN_PASSWORD",
+          "type": "text",
+          "default": null,
+          "min": null,
+          "max": null,
+          "choices": [],
+          "required": false,
+          "secret": true,
+          "label": null
+        },
+        {
+          "name": "max_players",
+          "env": "MAX_PLAYERS",
+          "type": "number",
+          "default": 12,
+          "min": null,
+          "max": null,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        }
+      ],
       "terms": null,
-      "script": "7eafaf4e79f6",
+      "script": "b4d0c0623374",
       "result": {
-        "status": "failed",
-        "reason": "start 1: the server ended before it was ready, it opened no ports",
-        "spec": "fe5f51e61b8c",
-        "date": "2026-12-31",
+        "status": "verified",
+        "spec": "305b87e6a797",
+        "date": "2027-01-01",
         "build": "27525334",
         "files": 1141,
-        "bytes": 928352283,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
-        "query": null
+        "bytes": 944323555,
+        "first_start": 7.257329346,
+        "second_start": 9.260566229,
+        "stop": 1.40364348,
+        "memory_mb": 899,
+        "data_mb": 140,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "tcp/30010",
+          "udp/30011"
+        ],
+        "query": {
+          "name": "Pallet Solace Crafting",
+          "map": "",
+          "players": 0,
+          "max_players": 12
+        }
       }
     },
     {
@@ -8845,7 +8918,7 @@
     {
       "key": "stationeers",
       "name": "Stationeers",
-      "status": "untested",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -8856,7 +8929,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 5111323566
+        "download": 5127294838
       },
       "ports": [
         {
@@ -8941,20 +9014,21 @@
       "terms": null,
       "script": "ac7c8f8dd116",
       "result": {
-        "status": "failed",
-        "reason": "start 1: not ready after 300 s, it opened no ports",
-        "spec": "fbdf57e40c35",
-        "date": "2026-12-31",
+        "status": "verified",
+        "spec": "d6eb9df87d1a",
+        "date": "2027-01-01",
         "build": "27493590",
         "files": 1036,
-        "bytes": 5111323566,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
+        "bytes": 5127294838,
+        "first_start": 114.870890128,
+        "second_start": 117.377619045,
+        "stop": 3.207315881,
+        "memory_mb": 7046,
+        "data_mb": 235,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "udp/30010"
+        ],
         "query": null
       }
     },
@@ -10364,7 +10438,7 @@
     {
       "key": "the-ship",
       "name": "The Ship",
-      "status": "draft",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": "steam-account",
@@ -10375,7 +10449,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 1613612896
       },
       "ports": [
         {
@@ -10414,8 +10488,29 @@
         }
       ],
       "terms": null,
-      "script": "7bb5fb753370",
-      "result": null
+      "script": "47941c8f09d8",
+      "result": {
+        "status": "verified",
+        "spec": "ddeed6a6d18d",
+        "date": "2027-01-01",
+        "build": "65017",
+        "files": 21628,
+        "bytes": 1613612896,
+        "first_start": 7.760334978,
+        "second_start": 9.010547392,
+        "stop": 0.604168395,
+        "memory_mb": 169,
+        "data_mb": 138,
+        "ready": "answers queries on 30010",
+        "sockets": [
+          "tcp/30010",
+          "udp/27005",
+          "udp/27020",
+          "udp/30010",
+          "udp/26900"
+        ],
+        "query": null
+      }
     },
     {
       "key": "tower-unite",
@@ -11005,7 +11100,7 @@
     {
       "key": "windrose",
       "name": "Windrose",
-      "status": "draft",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -11118,19 +11213,18 @@
       "terms": null,
       "script": "3d3a03431216",
       "result": {
-        "status": "failed",
-        "reason": "start 1: not ready after 400 s, it opened no ports",
-        "spec": "c98c0db4cacd",
-        "date": "2026-12-31",
+        "status": "verified",
+        "spec": "4a5882d86b4e",
+        "date": "2027-01-01",
         "build": "24913903",
         "files": 72,
         "bytes": 3215933793,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
+        "first_start": 122.126914318,
+        "second_start": 34.803044624,
+        "stop": 1.108980294,
+        "memory_mb": 939,
+        "data_mb": 1651,
+        "ready": "the log says so",
         "sockets": [],
         "query": null
       }
@@ -11177,7 +11271,7 @@
     {
       "key": "wreckfest",
       "name": "Wreckfest",
-      "status": "draft",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -11245,20 +11339,23 @@
       "terms": null,
       "script": "d63180ab913e",
       "result": {
-        "status": "failed",
-        "reason": "start 1: not ready after 400 s, it opened udp/27017, udp/30010, udp/30011",
-        "spec": "f9e5ebf2dff2",
-        "date": "2026-12-31",
+        "status": "verified",
+        "spec": "7a69f7c59a9f",
+        "date": "2027-01-01",
         "build": "17145474",
         "files": 29030,
         "bytes": 6118145485,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
+        "first_start": 82.060254599,
+        "second_start": 33.0233295,
+        "stop": 0.903496715,
+        "memory_mb": 502,
+        "data_mb": 1642,
+        "ready": "the log says so",
+        "sockets": [
+          "udp/27017",
+          "udp/30010",
+          "udp/30011"
+        ],
         "query": null
       }
     },

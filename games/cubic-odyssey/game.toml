@@ -22,6 +22,10 @@ enable_crash_dumps = { default = "FALSE", choices = ["TRUE", "FALSE"] }
 allow_relaying = { default = "FALSE", choices = ["TRUE", "FALSE"] }
 enable_logging = { default = "FALSE", choices = ["TRUE", "FALSE"] }
 
+# It does not create this folder itself and cannot save a world without it.
+[[image]]
+mkdir = { path = "save_server/0/0" }
+
 # Without a terminal it prints its prompt without end.
 [launch]
 tty = true
@@ -50,7 +54,9 @@ GameParams
 }
 '''
 
+# Players join with the lobby key through Epic, so no port opens.
 [ready]
+log = "Lobby Key"
 timeout = 400
 
 [stop]

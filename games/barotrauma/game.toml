@@ -15,4 +15,4 @@ run = ["./DedicatedServer", "-name", "${server_name}", "-port", "${port.game}", 
 tty = true
 
 [stop]
-console = "quit"
+signal = "INT"

@@ -1,17 +1,24 @@
 {
-  "status": "failed",
-  "reason": "start 1: the server ended before it was ready, it opened no ports",
-  "spec": "fe5f51e61b8c",
-  "date": "2026-12-31",
+  "status": "verified",
+  "spec": "305b87e6a797",
+  "date": "2027-01-01",
   "build": "27525334",
   "files": 1141,
-  "bytes": 928352283,
-  "first_start": null,
-  "second_start": null,
-  "stop": null,
-  "memory_mb": null,
-  "data_mb": null,
-  "ready": null,
-  "sockets": [],
-  "query": null
+  "bytes": 944323555,
+  "first_start": 7.257329346,
+  "second_start": 9.260566229,
+  "stop": 1.40364348,
+  "memory_mb": 899,
+  "data_mb": 140,
+  "ready": "port 30010 is open",
+  "sockets": [
+    "tcp/30010",
+    "udp/30011"
+  ],
+  "query": {
+    "name": "Pallet Solace Crafting",
+    "map": "",
+    "players": 0,
+    "max_players": 12
+  }
 }

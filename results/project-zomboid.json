@@ -1,17 +1,24 @@
 {
-  "status": "failed",
-  "reason": "start 1: the server ended before it was ready, it opened no ports",
-  "spec": "017a8e7a07e7",
-  "date": "2026-12-31",
+  "status": "verified",
+  "spec": "1903f1b3debe",
+  "date": "2027-01-01",
   "build": "27379959",
   "files": 39145,
-  "bytes": 7336175950,
-  "first_start": null,
-  "second_start": null,
-  "stop": null,
-  "memory_mb": null,
-  "data_mb": null,
-  "ready": null,
-  "sockets": [],
-  "query": null
+  "bytes": 7352147222,
+  "first_start": 142.034611725,
+  "second_start": 127.518600562,
+  "stop": 21.5278098,
+  "memory_mb": 1393,
+  "data_mb": 167,
+  "ready": "answers queries on 30010",
+  "sockets": [
+    "udp/30010",
+    "udp/30011"
+  ],
+  "query": {
+    "name": "My PZ Server",
+    "map": "Muldraugh, KY",
+    "players": 0,
+    "max_players": 32
+  }
 }
