@@ -1,17 +1,24 @@
 {
-  "status": "failed",
-  "reason": "start 1: not ready after 300 s, it opened tcp/1985, udp/30011",
-  "spec": "b2e27cb4f63c",
+  "status": "verified",
+  "spec": "dafb3a39aef1",
   "date": "2026-12-31",
   "build": "27698661",
   "files": 18,
-  "bytes": 451306265,
-  "first_start": null,
-  "second_start": null,
-  "stop": null,
-  "memory_mb": null,
-  "data_mb": null,
-  "ready": null,
-  "sockets": [],
-  "query": null
+  "bytes": 467277537,
+  "first_start": 20.026318053,
+  "second_start": 18.025676586,
+  "stop": 4.91727986,
+  "memory_mb": 395,
+  "data_mb": 140,
+  "ready": "the log says so",
+  "sockets": [
+    "tcp/1985",
+    "udp/30011"
+  ],
+  "query": {
+    "name": "Pallet Astro Colony",
+    "map": "",
+    "players": 0,
+    "max_players": 8
+  }
 }

@@ -15,7 +15,6 @@ direct_connection = "udp"
 
 [options]
 server_name = { default = "Pallet Windrose", max = 64 }
-invite_code = { default = "server1", max = 32 }
 is_password_protected = { default = false }
 server_password = { secret = true }
 max_players = { default = 4, min = 1, max = 10 }
@@ -34,9 +33,11 @@ creates = "R5/ServerDescription.json"
 
 [[file]]
 path = "R5/ServerDescription.json"
-set = { ServerName = "${server_name}", InviteCode = "${invite_code}", IsPasswordProtected = "${is_password_protected}", Password = "${server_password}", MaxPlayerCount = "${max_players}", UserSelectedRegion = "${server_region}", UseDirectConnection = "${use_direct_connection}", DirectConnectionServerPort = "${port.direct_connection}" }
+set = { ServerName = "${server_name}", IsPasswordProtected = "${is_password_protected}", Password = "${server_password}", MaxPlayerCount = "${max_players}", UserSelectedRegion = "${server_region}", UseDirectConnection = "${use_direct_connection}", DirectConnectionServerPort = "${port.direct_connection}" }
 
+# Players join with the invite code the server makes up, through the publisher, so no port opens.
 [ready]
+log = "Server registration finished successfully"
 timeout = 400
 
 [stop]

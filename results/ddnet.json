@@ -1,17 +1,18 @@
 {
-  "status": "failed",
-  "reason": "start 1: the server ended before it was ready, it opened no ports",
-  "spec": "63dd16128b49",
+  "status": "verified",
+  "spec": "c978e8e01615",
   "date": "2026-12-31",
   "build": "20.3",
   "files": 907,
   "bytes": 101630492,
-  "first_start": null,
-  "second_start": null,
-  "stop": null,
-  "memory_mb": null,
-  "data_mb": null,
-  "ready": null,
-  "sockets": [],
+  "first_start": 2.001707993,
+  "second_start": 1.751376636,
+  "stop": 0.702894814,
+  "memory_mb": 71,
+  "data_mb": 139,
+  "ready": "port 30010 is open",
+  "sockets": [
+    "udp/30010"
+  ],
   "query": null
 }

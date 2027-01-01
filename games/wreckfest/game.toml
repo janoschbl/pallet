@@ -28,7 +28,7 @@ path = "server_config.cfg"
 copy = "initial_server_config.cfg"
 
 [ready]
-query = "query"
+log = "Server connected"
 timeout = 400
 
 [stop]
