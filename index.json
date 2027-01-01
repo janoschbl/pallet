@@ -195,7 +195,7 @@
     {
       "key": "american-truck-simulator",
       "name": "American Truck Simulator",
-      "status": "untested",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -206,7 +206,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 1588637101
       },
       "ports": [
         {
@@ -228,8 +228,30 @@
       ],
       "options": [],
       "terms": null,
-      "script": "a5655e5e1eba",
-      "result": null
+      "script": "dc794261c1ad",
+      "result": {
+        "status": "verified",
+        "spec": "b7120b80c1f1",
+        "date": "2027-01-01",
+        "build": "26228040",
+        "files": 35,
+        "bytes": 1588637101,
+        "first_start": 21.540644932,
+        "second_start": 8.267171707,
+        "stop": 1.110653692,
+        "memory_mb": 241,
+        "data_mb": 140,
+        "ready": "the log says so",
+        "sockets": [
+          "udp/30011"
+        ],
+        "query": {
+          "name": "American Truck Simulator server",
+          "map": "/map/usa.mbd",
+          "players": 0,
+          "max_players": 8
+        }
+      }
     },
     {
       "key": "ark-survival-ascended",
@@ -2011,6 +2033,94 @@
       "result": null
     },
     {
+      "key": "counter-strike-global-offensive",
+      "name": "Counter-Strike: Global Offensive",
+      "status": "draft",
+      "runtime": "srcds",
+      "source": "steam",
+      "needs": null,
+      "notes": "The old game. Valve no longer updates it, and players need the csgo_legacy branch of Counter-Strike 2.",
+      "store_app": 730,
+      "size": {
+        "memory": 4096,
+        "cpus": 2,
+        "disk": 20,
+        "snapshot": false,
+        "download": null
+      },
+      "ports": [
+        {
+          "name": "game",
+          "env": "SERVER_PORT",
+          "proto": "both",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        },
+        {
+          "name": "tv",
+          "env": "TV_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        }
+      ],
+      "options": [
+        {
+          "name": "server_name",
+          "env": "SERVER_NAME",
+          "type": "text",
+          "default": "Pallet CS:GO",
+          "min": null,
+          "max": 64,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "server_password",
+          "env": "SERVER_PASSWORD",
+          "type": "text",
+          "default": null,
+          "min": null,
+          "max": null,
+          "choices": [],
+          "required": false,
+          "secret": true,
+          "label": null
+        },
+        {
+          "name": "max_players",
+          "env": "MAX_PLAYERS",
+          "type": "number",
+          "default": 16,
+          "min": 1,
+          "max": 64,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "map",
+          "env": "MAP",
+          "type": "text",
+          "default": "de_dust2",
+          "min": null,
+          "max": null,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        }
+      ],
+      "terms": null,
+      "script": "0165ddd6130e",
+      "result": null
+    },
+    {
       "key": "counter-strike-source",
       "name": "Counter-Strike: Source",
       "status": "verified",
@@ -2390,6 +2500,114 @@
         "memory_mb": 371,
         "data_mb": 1643,
         "ready": "the log says so",
+        "sockets": [],
+        "query": null
+      }
+    },
+    {
+      "key": "dark-and-light",
+      "name": "Dark and Light",
+      "status": "failed",
+      "runtime": "wine",
+      "source": "steam",
+      "needs": null,
+      "notes": null,
+      "store_app": 529180,
+      "size": {
+        "memory": 8192,
+        "cpus": 2,
+        "disk": 20,
+        "snapshot": false,
+        "download": 4077720690
+      },
+      "ports": [
+        {
+          "name": "game",
+          "env": "SERVER_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        },
+        {
+          "name": "raw",
+          "env": "RAW_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": 1,
+          "private": false
+        },
+        {
+          "name": "query",
+          "env": "QUERY_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        },
+        {
+          "name": "rcon",
+          "env": "RCON_PORT",
+          "proto": "tcp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        }
+      ],
+      "options": [
+        {
+          "name": "server_name",
+          "env": "SERVER_NAME",
+          "type": "text",
+          "default": "Pallet Dark and Light",
+          "min": null,
+          "max": 64,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "server_password",
+          "env": "SERVER_PASSWORD",
+          "type": "text",
+          "default": null,
+          "min": null,
+          "max": null,
+          "choices": [],
+          "required": false,
+          "secret": true,
+          "label": null
+        },
+        {
+          "name": "max_players",
+          "env": "MAX_PLAYERS",
+          "type": "number",
+          "default": 50,
+          "min": 1,
+          "max": 100,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        }
+      ],
+      "terms": null,
+      "script": "3cfc7a208a8d",
+      "result": {
+        "status": "failed",
+        "reason": "start 1: the server ended before it was ready, it opened no ports",
+        "spec": "226e73e0cc54",
+        "date": "2027-01-01",
+        "build": "4376452",
+        "files": 40227,
+        "bytes": 4077720690,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
         "sockets": [],
         "query": null
       }
@@ -2932,25 +3150,25 @@
     {
       "key": "don-t-starve-together",
       "name": "Don't Starve Together",
-      "status": "untested",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
       "notes": "Starts offline, for players in the same network. To open it to the internet, set offline = false and a free cluster token from https://accounts.klei.com.",
       "store_app": 322330,
       "size": {
-        "memory": 2048,
+        "memory": 4096,
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 4738931155
       },
       "ports": [
         {
           "name": "game",
           "env": "SERVER_PORT",
           "proto": "udp",
-          "fixed": null,
+          "fixed": 10998,
           "offset": null,
           "private": false
         },
@@ -2958,7 +3176,7 @@
           "name": "caves",
           "env": "CAVES_PORT",
           "proto": "udp",
-          "fixed": null,
+          "fixed": 10999,
           "offset": null,
           "private": false
         }
@@ -3014,8 +3232,123 @@
         }
       ],
       "terms": null,
-      "script": "00c49015fe3f",
-      "result": null
+      "script": "a643b3ffbbb6",
+      "result": {
+        "status": "verified",
+        "spec": "dfacd554e7c2",
+        "date": "2027-01-01",
+        "build": "27741555",
+        "files": 11269,
+        "bytes": 4738931155,
+        "first_start": 16.768891213,
+        "second_start": 12.764002943,
+        "stop": 33.278913736,
+        "memory_mb": 2118,
+        "data_mb": 154,
+        "ready": "port 10998 is open",
+        "sockets": [
+          "udp/27016",
+          "udp/27017",
+          "udp/10998",
+          "udp/10999",
+          "local-udp/10888"
+        ],
+        "query": null
+      }
+    },
+    {
+      "key": "dysterra",
+      "name": "Dysterra",
+      "status": "verified",
+      "runtime": "wine",
+      "source": "steam",
+      "needs": null,
+      "notes": null,
+      "store_app": 1527890,
+      "size": {
+        "memory": 8192,
+        "cpus": 2,
+        "disk": 20,
+        "snapshot": false,
+        "download": 1699473363
+      },
+      "ports": [
+        {
+          "name": "game",
+          "env": "SERVER_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        },
+        {
+          "name": "rcon",
+          "env": "RCON_PORT",
+          "proto": "tcp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        }
+      ],
+      "options": [
+        {
+          "name": "server_name",
+          "env": "SERVER_NAME",
+          "type": "text",
+          "default": "Pallet Dysterra",
+          "min": null,
+          "max": 64,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "server_password",
+          "env": "SERVER_PASSWORD",
+          "type": "text",
+          "default": null,
+          "min": null,
+          "max": null,
+          "choices": [],
+          "required": false,
+          "secret": true,
+          "label": null
+        },
+        {
+          "name": "max_players",
+          "env": "MAX_PLAYERS",
+          "type": "number",
+          "default": 32,
+          "min": 1,
+          "max": 100,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        }
+      ],
+      "terms": null,
+      "script": "2994db8ac429",
+      "result": {
+        "status": "verified",
+        "spec": "966f8b60bd12",
+        "date": "2027-01-01",
+        "build": "23610198",
+        "files": 332,
+        "bytes": 1699473363,
+        "first_start": 125.364716903,
+        "second_start": 27.526771294,
+        "stop": 2.358452455,
+        "memory_mb": 1131,
+        "data_mb": 1648,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "udp/30010",
+          "udp/6666"
+        ],
+        "query": null
+      }
     },
     {
       "key": "echoes-of-elysium",
@@ -3389,7 +3722,7 @@
     {
       "key": "euro-truck-simulator-2",
       "name": "Euro Truck Simulator 2",
-      "status": "untested",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -3400,7 +3733,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 1496520243
       },
       "ports": [
         {
@@ -3422,8 +3755,30 @@
       ],
       "options": [],
       "terms": null,
-      "script": "eb2d5969407a",
-      "result": null
+      "script": "cb6c49884d46",
+      "result": {
+        "status": "verified",
+        "spec": "1c20bf946491",
+        "date": "2027-01-01",
+        "build": "26232480",
+        "files": 34,
+        "bytes": 1496520243,
+        "first_start": 28.794080397,
+        "second_start": 10.51244956,
+        "stop": 3.814082392,
+        "memory_mb": 258,
+        "data_mb": 140,
+        "ready": "the log says so",
+        "sockets": [
+          "udp/30011"
+        ],
+        "query": {
+          "name": "Euro Truck Simulator 2 server",
+          "map": "/map/europe.mbd",
+          "players": 0,
+          "max_players": 8
+        }
+      }
     },
     {
       "key": "factorio",
@@ -4106,6 +4461,106 @@
           "players": 0,
           "max_players": 16
         }
+      }
+    },
+    {
+      "key": "heat",
+      "name": "Heat",
+      "status": "failed",
+      "runtime": "wine",
+      "source": "steam",
+      "needs": null,
+      "notes": null,
+      "store_app": 656240,
+      "size": {
+        "memory": 12288,
+        "cpus": 4,
+        "disk": 20,
+        "snapshot": false,
+        "download": 11375224840
+      },
+      "ports": [
+        {
+          "name": "game",
+          "env": "SERVER_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        },
+        {
+          "name": "web",
+          "env": "WEB_PORT",
+          "proto": "tcp",
+          "fixed": null,
+          "offset": 10000,
+          "private": false
+        },
+        {
+          "name": "query",
+          "env": "QUERY_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        }
+      ],
+      "options": [
+        {
+          "name": "server_name",
+          "env": "SERVER_NAME",
+          "type": "text",
+          "default": "Pallet Heat",
+          "min": null,
+          "max": 64,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "server_password",
+          "env": "SERVER_PASSWORD",
+          "type": "text",
+          "default": null,
+          "min": null,
+          "max": null,
+          "choices": [],
+          "required": false,
+          "secret": true,
+          "label": null
+        },
+        {
+          "name": "max_players",
+          "env": "MAX_PLAYERS",
+          "type": "number",
+          "default": 40,
+          "min": 1,
+          "max": 40,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        }
+      ],
+      "terms": null,
+      "script": "47ab965c61f8",
+      "result": {
+        "status": "failed",
+        "reason": "start 1: the server ended before it was ready, it opened no ports",
+        "spec": "09fd204d4ba3",
+        "date": "2027-01-01",
+        "build": "6929872",
+        "files": 168,
+        "bytes": 11375224840,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
       }
     },
     {
@@ -5323,6 +5778,118 @@
           "tcp/30010"
         ],
         "query": null
+      }
+    },
+    {
+      "key": "miscreated",
+      "name": "Miscreated",
+      "status": "verified",
+      "runtime": "wine",
+      "source": "steam",
+      "needs": null,
+      "notes": null,
+      "store_app": 299740,
+      "size": {
+        "memory": 6144,
+        "cpus": 2,
+        "disk": 20,
+        "snapshot": false,
+        "download": 4781896669
+      },
+      "ports": [
+        {
+          "name": "game",
+          "env": "SERVER_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        },
+        {
+          "name": "steam",
+          "env": "STEAM_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": 1,
+          "private": false
+        },
+        {
+          "name": "query",
+          "env": "QUERY_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": 2,
+          "private": false
+        },
+        {
+          "name": "voice",
+          "env": "VOICE_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": 3,
+          "private": false
+        },
+        {
+          "name": "rcon",
+          "env": "RCON_PORT",
+          "proto": "tcp",
+          "fixed": null,
+          "offset": 4,
+          "private": false
+        }
+      ],
+      "options": [
+        {
+          "name": "server_name",
+          "env": "SERVER_NAME",
+          "type": "text",
+          "default": "Pallet Miscreated",
+          "min": null,
+          "max": 64,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "max_players",
+          "env": "MAX_PLAYERS",
+          "type": "number",
+          "default": 36,
+          "min": 1,
+          "max": 100,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        }
+      ],
+      "terms": null,
+      "script": "f9c94d417e63",
+      "result": {
+        "status": "verified",
+        "spec": "904888a6bfd5",
+        "date": "2027-01-01",
+        "build": "24440351",
+        "files": 98,
+        "bytes": 4781896669,
+        "first_start": 114.94505646,
+        "second_start": 28.035190122,
+        "stop": 2.018089605,
+        "memory_mb": 418,
+        "data_mb": 1647,
+        "ready": "answers queries on 30012",
+        "sockets": [
+          "udp/30012",
+          "udp/30010",
+          "udp/30013"
+        ],
+        "query": {
+          "name": "Pallet Miscreated",
+          "map": "",
+          "players": 0,
+          "max_players": 36
+        }
       }
     },
     {
@@ -6574,6 +7141,202 @@
       }
     },
     {
+      "key": "outlaws-of-the-old-west",
+      "name": "Outlaws of the Old West",
+      "status": "failed",
+      "runtime": "wine",
+      "source": "steam",
+      "needs": null,
+      "notes": null,
+      "store_app": 840800,
+      "size": {
+        "memory": 8192,
+        "cpus": 2,
+        "disk": 20,
+        "snapshot": false,
+        "download": 1608138853
+      },
+      "ports": [
+        {
+          "name": "game",
+          "env": "SERVER_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        },
+        {
+          "name": "join",
+          "env": "JOIN_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": 1,
+          "private": false
+        },
+        {
+          "name": "query",
+          "env": "QUERY_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        }
+      ],
+      "options": [
+        {
+          "name": "server_name",
+          "env": "SERVER_NAME",
+          "type": "text",
+          "default": "Pallet Outlaws",
+          "min": null,
+          "max": 64,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "server_password",
+          "env": "SERVER_PASSWORD",
+          "type": "text",
+          "default": null,
+          "min": null,
+          "max": null,
+          "choices": [],
+          "required": false,
+          "secret": true,
+          "label": null
+        },
+        {
+          "name": "max_players",
+          "env": "MAX_PLAYERS",
+          "type": "number",
+          "default": 50,
+          "min": 1,
+          "max": 150,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "mode",
+          "env": "MODE",
+          "type": "choice",
+          "default": "PVP",
+          "min": null,
+          "max": null,
+          "choices": [
+            "PVP",
+            "PVE",
+            "RP"
+          ],
+          "required": false,
+          "secret": false,
+          "label": null
+        }
+      ],
+      "terms": null,
+      "script": "44228a04f42a",
+      "result": {
+        "status": "failed",
+        "reason": "start 1: the server ended before it was ready, it opened udp/30012, udp/30011",
+        "spec": "64126b204f43",
+        "date": "2027-01-01",
+        "build": "5113531",
+        "files": 38,
+        "bytes": 1608138853,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
+    },
+    {
+      "key": "outpost-zero",
+      "name": "Outpost Zero",
+      "status": "failed",
+      "runtime": "wine",
+      "source": "steam",
+      "needs": null,
+      "notes": null,
+      "store_app": 677480,
+      "size": {
+        "memory": 8192,
+        "cpus": 2,
+        "disk": 20,
+        "snapshot": false,
+        "download": 1529942965
+      },
+      "ports": [
+        {
+          "name": "game",
+          "env": "SERVER_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        },
+        {
+          "name": "query",
+          "env": "QUERY_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        }
+      ],
+      "options": [
+        {
+          "name": "server_name",
+          "env": "SERVER_NAME",
+          "type": "text",
+          "default": "Pallet Outpost Zero",
+          "min": null,
+          "max": 64,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "max_players",
+          "env": "MAX_PLAYERS",
+          "type": "number",
+          "default": 32,
+          "min": 1,
+          "max": 100,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        }
+      ],
+      "terms": null,
+      "script": "4b35c40e9aa1",
+      "result": {
+        "status": "failed",
+        "reason": "start 1: the server ended before it was ready, it opened udp/30011",
+        "spec": "3ed5ab4a525c",
+        "date": "2027-01-01",
+        "build": "4464718",
+        "files": 20591,
+        "bytes": 1529942965,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
+    },
+    {
       "key": "palworld",
       "name": "Palworld",
       "status": "verified",
@@ -6659,7 +7422,7 @@
     {
       "key": "pavlov-vr",
       "name": "Pavlov VR",
-      "status": "untested",
+      "status": "verified",
       "runtime": "steamrt-ubuntu",
       "source": "steam",
       "needs": null,
@@ -6670,7 +7433,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 8964900077
       },
       "ports": [
         {
@@ -6730,12 +7493,31 @@
       ],
       "terms": null,
       "script": "2f760a961ba7",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "0c0d776353b0",
+        "date": "2027-01-01",
+        "build": "27518692",
+        "files": 38,
+        "bytes": 8964900077,
+        "first_start": 10.514137861,
+        "second_start": 12.272158375,
+        "stop": 4.317463669,
+        "memory_mb": 887,
+        "data_mb": 139,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "tcp/30010",
+          "udp/30010",
+          "udp/30410"
+        ],
+        "query": null
+      }
     },
     {
       "key": "pixark",
       "name": "PixARK",
-      "status": "untested",
+      "status": "failed",
       "runtime": "proton-ge8",
       "source": "steam",
       "needs": null,
@@ -6746,7 +7528,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 2503782709
+        "download": 2519753981
       },
       "ports": [
         {
@@ -6825,11 +7607,11 @@
       "result": {
         "status": "failed",
         "reason": "start 1: the server ended before it was ready, it opened udp/30011",
-        "spec": "b3b19579134f",
-        "date": "2026-12-31",
+        "spec": "acc236e3a0a9",
+        "date": "2027-01-01",
         "build": "27776636",
         "files": 68634,
-        "bytes": 2503782709,
+        "bytes": 2519753981,
         "first_start": null,
         "second_start": null,
         "stop": null,
@@ -7630,6 +8412,74 @@
       }
     },
     {
+      "key": "romestead",
+      "name": "Romestead",
+      "status": "draft",
+      "runtime": "dotnet-8",
+      "source": "steam",
+      "needs": null,
+      "notes": null,
+      "store_app": 1805320,
+      "size": {
+        "memory": 8192,
+        "cpus": 2,
+        "disk": 20,
+        "snapshot": false,
+        "download": null
+      },
+      "ports": [
+        {
+          "name": "game",
+          "env": "SERVER_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        }
+      ],
+      "options": [
+        {
+          "name": "world_name",
+          "env": "WORLD_NAME",
+          "type": "text",
+          "default": "Pallet",
+          "min": null,
+          "max": null,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "server_password",
+          "env": "SERVER_PASSWORD",
+          "type": "text",
+          "default": null,
+          "min": null,
+          "max": null,
+          "choices": [],
+          "required": false,
+          "secret": true,
+          "label": null
+        },
+        {
+          "name": "max_players",
+          "env": "MAX_PLAYERS",
+          "type": "number",
+          "default": 8,
+          "min": 1,
+          "max": 32,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        }
+      ],
+      "terms": null,
+      "script": "82e05ed35631",
+      "result": null
+    },
+    {
       "key": "runescape-dragonwilds",
       "name": "RuneScape: Dragonwilds",
       "status": "untested",
@@ -8047,6 +8897,206 @@
           "players": 0,
           "max_players": 20
         }
+      }
+    },
+    {
+      "key": "scum",
+      "name": "SCUM",
+      "status": "failed",
+      "runtime": "wine",
+      "source": "steam",
+      "needs": null,
+      "notes": null,
+      "store_app": 513710,
+      "size": {
+        "memory": 12288,
+        "cpus": 4,
+        "disk": 20,
+        "snapshot": false,
+        "download": 15903467537
+      },
+      "ports": [
+        {
+          "name": "game",
+          "env": "SERVER_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        },
+        {
+          "name": "join",
+          "env": "JOIN_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": 2,
+          "private": false
+        },
+        {
+          "name": "query",
+          "env": "QUERY_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        }
+      ],
+      "options": [
+        {
+          "name": "server_name",
+          "env": "SERVER_NAME",
+          "type": "text",
+          "default": "Pallet SCUM",
+          "min": null,
+          "max": 64,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "server_password",
+          "env": "SERVER_PASSWORD",
+          "type": "text",
+          "default": null,
+          "min": null,
+          "max": null,
+          "choices": [],
+          "required": false,
+          "secret": true,
+          "label": null
+        },
+        {
+          "name": "max_players",
+          "env": "MAX_PLAYERS",
+          "type": "number",
+          "default": 64,
+          "min": 1,
+          "max": 128,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        }
+      ],
+      "terms": null,
+      "script": "335fd6982e34",
+      "result": {
+        "status": "failed",
+        "reason": "start 1: not ready after 900 s, it opened udp/30011, udp/30010, tcp/30012",
+        "spec": "a6712ac0493f",
+        "date": "2027-01-01",
+        "build": "27055135",
+        "files": 316,
+        "bytes": 15903467537,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
+    },
+    {
+      "key": "ships-at-sea",
+      "name": "Ships At Sea",
+      "status": "failed",
+      "runtime": "steamrt-debian",
+      "source": "steam",
+      "needs": null,
+      "notes": null,
+      "store_app": 1266540,
+      "size": {
+        "memory": 6144,
+        "cpus": 2,
+        "disk": 20,
+        "snapshot": false,
+        "download": 1891002334
+      },
+      "ports": [
+        {
+          "name": "game",
+          "env": "SERVER_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        },
+        {
+          "name": "query",
+          "env": "QUERY_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        },
+        {
+          "name": "beacon",
+          "env": "BEACON_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        }
+      ],
+      "options": [
+        {
+          "name": "server_name",
+          "env": "SERVER_NAME",
+          "type": "text",
+          "default": "Pallet Ships At Sea",
+          "min": null,
+          "max": 64,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "server_password",
+          "env": "SERVER_PASSWORD",
+          "type": "text",
+          "default": null,
+          "min": null,
+          "max": null,
+          "choices": [],
+          "required": false,
+          "secret": true,
+          "label": null
+        },
+        {
+          "name": "max_players",
+          "env": "MAX_PLAYERS",
+          "type": "number",
+          "default": 16,
+          "min": 1,
+          "max": 64,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        }
+      ],
+      "terms": null,
+      "script": "83ebf08de55c",
+      "result": {
+        "status": "failed",
+        "reason": "start 1: the server ended before it was ready, it opened udp/30011, udp/11111",
+        "spec": "16198fe55f91",
+        "date": "2027-01-01",
+        "build": "27395694",
+        "files": 30,
+        "bytes": 1891002334,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
       }
     },
     {
@@ -9364,6 +10414,100 @@
       }
     },
     {
+      "key": "sunkenland",
+      "name": "Sunkenland",
+      "status": "verified",
+      "runtime": "wine",
+      "source": "steam",
+      "needs": null,
+      "notes": null,
+      "store_app": 2080690,
+      "size": {
+        "memory": 6144,
+        "cpus": 2,
+        "disk": 20,
+        "snapshot": false,
+        "download": 4518784859
+      },
+      "ports": [
+        {
+          "name": "game",
+          "env": "SERVER_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        }
+      ],
+      "options": [
+        {
+          "name": "server_password",
+          "env": "SERVER_PASSWORD",
+          "type": "text",
+          "default": null,
+          "min": null,
+          "max": 8,
+          "choices": [],
+          "required": false,
+          "secret": true,
+          "label": null
+        },
+        {
+          "name": "max_players",
+          "env": "MAX_PLAYERS",
+          "type": "number",
+          "default": 15,
+          "min": 3,
+          "max": 15,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "region",
+          "env": "REGION",
+          "type": "choice",
+          "default": "eu",
+          "min": null,
+          "max": null,
+          "choices": [
+            "asia",
+            "cn",
+            "jp",
+            "eu",
+            "sa",
+            "kr",
+            "us",
+            "usw"
+          ],
+          "required": false,
+          "secret": false,
+          "label": null
+        }
+      ],
+      "terms": null,
+      "script": "ad0bf39f0645",
+      "result": {
+        "status": "verified",
+        "spec": "7d131f524133",
+        "date": "2027-01-01",
+        "build": "27786328",
+        "files": 251,
+        "bytes": 4518784859,
+        "first_start": 305.125041321,
+        "second_start": 256.016923239,
+        "stop": 2.473945278,
+        "memory_mb": 5453,
+        "data_mb": 1643,
+        "ready": "the log says so",
+        "sockets": [
+          "udp/30010"
+        ],
+        "query": null
+      }
+    },
+    {
       "key": "survive-the-nights",
       "name": "Survive the Nights",
       "status": "verified",
@@ -10309,7 +11453,7 @@
     {
       "key": "the-isle",
       "name": "The Isle: Evrima",
-      "status": "untested",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -10320,7 +11464,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 1650279994
       },
       "ports": [
         {
@@ -10370,6 +11514,21 @@
           "label": null
         },
         {
+          "name": "map",
+          "env": "MAP",
+          "type": "choice",
+          "default": "Gateway",
+          "min": null,
+          "max": null,
+          "choices": [
+            "Gateway",
+            "Isla_Spiro"
+          ],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
           "name": "max_players",
           "env": "MAX_PLAYERS",
           "type": "number",
@@ -10383,8 +11542,25 @@
         }
       ],
       "terms": null,
-      "script": "a73b50613a1a",
-      "result": null
+      "script": "7d2675833951",
+      "result": {
+        "status": "verified",
+        "spec": "828dc94c3d18",
+        "date": "2027-01-01",
+        "build": "27525464",
+        "files": 40,
+        "bytes": 1650279994,
+        "first_start": 49.582571632,
+        "second_start": 33.803968028,
+        "stop": 2.815836725,
+        "memory_mb": 1397,
+        "data_mb": 140,
+        "ready": "the log says so",
+        "sockets": [
+          "udp/30010"
+        ],
+        "query": null
+      }
     },
     {
       "key": "the-lord-of-the-rings-return-to-moria",
@@ -10527,7 +11703,7 @@
     {
       "key": "tower-unite",
       "name": "Tower Unite",
-      "status": "draft",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -10538,7 +11714,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 4404942458
       },
       "ports": [
         {
@@ -10649,7 +11825,29 @@
       ],
       "terms": null,
       "script": "cf82f37c4eb5",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "e2399d3ea584",
+        "date": "2027-01-01",
+        "build": "27286393",
+        "files": 151404,
+        "bytes": 4404942458,
+        "first_start": 56.119817153,
+        "second_start": 77.208073154,
+        "stop": 4.026677256,
+        "memory_mb": 795,
+        "data_mb": 140,
+        "ready": "answers queries on 30011",
+        "sockets": [
+          "udp/30011"
+        ],
+        "query": {
+          "name": "90300890423606286",
+          "map": "/Game/Maps/L_ThePlaza2018",
+          "players": 0,
+          "max_players": 40
+        }
+      }
     },
     {
       "key": "unturned",

@@ -1,0 +1,26 @@
+pallet = 1
+name = "Outpost Zero"
+store_app = 677480
+runtime = "wine"
+draft = true
+source = { steam = 762880, windows = true }
+ports = { game = "udp", query = "udp" }
+
+[options]
+server_name = { default = "Pallet Outpost Zero", max = 64 }
+max_players = { default = 32, min = 1, max = 100 }
+
+[launch]
+run = ["./WindowsServer/SurvivalGameServer.exe", "RedPlanet?ServerName=${server_name}?MaxNumberPlayers=${max_players}", "-log", "-Port=${port.game}", "-QueryPort=${port.query}"]
+display = true
+env = { SteamAppId = "677480" }
+
+[ready]
+query = "query"
+timeout = 900
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 8192

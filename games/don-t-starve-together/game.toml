@@ -4,7 +4,8 @@ store_app = 322330
 runtime = "steamrt-debian"
 notes = "Starts offline, for players in the same network. To open it to the internet, set offline = false and a free cluster token from https://accounts.klei.com."
 source = { steam = 343050 }
-ports = { game = "udp", caves = "udp" }
+# In the local network the game only takes the ports 10998 to 11018.
+ports = { game = { proto = "udp", fixed = 10998 }, caves = { proto = "udp", fixed = 10999 } }
 
 [options]
 offline = { default = true }
@@ -83,3 +84,6 @@ return { override_enabled = true, preset = "DST_CAVE" }
 
 [stop]
 signal = "INT"
+
+[size]
+memory = 4096

@@ -334,6 +334,12 @@ fn test_one(c: &Catalog, s: &store::Store, key: &str, options: &[(String, String
             let _ = std::fs::rename(dir.join(format!("{f}-{n}.log")), to);
         }
     }
+    // What a failed server wrote itself (its logs, crash reports) often explains more than the console.
+    let data = s.work.join(format!("logs/{key}.data.img"));
+    let _ = std::fs::remove_file(&data);
+    if r.is_err() && std::fs::rename(dir.join("data.img"), &data).is_ok() {
+        eprintln!("  the server's own files are in {}, look inside with debugfs", data.display());
+    }
     let mut out = match r {
         Ok(mut o) => {
             o.status = "verified".into();

@@ -104,6 +104,12 @@ pub const RUNTIMES: &[RuntimeDef] = &[
         description: ".NET 6 (CryoFall).",
     },
     RuntimeDef {
+        id: "dotnet-8",
+        family: Family::Dotnet,
+        oci: "ghcr.io/ptero-eggs/yolks:dotnet_8@sha256:0cd2a394436ea997b958bd6a445982a443c8dcf1ab89526e44a45526d2c537a3",
+        description: ".NET 8 (Romestead).",
+    },
+    RuntimeDef {
         id: "dotnet-steamcmd",
         family: Family::Dotnet,
         oci: "ghcr.io/ptero-eggs/steamcmd:dotnet@sha256:7facd2f6c4294f8a337b68510b741cc6b91a49ddb93604530ada4a484d5ae78c",

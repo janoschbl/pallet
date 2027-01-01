@@ -43,3 +43,8 @@ set = { connection_virtual_port = 100, query_virtual_port = 101, connection_dedi
 
 [stop]
 signal = "INT"
+
+# Players join by session ID through Steam.
+[ready]
+log = "Session running"
+timeout = 300

@@ -1,0 +1,29 @@
+pallet = 1
+name = "Dark and Light"
+store_app = 529180
+runtime = "wine"
+draft = true
+source = { steam = 630230, windows = true }
+ports = { game = "udp", raw = { proto = "udp", offset = 1 }, query = "udp", rcon = "tcp" }
+
+[options]
+server_name = { default = "Pallet Dark and Light", max = 64 }
+server_password = { secret = true }
+max_players = { default = 50, min = 1, max = 100 }
+
+[launch]
+run = ["./DNLServer.exe", "DNL_ALL?listen?Port=${port.game}?QueryPort=${port.query}?RCONEnabled=True?RCONPort=${port.rcon}?ServerAdminPassword=${secret.admin}?MaxPlayers=${max_players}?SessionName=${server_name}?ServerPassword=${server_password}", "-server", "-log"]
+dir = "DNL/Binaries/Win64"
+display = true
+env = { SteamAppId = "529180" }
+
+[ready]
+query = "query"
+timeout = 900
+
+[stop]
+rcon = "DoExit"
+save = "SaveWorld"
+
+[size]
+memory = 8192

@@ -1,0 +1,31 @@
+pallet = 1
+name = "Ships At Sea"
+store_app = 1266540
+runtime = "steamrt-debian"
+draft = true
+source = { steam = 3951240 }
+ports = { game = "udp", query = "udp", beacon = "udp" }
+
+[options]
+server_name = { default = "Pallet Ships At Sea", max = 64 }
+server_password = { secret = true }
+max_players = { default = 16, min = 1, max = 64 }
+
+[launch]
+run = ["./SAS/Binaries/Linux/SasServer-Linux-Shipping", "SAS", "-port=${port.game}", "-beaconport=${port.beacon}", "-QueryPort=${port.query}", "-multihome=0.0.0.0", "-log", "-stdout", "-FullStdOutLogOutput"]
+lib = ["linux64"]
+env = { SteamAppId = "1266540" }
+
+[[file]]
+path = "SAS/Saved/Config/LinuxServer/DedicatedServerSettings.ini"
+section = "/Script/Sas.DedicatedServerSettings"
+set = { DedicatedServerName = "${server_name}", DedicatedServerPassword = "${server_password}", MaxPlayers = "${max_players}" }
+
+[ready]
+timeout = 400
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 6144

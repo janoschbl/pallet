@@ -1,0 +1,30 @@
+pallet = 1
+name = "Miscreated"
+store_app = 299740
+runtime = "wine"
+draft = true
+source = { steam = 302200, windows = true }
+ports = { game = "udp", steam = { proto = "udp", offset = 1 }, query = { proto = "udp", offset = 2 }, voice = { proto = "udp", offset = 3 }, rcon = { proto = "tcp", offset = 4 } }
+
+[options]
+server_name = { default = "Pallet Miscreated", max = 64 }
+max_players = { default = 36, min = 1, max = 100 }
+
+[launch]
+run = ["./Bin64_dedicated/MiscreatedServer.exe", "-sv_port", "${port.game}", "-sv_bind", "0.0.0.0", "-mis_gameserverid", "100", "+sv_servername", "${server_name}", "+map", "islands", "+sv_maxplayers", "${max_players}"]
+display = true
+env = { SteamAppId = "299740" }
+
+[[file]]
+path = "hosting.cfg"
+set = { http_password = '"${secret.admin}"' }
+
+[ready]
+query = "query"
+timeout = 900
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 6144

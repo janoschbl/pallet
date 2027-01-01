@@ -1,0 +1,32 @@
+pallet = 1
+name = "Dysterra"
+store_app = 1527890
+runtime = "wine"
+draft = true
+source = { steam = 2214780, windows = true }
+ports = { game = "udp", rcon = "tcp" }
+
+[options]
+server_name = { default = "Pallet Dysterra", max = 64 }
+server_password = { secret = true }
+max_players = { default = 32, min = 1, max = 100 }
+
+[launch]
+run = ["./Dysterra/Binaries/Win64/DysterraServer-Win64-Shipping.exe", "-log", "-stdout", "-FullStdOutLogOutput", "-customserver", "-worldsettings=Pallet.json", "-MULTIHOME=0.0.0.0", "-QueryPort=${port.game}", "-rconip=0.0.0.0", "-rconport=${port.rcon}", "-rconpasswd=${secret.admin}"]
+display = true
+env = { SteamAppId = "1527890" }
+
+[[file]]
+path = "Dysterra/WorldSettings/Pallet.json"
+copy = "Dysterra/WorldSettings/Survival_Landscape_Template.json"
+style = "json"
+set = { WorldName = "${server_name}", Password = "${server_password}", MaxPlayers = "${max_players}" }
+
+[ready]
+timeout = 600
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 8192

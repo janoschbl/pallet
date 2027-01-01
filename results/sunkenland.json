@@ -1,0 +1,18 @@
+{
+  "status": "verified",
+  "spec": "7d131f524133",
+  "date": "2027-01-01",
+  "build": "27786328",
+  "files": 251,
+  "bytes": 4518784859,
+  "first_start": 305.125041321,
+  "second_start": 256.016923239,
+  "stop": 2.473945278,
+  "memory_mb": 5453,
+  "data_mb": 1643,
+  "ready": "the log says so",
+  "sockets": [
+    "udp/30010"
+  ],
+  "query": null
+}

@@ -1,0 +1,46 @@
+pallet = 1
+name = "Sunkenland"
+store_app = 2080690
+runtime = "wine"
+draft = true
+source = { steam = 2667530, windows = true }
+ports = { game = "udp" }
+
+[options]
+server_password = { secret = true, max = 8 }
+max_players = { default = 15, min = 3, max = 15 }
+region = { default = "eu", choices = ["asia", "cn", "jp", "eu", "sa", "kr", "us", "usw"] }
+
+# The server does not create a world, so it starts with an empty one.
+[[extra]]
+url = "https://cdn-repo.c7rs.com/AMPTemplates/sunkenlandworld.zip"
+sha256 = "6e4f81ca71e43a10906e190602c7fffb2e83d69dcb29aab3b5b2219eba5d6b51"
+archive = "zip"
+into = "default-world"
+
+[launch]
+run = ["./Sunkenland-DedicatedServer.exe", "-nographics", "-batchmode", "-logFile", "-", "-port", "${port.game}", "-publicPort", "${port.game}", "-ip", "0.0.0.0", "-worldGuid", "9280d1af-d354-4b43-adae-901a15bd5ec7", "-region", "${region}", "-password", "${server_password}", "-maxPlayerCapacity", "${max_players}"]
+display = true
+env = { SteamAppId = "2080690" }
+
+[[file]]
+path = ".windows-prefix/drive_c/users/container/AppData/LocalLow/Vector3 Studio/Sunkenland/Worlds/Pallet~9280d1af-d354-4b43-adae-901a15bd5ec7/World~0.json"
+copy = "default-world/World~0.json"
+
+[[file]]
+path = ".windows-prefix/drive_c/users/container/AppData/LocalLow/Vector3 Studio/Sunkenland/Worlds/Pallet~9280d1af-d354-4b43-adae-901a15bd5ec7/World~0.json.meta"
+copy = "default-world/World~0.json.meta"
+
+[[file]]
+path = ".windows-prefix/drive_c/users/container/AppData/LocalLow/Vector3 Studio/Sunkenland/Worlds/Pallet~9280d1af-d354-4b43-adae-901a15bd5ec7/WorldSetting.json"
+copy = "default-world/WorldSetting.json"
+
+[ready]
+log = "Server Start Complete"
+timeout = 600
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 6144

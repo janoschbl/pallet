@@ -1,0 +1,23 @@
+{
+  "status": "verified",
+  "spec": "b7120b80c1f1",
+  "date": "2027-01-01",
+  "build": "26228040",
+  "files": 35,
+  "bytes": 1588637101,
+  "first_start": 21.540644932,
+  "second_start": 8.267171707,
+  "stop": 1.110653692,
+  "memory_mb": 241,
+  "data_mb": 140,
+  "ready": "the log says so",
+  "sockets": [
+    "udp/30011"
+  ],
+  "query": {
+    "name": "American Truck Simulator server",
+    "map": "/map/usa.mbd",
+    "players": 0,
+    "max_players": 8
+  }
+}

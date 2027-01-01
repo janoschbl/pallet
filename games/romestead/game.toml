@@ -1,0 +1,52 @@
+pallet = 1
+name = "Romestead"
+store_app = 1805320
+runtime = "dotnet-8"
+draft = true
+source = { steam = 4763510 }
+ports = { game = "udp" }
+
+[options]
+world_name = { default = "Pallet", word = true }
+server_password = { secret = true }
+max_players = { default = 8, min = 1, max = 32 }
+
+[launch]
+run = ["dotnet", "Server.dll"]
+lib = [".", "linux64"]
+env = { SteamAppId = "1805320", XDG_DATA_HOME = "${root}/.local/share", XDG_CONFIG_HOME = "${root}/.config" }
+
+# The server does not start properly without these two folders.
+[[image]]
+mkdir = { path = ".local/share" }
+
+[[image]]
+mkdir = { path = ".config" }
+
+[[file]]
+path = "config.json"
+style = "json"
+create = '''
+{
+  "AutoStartWorldName": "",
+  "AutoCreateAndLoadWorld": true,
+  "AutoCreateWorldSize": 1,
+  "AutoCreateWorldSeed": null,
+  "Password": "",
+  "Port": 8050,
+  "MaxPlayers": 8,
+  "EnableCheats": false,
+  "SleepThresholdMs": 10
+}
+'''
+set = { AutoStartWorldName = "${world_name}", Password = "${server_password}", Port = "${port.game}", MaxPlayers = "${max_players}" }
+
+[ready]
+log = "Server ready"
+timeout = 900
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 8192

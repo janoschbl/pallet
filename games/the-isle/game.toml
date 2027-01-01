@@ -11,10 +11,11 @@ ports = { game = "udp" }
 eos_client_id = { default = "xyza7891gk5PRo3J7G9puCJGFJjmEguW", label = "EOS client ID" }
 eos_client_secret = { default = "pKWl6t5i9NJK8gTpVlAxzENZ65P8hYzodV8Dqe5Rlc8", label = "EOS client secret" }
 server_name = { default = "Pallet The Isle Evrima", max = 70 }
+map = { default = "Gateway", choices = ["Gateway", "Isla_Spiro"] }
 max_players = { default = 100, min = 1, max = 100 }
 
 [launch]
-run = ["./TheIsle/Binaries/Linux/TheIsleServer-Linux-Shipping", "-Port=${port.game}", "-log"]
+run = ["./TheIsle/Binaries/Linux/TheIsleServer-Linux-Shipping", "TheIsle", "-Port=${port.game}", "-log"]
 lib = ["linux64", "TheIsle/Binaries/Linux"]
 
 [[file]]
@@ -25,7 +26,12 @@ set = { DedicatedServerClientId = "${eos_client_id}", DedicatedServerClientSecre
 [[file]]
 path = "TheIsle/Saved/Config/LinuxServer/Game.ini"
 section = "/Script/TheIsle.TIGameSession"
-set = { ServerName = "${server_name}", MaxPlayerCount = "${max_players}" }
+set = { ServerName = "${server_name}", MaxPlayerCount = "${max_players}", MapName = "${map}" }
+
+# The port opens on the title screen already, before the map is there.
+[ready]
+log = "LoadMap\\(/Game/TheIsle/Maps/(Game|Landscape|Gateway|Isla)"
+timeout = 600
 
 [stop]
 signal = "INT"

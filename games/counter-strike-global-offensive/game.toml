@@ -1,0 +1,43 @@
+pallet = 1
+name = "Counter-Strike: Global Offensive"
+store_app = 730
+runtime = "srcds"
+draft = true
+notes = "The old game. Valve no longer updates it, and players need the csgo_legacy branch of Counter-Strike 2."
+source = { steam = 740 }
+ports = { game = "both", tv = "udp" }
+
+[options]
+server_name = { default = "Pallet CS:GO", max = 64 }
+server_password = { secret = true }
+max_players = { default = 16, min = 1, max = 64 }
+map = { default = "de_dust2", word = true }
+
+# The libgcc that ships with the game is too old for the Steam library.
+[[image]]
+remove = { path = "bin/libgcc_s.so.1" }
+
+[launch]
+tty = true
+run = ["./srcds_run", "-game", "csgo", "-console", "-usercon", "-norestart", "-ip", "0.0.0.0", "-port", "${port.game}", "-strictportbind", "-maxplayers_override", "${max_players}", "-tickrate", "64", "+tv_port", "${port.tv}", "+map", "${map}", "+game_type", "0", "+game_mode", "0"]
+env = { SteamAppId = "740" }
+
+[[file]]
+path = "csgo/cfg/server.cfg"
+create = '''
+hostname "${server_name|esc}"
+sv_password "${server_password|esc}"
+sv_lan 0
+'''
+style = "key value"
+set = { hostname = "\"${server_name|esc}\"", sv_password = "\"${server_password|esc}\"" }
+
+[ready]
+query = "game"
+timeout = 400
+
+[stop]
+console = "quit"
+
+[size]
+memory = 4096

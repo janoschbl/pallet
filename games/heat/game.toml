@@ -1,0 +1,31 @@
+pallet = 1
+name = "Heat"
+store_app = 656240
+runtime = "wine"
+draft = true
+source = { steam = 996600, windows = true }
+ports = { game = "udp", web = { proto = "tcp", offset = 10000 }, query = "udp" }
+
+[options]
+server_name = { default = "Pallet Heat", max = 64 }
+server_password = { secret = true }
+max_players = { default = 40, min = 1, max = 40 }
+
+[launch]
+run = ["./Server.exe", "-batchmode", "-nographics"]
+display = true
+env = { SteamAppId = "656240" }
+
+[[file]]
+path = "Configuration/ServerSettings.cfg"
+set = { serverName = "'${server_name}'", password = "'${server_password}'", maxPlayers = "${max_players}", portNumber = "${port.game}", pingPort = "${port.query}", restartInterval = -1 }
+
+[ready]
+timeout = 900
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 12288
+cpus = 4

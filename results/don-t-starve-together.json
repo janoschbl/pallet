@@ -1,0 +1,22 @@
+{
+  "status": "verified",
+  "spec": "dfacd554e7c2",
+  "date": "2027-01-01",
+  "build": "27741555",
+  "files": 11269,
+  "bytes": 4738931155,
+  "first_start": 16.768891213,
+  "second_start": 12.764002943,
+  "stop": 33.278913736,
+  "memory_mb": 2118,
+  "data_mb": 154,
+  "ready": "port 10998 is open",
+  "sockets": [
+    "udp/27016",
+    "udp/27017",
+    "udp/10998",
+    "udp/10999",
+    "local-udp/10888"
+  ],
+  "query": null
+}

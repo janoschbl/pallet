@@ -1,0 +1,25 @@
+{
+  "status": "verified",
+  "spec": "904888a6bfd5",
+  "date": "2027-01-01",
+  "build": "24440351",
+  "files": 98,
+  "bytes": 4781896669,
+  "first_start": 114.94505646,
+  "second_start": 28.035190122,
+  "stop": 2.018089605,
+  "memory_mb": 418,
+  "data_mb": 1647,
+  "ready": "answers queries on 30012",
+  "sockets": [
+    "udp/30012",
+    "udp/30010",
+    "udp/30013"
+  ],
+  "query": {
+    "name": "Pallet Miscreated",
+    "map": "",
+    "players": 0,
+    "max_players": 36
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "status": "verified",
+  "spec": "e2399d3ea584",
+  "date": "2027-01-01",
+  "build": "27286393",
+  "files": 151404,
+  "bytes": 4404942458,
+  "first_start": 56.119817153,
+  "second_start": 77.208073154,
+  "stop": 4.026677256,
+  "memory_mb": 795,
+  "data_mb": 140,
+  "ready": "answers queries on 30011",
+  "sockets": [
+    "udp/30011"
+  ],
+  "query": {
+    "name": "90300890423606286",
+    "map": "/Game/Maps/L_ThePlaza2018",
+    "players": 0,
+    "max_players": 40
+  }
+}

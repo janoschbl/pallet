@@ -1,0 +1,34 @@
+pallet = 1
+name = "SCUM"
+store_app = 513710
+runtime = "wine"
+draft = true
+source = { steam = 3792580, windows = true }
+# Players connect to the game port + 2.
+ports = { game = "udp", join = { proto = "udp", offset = 2 }, query = "udp" }
+
+[options]
+server_name = { default = "Pallet SCUM", max = 64 }
+server_password = { secret = true }
+max_players = { default = 64, min = 1, max = 128 }
+
+[launch]
+run = ["./SCUM/Binaries/Win64/SCUMServer.exe", "SCUM", "-Port=${port.game}", "-QueryPort=${port.query}", "-MaxPlayers=${max_players}", "-nobattleye", "-log"]
+display = true
+env = { SteamAppId = "513710" }
+
+[[file]]
+path = "SCUM/Saved/Config/WindowsServer/ServerSettings.ini"
+section = "General"
+set = { "scum.ServerName" = "${server_name}", "scum.ServerPassword" = "${server_password}", "scum.MaxPlayers" = "${max_players}" }
+
+[ready]
+query = "query"
+timeout = 900
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 12288
+cpus = 4

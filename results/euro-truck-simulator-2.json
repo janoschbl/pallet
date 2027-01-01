@@ -1,0 +1,23 @@
+{
+  "status": "verified",
+  "spec": "1c20bf946491",
+  "date": "2027-01-01",
+  "build": "26232480",
+  "files": 34,
+  "bytes": 1496520243,
+  "first_start": 28.794080397,
+  "second_start": 10.51244956,
+  "stop": 3.814082392,
+  "memory_mb": 258,
+  "data_mb": 140,
+  "ready": "the log says so",
+  "sockets": [
+    "udp/30011"
+  ],
+  "query": {
+    "name": "Euro Truck Simulator 2 server",
+    "map": "/map/europe.mbd",
+    "players": 0,
+    "max_players": 8
+  }
+}

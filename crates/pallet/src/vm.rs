@@ -327,6 +327,9 @@ impl Settings<'_> {
         if !text.contains("[pallet] stopped") {
             bail!("start {n}: the VM went down without a clean stop\n{}", tail(&text, 10));
         }
+        if text.contains("Out of memory: Killed process") {
+            bail!("start {n}: {} MB of memory are not enough, raise size.memory", self.memory.unwrap_or(self.game.size.memory));
+        }
         let memory = text.lines().filter_map(|l| l.split("[Pallet] memory ").nth(1)?.split(' ').next()?.parse().ok()).max();
         Ok(Run { ready, how, stop: t1.elapsed().as_secs_f64(), memory, sockets: sockets(&text), query: probe.query.into_values().next() })
     }
