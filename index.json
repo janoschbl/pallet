@@ -62,7 +62,7 @@
         }
       ],
       "terms": null,
-      "script": "980604ef8448",
+      "script": "222aa7cc174f",
       "result": {
         "status": "failed",
         "reason": "start 1: the server ended before it was ready, it opened tcp/30011",
@@ -166,7 +166,7 @@
         }
       ],
       "terms": null,
-      "script": "357c7401a584",
+      "script": "12bfc9f48ec2",
       "result": {
         "status": "verified",
         "spec": "c9bdf3f10954",
@@ -228,7 +228,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "dc794261c1ad",
+      "script": "da9b6f974083",
       "result": {
         "status": "verified",
         "spec": "b7120b80c1f1",
@@ -345,7 +345,7 @@
         "url": "https://survivetheark.com/index.php?/server-hosting/",
         "label": "ARK server terms"
       },
-      "script": "c0c9d74e9116",
+      "script": "d41d6add0602",
       "result": null
     },
     {
@@ -429,7 +429,7 @@
         }
       ],
       "terms": null,
-      "script": "94c2c601e87c",
+      "script": "f94c29408015",
       "result": null
     },
     {
@@ -509,7 +509,7 @@
         }
       ],
       "terms": null,
-      "script": "f538544775cb",
+      "script": "aa4691e87634",
       "result": null
     },
     {
@@ -609,7 +609,7 @@
         }
       ],
       "terms": null,
-      "script": "96cf8c54d189",
+      "script": "264d9243ce2f",
       "result": {
         "status": "verified",
         "spec": "611a46118b6a",
@@ -710,7 +710,7 @@
         }
       ],
       "terms": null,
-      "script": "0b9d1d45d361",
+      "script": "22d3faf6fc0e",
       "result": {
         "status": "verified",
         "spec": "5114cbad7499",
@@ -809,7 +809,7 @@
         }
       ],
       "terms": null,
-      "script": "976fa48b6562",
+      "script": "f228ccd5bd89",
       "result": {
         "status": "verified",
         "spec": "bbca64d6cba4",
@@ -892,7 +892,7 @@
         }
       ],
       "terms": null,
-      "script": "9af8d22f611a",
+      "script": "e7ba792940a7",
       "result": {
         "status": "verified",
         "spec": "dafb3a39aef1",
@@ -1007,7 +1007,7 @@
         }
       ],
       "terms": null,
-      "script": "eb29631ffd45",
+      "script": "0c5de5df2474",
       "result": {
         "status": "failed",
         "reason": "start 1: the server was ready but ended within the next seconds",
@@ -1127,7 +1127,7 @@
         }
       ],
       "terms": null,
-      "script": "03742970a896",
+      "script": "8426c69feae3",
       "result": {
         "status": "verified",
         "spec": "b2b9e0e709a6",
@@ -1201,7 +1201,7 @@
         }
       ],
       "terms": null,
-      "script": "b7e5d8ba3e91",
+      "script": "5bbe49b2fa1b",
       "result": null
     },
     {
@@ -1277,7 +1277,7 @@
         }
       ],
       "terms": null,
-      "script": "827e66db0b13",
+      "script": "4b3f651e0cbe",
       "result": {
         "status": "verified",
         "spec": "23489b52c7e7",
@@ -1333,7 +1333,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "8d6b609d217b",
+      "script": "713d7a52adac",
       "result": {
         "status": "verified",
         "spec": "0b9843bedd8e",
@@ -1423,7 +1423,7 @@
         }
       ],
       "terms": null,
-      "script": "0ff5a1534a93",
+      "script": "99e01de6e9be",
       "result": null
     },
     {
@@ -1467,7 +1467,7 @@
         }
       ],
       "terms": null,
-      "script": "b57c9f06f68f",
+      "script": "4e8fb7ea2a33",
       "result": null
     },
     {
@@ -1531,7 +1531,7 @@
         }
       ],
       "terms": null,
-      "script": "a772621368c5",
+      "script": "64176b2c9992",
       "result": {
         "status": "verified",
         "spec": "e432c25575de",
@@ -1630,7 +1630,7 @@
         }
       ],
       "terms": null,
-      "script": "1a9f851d4dff",
+      "script": "123c1246bc19",
       "result": {
         "status": "verified",
         "spec": "c0ed547c0798",
@@ -1720,7 +1720,7 @@
         }
       ],
       "terms": null,
-      "script": "5c97288ac246",
+      "script": "796b842976a8",
       "result": {
         "status": "verified",
         "spec": "bdcf7a2f063e",
@@ -1821,7 +1821,7 @@
         }
       ],
       "terms": null,
-      "script": "f35aa5abb1ac",
+      "script": "5c58bdc0f3ac",
       "result": {
         "status": "verified",
         "spec": "04fadd512e7f",
@@ -1907,7 +1907,7 @@
         }
       ],
       "terms": null,
-      "script": "055e6fe284f4",
+      "script": "f2729f1a9d94",
       "result": {
         "status": "verified",
         "spec": "ada89fec8d03",
@@ -2029,7 +2029,7 @@
         }
       ],
       "terms": null,
-      "script": "85b2e67188d5",
+      "script": "8a183ee7d0d9",
       "result": null
     },
     {
@@ -2117,7 +2117,7 @@
         }
       ],
       "terms": null,
-      "script": "0165ddd6130e",
+      "script": "082d1dc6244c",
       "result": null
     },
     {
@@ -2185,7 +2185,7 @@
         }
       ],
       "terms": null,
-      "script": "96a14419aa94",
+      "script": "aa039142220c",
       "result": {
         "status": "verified",
         "spec": "b278dc95c0b6",
@@ -2265,7 +2265,7 @@
         }
       ],
       "terms": null,
-      "script": "618328d4dbe1",
+      "script": "1bf1d4143297",
       "result": {
         "status": "verified",
         "spec": "5ae83d3f6bc3",
@@ -2313,7 +2313,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "bbe782fd553e",
+      "script": "31b29657d5e0",
       "result": {
         "status": "verified",
         "spec": "a3e2b0a4f8a0",
@@ -2486,7 +2486,7 @@
         }
       ],
       "terms": null,
-      "script": "e61ce8d9b4ba",
+      "script": "29f65f131e92",
       "result": {
         "status": "verified",
         "spec": "b3194a80b48f",
@@ -2507,7 +2507,7 @@
     {
       "key": "dark-and-light",
       "name": "Dark and Light",
-      "status": "failed",
+      "status": "draft",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -2559,7 +2559,7 @@
           "name": "server_name",
           "env": "SERVER_NAME",
           "type": "text",
-          "default": "Pallet Dark and Light",
+          "default": "PalletDarkAndLight",
           "min": null,
           "max": 64,
           "choices": [],
@@ -2593,11 +2593,11 @@
         }
       ],
       "terms": null,
-      "script": "3cfc7a208a8d",
+      "script": "832a1a46b1d5",
       "result": {
         "status": "failed",
-        "reason": "start 1: the server ended before it was ready, it opened no ports",
-        "spec": "226e73e0cc54",
+        "reason": "start 1: not ready after 900 s, it opened udp/30010, tcp/30013, udp/14001",
+        "spec": "4118f86dbc7d",
         "date": "2027-01-01",
         "build": "4376452",
         "files": 40227,
@@ -2677,7 +2677,7 @@
         }
       ],
       "terms": null,
-      "script": "a417c90e9cc5",
+      "script": "558e69df9470",
       "result": {
         "status": "verified",
         "spec": "3c3ad01e5da6",
@@ -2765,7 +2765,7 @@
         }
       ],
       "terms": null,
-      "script": "a8728d367dd2",
+      "script": "8973702c4ebc",
       "result": {
         "status": "verified",
         "spec": "584c0a26ff13",
@@ -2867,7 +2867,7 @@
         }
       ],
       "terms": null,
-      "script": "b926d1493c94",
+      "script": "3da60d07879b",
       "result": {
         "status": "verified",
         "spec": "4ce2655af1a6",
@@ -2955,7 +2955,7 @@
         }
       ],
       "terms": null,
-      "script": "3786aa650e8c",
+      "script": "a4f6e319a4e7",
       "result": {
         "status": "verified",
         "spec": "883c2eb75eda",
@@ -3059,7 +3059,7 @@
         }
       ],
       "terms": null,
-      "script": "a6bee349879e",
+      "script": "d445f911bd18",
       "result": {
         "status": "verified",
         "spec": "c978e8e01615",
@@ -3128,7 +3128,7 @@
         }
       ],
       "terms": null,
-      "script": "698c8d6f64b2",
+      "script": "40c7c9238655",
       "result": {
         "status": "failed",
         "reason": "start 1: the server ended before it was ready, it opened udp/11111",
@@ -3232,7 +3232,7 @@
         }
       ],
       "terms": null,
-      "script": "a643b3ffbbb6",
+      "script": "b65d4d03edbf",
       "result": {
         "status": "verified",
         "spec": "dfacd554e7c2",
@@ -3329,7 +3329,7 @@
         }
       ],
       "terms": null,
-      "script": "2994db8ac429",
+      "script": "9117a41d9832",
       "result": {
         "status": "verified",
         "spec": "966f8b60bd12",
@@ -3399,7 +3399,7 @@
         }
       ],
       "terms": null,
-      "script": "41e2b7cb8c89",
+      "script": "714fbf02e123",
       "result": {
         "status": "verified",
         "spec": "b7225945ec6a",
@@ -3473,7 +3473,7 @@
         }
       ],
       "terms": null,
-      "script": "66207420c624",
+      "script": "bb57d5694653",
       "result": {
         "status": "verified",
         "spec": "87c20a15feab",
@@ -3604,7 +3604,7 @@
         }
       ],
       "terms": null,
-      "script": "a66a7377a498",
+      "script": "90810f4d34ec",
       "result": {
         "status": "failed",
         "reason": "start 1: the server ended before it was ready, it opened no ports",
@@ -3694,7 +3694,7 @@
         }
       ],
       "terms": null,
-      "script": "fc719b3921c0",
+      "script": "9238b5a82a80",
       "result": {
         "status": "verified",
         "spec": "8f84d7581fec",
@@ -3755,7 +3755,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "cb6c49884d46",
+      "script": "1dfe892b8a0c",
       "result": {
         "status": "verified",
         "spec": "1c20bf946491",
@@ -3845,7 +3845,7 @@
         }
       ],
       "terms": null,
-      "script": "6e976e425807",
+      "script": "afcc3eaf5b99",
       "result": {
         "status": "verified",
         "spec": "ef5469076d0c",
@@ -3918,7 +3918,7 @@
         }
       ],
       "terms": null,
-      "script": "49e564aa48a7",
+      "script": "68b292297385",
       "result": {
         "status": "verified",
         "spec": "6ceefa6361a0",
@@ -4091,7 +4091,7 @@
         }
       ],
       "terms": null,
-      "script": "77ab315c8af9",
+      "script": "83a1580beb4b",
       "result": {
         "status": "verified",
         "spec": "290633947f02",
@@ -4166,7 +4166,7 @@
         }
       ],
       "terms": null,
-      "script": "fc2c58378617",
+      "script": "1a4315f0344d",
       "result": {
         "status": "verified",
         "spec": "34e7dc6ba846",
@@ -4263,7 +4263,7 @@
         }
       ],
       "terms": null,
-      "script": "39c71a1457c8",
+      "script": "5b691e9bad64",
       "result": {
         "status": "verified",
         "spec": "def7d5c73257",
@@ -4351,7 +4351,7 @@
         }
       ],
       "terms": null,
-      "script": "c26b82967afb",
+      "script": "feb905fd0b32",
       "result": {
         "status": "verified",
         "spec": "0609659be0f8",
@@ -4436,7 +4436,7 @@
         }
       ],
       "terms": null,
-      "script": "b424ea18940d",
+      "script": "4df14e7965a5",
       "result": {
         "status": "verified",
         "spec": "c73f57a041e8",
@@ -4466,7 +4466,7 @@
     {
       "key": "heat",
       "name": "Heat",
-      "status": "failed",
+      "status": "draft",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -4544,11 +4544,11 @@
         }
       ],
       "terms": null,
-      "script": "47ab965c61f8",
+      "script": "7d8cbb0155b4",
       "result": {
         "status": "failed",
         "reason": "start 1: the server ended before it was ready, it opened no ports",
-        "spec": "09fd204d4ba3",
+        "spec": "a387f71c703f",
         "date": "2027-01-01",
         "build": "6929872",
         "files": 168,
@@ -4632,7 +4632,7 @@
         }
       ],
       "terms": null,
-      "script": "cdc0239e9ef5",
+      "script": "e246648fe4a6",
       "result": {
         "status": "verified",
         "spec": "03218e572bf7",
@@ -4738,7 +4738,7 @@
         }
       ],
       "terms": null,
-      "script": "90ebb5608fad",
+      "script": "50ea04db0f98",
       "result": {
         "status": "verified",
         "spec": "366ed1f916a7",
@@ -4814,7 +4814,7 @@
         }
       ],
       "terms": null,
-      "script": "20983b454604",
+      "script": "d3582d63737a",
       "result": {
         "status": "verified",
         "spec": "ec1c70829cc2",
@@ -4904,7 +4904,7 @@
         }
       ],
       "terms": null,
-      "script": "ea8fb9e996f4",
+      "script": "48dfe4744135",
       "result": {
         "status": "verified",
         "spec": "36f6b113fe66",
@@ -5016,7 +5016,7 @@
         }
       ],
       "terms": null,
-      "script": "ce5acecad331",
+      "script": "681103c7be3c",
       "result": {
         "status": "verified",
         "spec": "e3c35b34918a",
@@ -5120,7 +5120,7 @@
         }
       ],
       "terms": null,
-      "script": "82d506a5efc7",
+      "script": "37735934450e",
       "result": {
         "status": "verified",
         "spec": "c4b921ab185b",
@@ -5205,7 +5205,7 @@
         }
       ],
       "terms": null,
-      "script": "c5e8f1061f68",
+      "script": "b5ef68857127",
       "result": null
     },
     {
@@ -5244,7 +5244,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "f5f04d84b268",
+      "script": "2e75ac992187",
       "result": {
         "status": "verified",
         "spec": "55010d842775",
@@ -5312,7 +5312,7 @@
         }
       ],
       "terms": null,
-      "script": "cd82139760b4",
+      "script": "71be97d501bf",
       "result": {
         "status": "verified",
         "spec": "2ad30e38fc97",
@@ -5379,7 +5379,7 @@
         }
       ],
       "terms": null,
-      "script": "2d695602bd4f",
+      "script": "99605d8a6370",
       "result": {
         "status": "verified",
         "spec": "b97e47e50494",
@@ -5466,7 +5466,7 @@
         }
       ],
       "terms": null,
-      "script": "e5f126e810ac",
+      "script": "3edd15b1d725",
       "result": {
         "status": "verified",
         "spec": "b21525f15a95",
@@ -5603,7 +5603,7 @@
         }
       ],
       "terms": null,
-      "script": "ee19d7b1ab15",
+      "script": "a9c945e22094",
       "result": {
         "status": "verified",
         "spec": "d87d5f21aa95",
@@ -5701,7 +5701,7 @@
         }
       ],
       "terms": null,
-      "script": "c7b1d5092d34",
+      "script": "1b395ae97dcf",
       "result": null
     },
     {
@@ -5760,7 +5760,7 @@
         "url": "https://aka.ms/MinecraftEULA",
         "label": "Minecraft EULA"
       },
-      "script": "cf650d08bae4",
+      "script": "8974151b81c4",
       "result": {
         "status": "verified",
         "spec": "21606760f75c",
@@ -5865,7 +5865,7 @@
         }
       ],
       "terms": null,
-      "script": "f9c94d417e63",
+      "script": "65b6b554b291",
       "result": {
         "status": "verified",
         "spec": "904888a6bfd5",
@@ -5953,7 +5953,7 @@
         }
       ],
       "terms": null,
-      "script": "8690e144a978",
+      "script": "e806f395f429",
       "result": {
         "status": "verified",
         "spec": "d4e4658d102b",
@@ -6059,7 +6059,7 @@
         }
       ],
       "terms": null,
-      "script": "c6530ed8c70a",
+      "script": "ff69acda25f5",
       "result": {
         "status": "verified",
         "spec": "dde8b99dae58",
@@ -6121,7 +6121,7 @@
         }
       ],
       "terms": null,
-      "script": "d729a4ce40f2",
+      "script": "76e33991bd10",
       "result": null
     },
     {
@@ -6268,7 +6268,7 @@
         }
       ],
       "terms": null,
-      "script": "18c7e751f091",
+      "script": "f543bfe477d1",
       "result": {
         "status": "failed",
         "reason": "start 1: 8192 MB of memory are not enough, raise size.memory",
@@ -6340,7 +6340,7 @@
         }
       ],
       "terms": null,
-      "script": "d476b5258860",
+      "script": "742e6e671b18",
       "result": {
         "status": "verified",
         "spec": "5c36ccb8c9b1",
@@ -6478,7 +6478,7 @@
         }
       ],
       "terms": null,
-      "script": "c47a3131d483",
+      "script": "9775736c150d",
       "result": {
         "status": "verified",
         "spec": "2cffa7833a56",
@@ -6547,7 +6547,7 @@
         }
       ],
       "terms": null,
-      "script": "e144aaa8ee1b",
+      "script": "254bbe629bc5",
       "result": {
         "status": "verified",
         "spec": "b532feb2f4fd",
@@ -6617,7 +6617,7 @@
         }
       ],
       "terms": null,
-      "script": "3c752e53d3d7",
+      "script": "0ecbd1757045",
       "result": {
         "status": "verified",
         "spec": "c73752598cc8",
@@ -6691,7 +6691,7 @@
         }
       ],
       "terms": null,
-      "script": "108c060f6579",
+      "script": "0385dd11e5a9",
       "result": {
         "status": "verified",
         "spec": "3f9eccfd6846",
@@ -6866,7 +6866,7 @@
         }
       ],
       "terms": null,
-      "script": "20eb1329ae1d",
+      "script": "dcfde5654595",
       "result": {
         "status": "verified",
         "spec": "59ed24a88988",
@@ -6946,7 +6946,7 @@
         }
       ],
       "terms": null,
-      "script": "503958bf8fa8",
+      "script": "711d4d31273f",
       "result": {
         "status": "verified",
         "spec": "81d092853e8d",
@@ -7020,7 +7020,7 @@
         }
       ],
       "terms": null,
-      "script": "ea179d120c44",
+      "script": "90846ddebf27",
       "result": {
         "status": "verified",
         "spec": "cf5bd2b8c6a0",
@@ -7115,7 +7115,7 @@
         }
       ],
       "terms": null,
-      "script": "90467bdfcebd",
+      "script": "5258e6968770",
       "result": {
         "status": "verified",
         "spec": "9a11899b0521",
@@ -7143,14 +7143,14 @@
     {
       "key": "outlaws-of-the-old-west",
       "name": "Outlaws of the Old West",
-      "status": "failed",
+      "status": "draft",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
       "notes": null,
       "store_app": 840800,
       "size": {
-        "memory": 8192,
+        "memory": 12288,
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
@@ -7237,11 +7237,11 @@
         }
       ],
       "terms": null,
-      "script": "44228a04f42a",
+      "script": "d5f7c3c75708",
       "result": {
         "status": "failed",
-        "reason": "start 1: the server ended before it was ready, it opened udp/30012, udp/30011",
-        "spec": "64126b204f43",
+        "reason": "start 1: the server ended before it was ready, it opened udp/30012",
+        "spec": "e4a25a7e1283",
         "date": "2027-01-01",
         "build": "5113531",
         "files": 38,
@@ -7259,7 +7259,7 @@
     {
       "key": "outpost-zero",
       "name": "Outpost Zero",
-      "status": "failed",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -7317,23 +7317,31 @@
         }
       ],
       "terms": null,
-      "script": "4b35c40e9aa1",
+      "script": "35c75ba92c7b",
       "result": {
-        "status": "failed",
-        "reason": "start 1: the server ended before it was ready, it opened udp/30011",
+        "status": "verified",
         "spec": "3ed5ab4a525c",
         "date": "2027-01-01",
         "build": "4464718",
         "files": 20591,
         "bytes": 1529942965,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
-        "query": null
+        "first_start": 214.418230512,
+        "second_start": 69.305974476,
+        "stop": 2.327974719,
+        "memory_mb": 5173,
+        "data_mb": 1642,
+        "ready": "answers queries on 30011",
+        "sockets": [
+          "udp/30011",
+          "tcp/30012",
+          "udp/30012"
+        ],
+        "query": {
+          "name": "Pallet Outpost Zero",
+          "map": "RedPlanet",
+          "players": 0,
+          "max_players": 32
+        }
       }
     },
     {
@@ -7397,7 +7405,7 @@
         }
       ],
       "terms": null,
-      "script": "f10a7b674328",
+      "script": "f8392d3d4784",
       "result": {
         "status": "verified",
         "spec": "13736618726d",
@@ -7492,7 +7500,7 @@
         }
       ],
       "terms": null,
-      "script": "2f760a961ba7",
+      "script": "1e46d117d9fc",
       "result": {
         "status": "verified",
         "spec": "0c0d776353b0",
@@ -7517,11 +7525,11 @@
     {
       "key": "pixark",
       "name": "PixARK",
-      "status": "failed",
-      "runtime": "proton-ge8",
+      "status": "untested",
+      "runtime": "wine",
       "source": "steam",
       "needs": null,
-      "notes": "Loads for about a minute, then exits because it cannot open assets that are in the image. Unsolved.",
+      "notes": null,
       "store_app": 593600,
       "size": {
         "memory": 6144,
@@ -7603,11 +7611,11 @@
         }
       ],
       "terms": null,
-      "script": "7e581c2123f4",
+      "script": "296a559a4cd1",
       "result": {
         "status": "failed",
         "reason": "start 1: the server ended before it was ready, it opened udp/30011",
-        "spec": "acc236e3a0a9",
+        "spec": "874fb5b1e10f",
         "date": "2027-01-01",
         "build": "27776636",
         "files": 68634,
@@ -7719,7 +7727,7 @@
         }
       ],
       "terms": null,
-      "script": "d9d239008f7a",
+      "script": "f29841f12ca5",
       "result": {
         "status": "verified",
         "spec": "0f03900b8a89",
@@ -7841,7 +7849,7 @@
         }
       ],
       "terms": null,
-      "script": "731cd9d5dee7",
+      "script": "3a7ffa0f6f6c",
       "result": null
     },
     {
@@ -7905,7 +7913,7 @@
         }
       ],
       "terms": null,
-      "script": "c4848f1d0ec5",
+      "script": "7eaf587f16c1",
       "result": {
         "status": "verified",
         "spec": "1903f1b3debe",
@@ -7996,7 +8004,7 @@
         }
       ],
       "terms": null,
-      "script": "6f38be1226a6",
+      "script": "197813d32fe9",
       "result": {
         "status": "verified",
         "spec": "051b38a8b957",
@@ -8078,7 +8086,7 @@
         }
       ],
       "terms": null,
-      "script": "43076da50245",
+      "script": "27f5df7f5427",
       "result": {
         "status": "verified",
         "spec": "55e13c953add",
@@ -8156,7 +8164,7 @@
         }
       ],
       "terms": null,
-      "script": "8b46531b541c",
+      "script": "fe242edc6341",
       "result": {
         "status": "verified",
         "spec": "c2e851f77067",
@@ -8277,7 +8285,7 @@
         }
       ],
       "terms": null,
-      "script": "34ad38397c17",
+      "script": "1bbb364881d4",
       "result": {
         "status": "verified",
         "spec": "69ab8cec7fee",
@@ -8392,7 +8400,7 @@
         }
       ],
       "terms": null,
-      "script": "098e1eb2abbf",
+      "script": "0cf03b8b5b42",
       "result": {
         "status": "failed",
         "reason": "start 1: the server ended before it was ready, it opened no ports",
@@ -8414,7 +8422,7 @@
     {
       "key": "romestead",
       "name": "Romestead",
-      "status": "draft",
+      "status": "verified",
       "runtime": "dotnet-8",
       "source": "steam",
       "needs": null,
@@ -8425,7 +8433,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 305379284
       },
       "ports": [
         {
@@ -8476,8 +8484,25 @@
         }
       ],
       "terms": null,
-      "script": "82e05ed35631",
-      "result": null
+      "script": "73a8b81fb742",
+      "result": {
+        "status": "verified",
+        "spec": "387fd4fcd010",
+        "date": "2027-01-01",
+        "build": "25755522",
+        "files": 3038,
+        "bytes": 305379284,
+        "first_start": 103.079378687,
+        "second_start": 13.509585826,
+        "stop": 1.50993687,
+        "memory_mb": 5139,
+        "data_mb": 180,
+        "ready": "the log says so",
+        "sockets": [
+          "udp/30010"
+        ],
+        "query": null
+      }
     },
     {
       "key": "runescape-dragonwilds",
@@ -8544,7 +8569,7 @@
         }
       ],
       "terms": null,
-      "script": "16ae187f0058",
+      "script": "7e65b049b3ed",
       "result": null
     },
     {
@@ -8684,7 +8709,7 @@
         }
       ],
       "terms": null,
-      "script": "4e68d8df52de",
+      "script": "bb340802510b",
       "result": {
         "status": "verified",
         "spec": "7cb1a4448f05",
@@ -8747,7 +8772,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "039879417cfe",
+      "script": "507781c1de6b",
       "result": {
         "status": "verified",
         "spec": "a1fdf8b3199e",
@@ -8818,7 +8843,7 @@
         }
       ],
       "terms": null,
-      "script": "6d8fa7d1d3eb",
+      "script": "3dda3e4d572e",
       "result": {
         "status": "verified",
         "spec": "1fd1376c786a",
@@ -8874,7 +8899,7 @@
         "url": "https://scpslgame.com/eula",
         "label": "SCP: Secret Laboratory EULA"
       },
-      "script": "1e4bde53b88f",
+      "script": "cba29d7d3c24",
       "result": {
         "status": "verified",
         "spec": "b1d31ddb562e",
@@ -8902,7 +8927,7 @@
     {
       "key": "scum",
       "name": "SCUM",
-      "status": "failed",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -8980,29 +9005,32 @@
         }
       ],
       "terms": null,
-      "script": "335fd6982e34",
+      "script": "31c8e71557a0",
       "result": {
-        "status": "failed",
-        "reason": "start 1: not ready after 900 s, it opened udp/30011, udp/30010, tcp/30012",
-        "spec": "a6712ac0493f",
+        "status": "verified",
+        "spec": "8f0a824f96dd",
         "date": "2027-01-01",
         "build": "27055135",
         "files": 316,
         "bytes": 15903467537,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
+        "first_start": 495.101766187,
+        "second_start": 302.413577501,
+        "stop": 4.361467135,
+        "memory_mb": 11165,
+        "data_mb": 1672,
+        "ready": "the log says so",
+        "sockets": [
+          "udp/30011",
+          "udp/30010",
+          "tcp/30012"
+        ],
         "query": null
       }
     },
     {
       "key": "ships-at-sea",
       "name": "Ships At Sea",
-      "status": "failed",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -9080,23 +9108,32 @@
         }
       ],
       "terms": null,
-      "script": "83ebf08de55c",
+      "script": "4e57da300d60",
       "result": {
-        "status": "failed",
-        "reason": "start 1: the server ended before it was ready, it opened udp/30011, udp/11111",
+        "status": "verified",
         "spec": "16198fe55f91",
         "date": "2027-01-01",
         "build": "27395694",
         "files": 30,
         "bytes": 1891002334,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
-        "query": null
+        "first_start": 27.820406774,
+        "second_start": 24.289905477,
+        "stop": 13.037373842,
+        "memory_mb": 1291,
+        "data_mb": 145,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "udp/30011",
+          "udp/11111",
+          "udp/30010",
+          "udp/30012"
+        ],
+        "query": {
+          "name": "90300899745086481",
+          "map": "/Game/ShipsAtSea/NorlandNorway/",
+          "players": 0,
+          "max_players": 16
+        }
       }
     },
     {
@@ -9152,7 +9189,7 @@
         }
       ],
       "terms": null,
-      "script": "618e2dcd85ed",
+      "script": "1022fc28e73a",
       "result": {
         "status": "verified",
         "spec": "b8d797f88193",
@@ -9257,7 +9294,7 @@
         }
       ],
       "terms": null,
-      "script": "b4d0c0623374",
+      "script": "aa27e0976c30",
       "result": {
         "status": "verified",
         "spec": "305b87e6a797",
@@ -9348,7 +9385,7 @@
         }
       ],
       "terms": null,
-      "script": "80e9d6c99340",
+      "script": "b0f8b28689e5",
       "result": {
         "status": "verified",
         "spec": "061296fbed38",
@@ -9439,7 +9476,7 @@
         }
       ],
       "terms": null,
-      "script": "cb9406bdfa30",
+      "script": "d3e0ba09a2f1",
       "result": {
         "status": "verified",
         "spec": "7e0a811d13da",
@@ -9548,7 +9585,7 @@
         }
       ],
       "terms": null,
-      "script": "4dcf1a1476d1",
+      "script": "9b9db46bbc28",
       "result": {
         "status": "verified",
         "spec": "9f2862e21e1b",
@@ -9599,7 +9636,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "02a2186cad82",
+      "script": "ff7f09bba498",
       "result": {
         "status": "failed",
         "reason": "start 1: the server ended before it was ready, it opened no ports",
@@ -9703,7 +9740,7 @@
         }
       ],
       "terms": null,
-      "script": "3374fa4bf544",
+      "script": "2586de32b4a5",
       "result": {
         "status": "verified",
         "spec": "3a249d9953bf",
@@ -9802,7 +9839,7 @@
         }
       ],
       "terms": null,
-      "script": "b24241035ebd",
+      "script": "a008b419a2ce",
       "result": null
     },
     {
@@ -9858,7 +9895,7 @@
         }
       ],
       "terms": null,
-      "script": "d75389624ed0",
+      "script": "c90a6d483564",
       "result": null
     },
     {
@@ -9958,7 +9995,7 @@
         }
       ],
       "terms": null,
-      "script": "085c764d24e7",
+      "script": "0993ef75aa4b",
       "result": {
         "status": "failed",
         "reason": "start 1: not ready after 400 s, it opened udp/30010",
@@ -10074,7 +10111,7 @@
         }
       ],
       "terms": null,
-      "script": "ac7c8f8dd116",
+      "script": "84fdb23671fd",
       "result": {
         "status": "verified",
         "spec": "d6eb9df87d1a",
@@ -10122,7 +10159,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "6b27035bfd93",
+      "script": "60618aa63277",
       "result": {
         "status": "failed",
         "reason": "start 1: not ready after 400 s, it opened no ports",
@@ -10386,7 +10423,7 @@
         }
       ],
       "terms": null,
-      "script": "f284fff5d992",
+      "script": "c80ddc28c62c",
       "result": {
         "status": "verified",
         "spec": "f8076db7b6cc",
@@ -10487,7 +10524,7 @@
         }
       ],
       "terms": null,
-      "script": "ad0bf39f0645",
+      "script": "20bfe8bfd391",
       "result": {
         "status": "verified",
         "spec": "7d131f524133",
@@ -10568,7 +10605,7 @@
         }
       ],
       "terms": null,
-      "script": "acfc4d59d431",
+      "script": "c08b7c660b30",
       "result": {
         "status": "verified",
         "spec": "df4ad719c6ba",
@@ -10683,7 +10720,7 @@
         }
       ],
       "terms": null,
-      "script": "5a7883c24446",
+      "script": "3e73de05e5f4",
       "result": {
         "status": "verified",
         "spec": "be3c27342cc7",
@@ -10711,7 +10748,7 @@
     {
       "key": "team-fortress-2",
       "name": "Team Fortress 2",
-      "status": "stale",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -10722,7 +10759,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 14568379593
+        "download": 14584350865
       },
       "ports": [
         {
@@ -10789,18 +10826,18 @@
         }
       ],
       "terms": null,
-      "script": "b9207004e935",
+      "script": "8330c224c4b7",
       "result": {
         "status": "verified",
-        "spec": "aea9a897d4ee",
-        "date": "2026-12-31",
+        "spec": "6fb1a125709e",
+        "date": "2027-01-01",
         "build": "27630350",
         "files": 1065,
-        "bytes": 14568379593,
-        "first_start": 44.806872578,
-        "second_start": 34.27758151,
-        "stop": 64.160795862,
-        "memory_mb": 557,
+        "bytes": 14584350865,
+        "first_start": 34.527844571,
+        "second_start": 59.311073901,
+        "stop": 60.796913572,
+        "memory_mb": 567,
         "data_mb": 140,
         "ready": "answers queries on 30010",
         "sockets": [
@@ -10906,7 +10943,7 @@
         }
       ],
       "terms": null,
-      "script": "9474f0796061",
+      "script": "eb7a30ac0aae",
       "result": {
         "status": "verified",
         "spec": "3eee8832f999",
@@ -10980,7 +11017,7 @@
         }
       ],
       "terms": null,
-      "script": "7103574875bc",
+      "script": "d57589b59e41",
       "result": {
         "status": "verified",
         "spec": "ba089c7c52f2",
@@ -11053,7 +11090,7 @@
         }
       ],
       "terms": null,
-      "script": "c0e136660e21",
+      "script": "4780599b1619",
       "result": {
         "status": "verified",
         "spec": "6f656fcb000d",
@@ -11150,7 +11187,7 @@
         }
       ],
       "terms": null,
-      "script": "4d9e556844cb",
+      "script": "84bdc02e22e1",
       "result": {
         "status": "verified",
         "spec": "f54bd823d920",
@@ -11307,7 +11344,7 @@
         }
       ],
       "terms": null,
-      "script": "7124d3673617",
+      "script": "ab9c38a7d265",
       "result": {
         "status": "verified",
         "spec": "ec3b63baff91",
@@ -11422,7 +11459,7 @@
         }
       ],
       "terms": null,
-      "script": "9431a30a8649",
+      "script": "e3c4a28f1901",
       "result": {
         "status": "verified",
         "spec": "6a79186d76fa",
@@ -11542,7 +11579,7 @@
         }
       ],
       "terms": null,
-      "script": "7d2675833951",
+      "script": "1788592006e8",
       "result": {
         "status": "verified",
         "spec": "828dc94c3d18",
@@ -11603,7 +11640,7 @@
         }
       ],
       "terms": null,
-      "script": "5e4a6efaca35",
+      "script": "4abef44b1b47",
       "result": {
         "status": "verified",
         "spec": "c881af85af1d",
@@ -11676,7 +11713,7 @@
         }
       ],
       "terms": null,
-      "script": "47941c8f09d8",
+      "script": "78e2814bf772",
       "result": {
         "status": "verified",
         "spec": "ddeed6a6d18d",
@@ -11824,7 +11861,7 @@
         }
       ],
       "terms": null,
-      "script": "cf82f37c4eb5",
+      "script": "2527c6ab9fa7",
       "result": {
         "status": "verified",
         "spec": "e2399d3ea584",
@@ -11918,7 +11955,7 @@
         }
       ],
       "terms": null,
-      "script": "18cfa2cb3997",
+      "script": "5a5fffef11b6",
       "result": {
         "status": "verified",
         "spec": "ddb3e97795fa",
@@ -11993,7 +12030,7 @@
         }
       ],
       "terms": null,
-      "script": "80a7c5b0633c",
+      "script": "c95bbb08d7ea",
       "result": {
         "status": "verified",
         "spec": "2f8554d71c04",
@@ -12087,7 +12124,7 @@
         }
       ],
       "terms": null,
-      "script": "56b32edc04f1",
+      "script": "e5f07d51b1bc",
       "result": {
         "status": "verified",
         "spec": "90091a59dfc3",
@@ -12149,7 +12186,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "e4f70ef27440",
+      "script": "1f2486e75b29",
       "result": {
         "status": "verified",
         "spec": "6b3d1fd2ede0",
@@ -12229,7 +12266,7 @@
         }
       ],
       "terms": null,
-      "script": "b81258857fb2",
+      "script": "5db6a5446ca9",
       "result": {
         "status": "verified",
         "spec": "1999223e0c2c",
@@ -12286,7 +12323,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "3fa3ea86580d",
+      "script": "58a369c2ec0c",
       "result": {
         "status": "verified",
         "spec": "59be645e1676",
@@ -12421,7 +12458,7 @@
         }
       ],
       "terms": null,
-      "script": "3d3a03431216",
+      "script": "7fc87d2fdeb0",
       "result": {
         "status": "verified",
         "spec": "4a5882d86b4e",
@@ -12475,7 +12512,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "c79de05e0e41",
+      "script": "7e664ec770bf",
       "result": null
     },
     {
@@ -12547,7 +12584,7 @@
         }
       ],
       "terms": null,
-      "script": "d63180ab913e",
+      "script": "60ba0f05bcc2",
       "result": {
         "status": "verified",
         "spec": "7a69f7c59a9f",
@@ -12622,7 +12659,7 @@
         }
       ],
       "terms": null,
-      "script": "694fee7bbae1",
+      "script": "13f50fa4cdab",
       "result": {
         "status": "verified",
         "spec": "41d285a0c64e",
@@ -12763,7 +12800,7 @@
         }
       ],
       "terms": null,
-      "script": "2f37bf35f209",
+      "script": "1a2910a38b4d",
       "result": {
         "status": "verified",
         "spec": "361e57029cad",
@@ -12942,7 +12979,7 @@
         }
       ],
       "terms": null,
-      "script": "27e91b68670c",
+      "script": "b8c19d7c0172",
       "result": {
         "status": "verified",
         "spec": "04fdeee72f35",

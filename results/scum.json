@@ -1,17 +1,20 @@
 {
-  "status": "failed",
-  "reason": "start 1: not ready after 900 s, it opened udp/30011, udp/30010, tcp/30012",
-  "spec": "a6712ac0493f",
+  "status": "verified",
+  "spec": "8f0a824f96dd",
   "date": "2027-01-01",
   "build": "27055135",
   "files": 316,
   "bytes": 15903467537,
-  "first_start": null,
-  "second_start": null,
-  "stop": null,
-  "memory_mb": null,
-  "data_mb": null,
-  "ready": null,
-  "sockets": [],
+  "first_start": 495.101766187,
+  "second_start": 302.413577501,
+  "stop": 4.361467135,
+  "memory_mb": 11165,
+  "data_mb": 1672,
+  "ready": "the log says so",
+  "sockets": [
+    "udp/30011",
+    "udp/30010",
+    "tcp/30012"
+  ],
   "query": null
 }

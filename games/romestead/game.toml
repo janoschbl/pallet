@@ -39,7 +39,8 @@ create = '''
   "SleepThresholdMs": 10
 }
 '''
-set = { AutoStartWorldName = "${world_name}", Password = "${server_password}", Port = "${port.game}", MaxPlayers = "${max_players}" }
+# The game ships this file with world creation switched off.
+set = { AutoCreateAndLoadWorld = true, AutoStartWorldName = "${world_name}", Password = "${server_password}", Port = "${port.game}", MaxPlayers = "${max_players}" }
 
 [ready]
 log = "Server ready"

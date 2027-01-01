@@ -132,8 +132,9 @@ edit() {
 wine_setup() {
   WINDOWS=wineserver
   mkdir -p .steamcmd/xdg-runtime .windows-prefix; chmod 0700 .steamcmd/xdg-runtime
-  export XDG_RUNTIME_DIR="$ROOT/.steamcmd/xdg-runtime" WINEPREFIX="$ROOT/.windows-prefix" WINEARCH=win64 WINEDEBUG=-all
-  export WINEDLLOVERRIDES='mscoree=d;mshtml=d'
+  export XDG_RUNTIME_DIR="$ROOT/.steamcmd/xdg-runtime" WINEPREFIX="$ROOT/.windows-prefix" WINEARCH=win64 WINEDEBUG="${WINEDEBUG:--all}"
+  # A game's own overrides come last, where Wine lets them win.
+  export WINEDLLOVERRIDES="mscoree=d;mshtml=d${WINEDLLOVERRIDES:+;$WINEDLLOVERRIDES}"
   unset DISPLAY XAUTHORITY LD_PRELOAD
   local version mark=.windows-prefix/.steamcmd-windows-runtime
   version="$(wine --version 2>/dev/null | head -n 1)"
@@ -152,7 +153,7 @@ wine_setup() {
 proton_setup() {
   local bin; bin="$(command -v proton)" || die 'Proton is missing from this runtime'
   mkdir -p .steam/steam ".proton-prefix/$1" .steamcmd/xdg-runtime; chmod 0700 .steamcmd/xdg-runtime
-  export XDG_RUNTIME_DIR="$ROOT/.steamcmd/xdg-runtime" WINEDEBUG=-all
+  export XDG_RUNTIME_DIR="$ROOT/.steamcmd/xdg-runtime" WINEDEBUG="${WINEDEBUG:--all}"
   export STEAM_COMPAT_CLIENT_INSTALL_PATH="$ROOT/.steam/steam" STEAM_COMPAT_DATA_PATH="$ROOT/.proton-prefix/$1"
   export SteamAppId="$1" SteamGameId="$1"
   unset DISPLAY XAUTHORITY LD_PRELOAD

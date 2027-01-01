@@ -7,7 +7,7 @@ source = { steam = 630230, windows = true }
 ports = { game = "udp", raw = { proto = "udp", offset = 1 }, query = "udp", rcon = "tcp" }
 
 [options]
-server_name = { default = "Pallet Dark and Light", max = 64 }
+server_name = { default = "PalletDarkAndLight", max = 64 }
 server_password = { secret = true }
 max_players = { default = 50, min = 1, max = 100 }
 
@@ -17,8 +17,9 @@ dir = "DNL/Binaries/Win64"
 display = true
 env = { SteamAppId = "529180" }
 
+# It does not answer Steam queries. RCON opens once the world is loaded.
 [ready]
-query = "query"
+port = "rcon"
 timeout = 900
 
 [stop]

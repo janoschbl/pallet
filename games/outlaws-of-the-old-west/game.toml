@@ -15,7 +15,8 @@ mode = { default = "PVP", choices = ["PVP", "PVE", "RP"] }
 [launch]
 run = ["./OutlawsServer.exe", "/Game/Maps/MainMap/MainMap", "-log", "-port=${port.game}", "-queryport=${port.query}", "-servername=${server_name}", "-PlayerCount=${max_players}", "-Type=${mode}", "-ServerPassword=${server_password}", "-AdminPassword=${secret.admin}"]
 display = true
-env = { SteamAppId = "840800" }
+# Steam asks for a proxy over DHCP, a function Wine does not have.
+env = { SteamAppId = "840800", WINEDLLOVERRIDES = "dhcpcsvc=d" }
 
 [ready]
 query = "query"
@@ -25,4 +26,4 @@ timeout = 900
 signal = "INT"
 
 [size]
-memory = 8192
+memory = 12288

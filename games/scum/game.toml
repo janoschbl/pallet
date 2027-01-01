@@ -15,6 +15,7 @@ max_players = { default = 64, min = 1, max = 128 }
 [launch]
 run = ["./SCUM/Binaries/Win64/SCUMServer.exe", "SCUM", "-Port=${port.game}", "-QueryPort=${port.query}", "-MaxPlayers=${max_players}", "-nobattleye", "-log"]
 display = true
+log = "SCUM/Saved/Logs/SCUM.log"
 env = { SteamAppId = "513710" }
 
 [[file]]
@@ -23,7 +24,7 @@ section = "General"
 set = { "scum.ServerName" = "${server_name}", "scum.ServerPassword" = "${server_password}", "scum.MaxPlayers" = "${max_players}" }
 
 [ready]
-query = "query"
+log = "Global Stats:"
 timeout = 900
 
 [stop]

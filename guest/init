@@ -131,6 +131,10 @@ if [ -n "$compat" ] && [ -n "$SERVER_PORT" ]; then
     done ) &
 fi
 
+# The kernel default of 4096 open files is too low for servers that keep every
+# asset open (PixARK, Outpost Zero). Wine raises itself to the hard limit.
+ulimit -Hn 524288; ulimit -Sn 65536
+
 log "launching ${STEAM_GAME_KEY}"
 PATH="$RUNTIME_PATH" HOME=/home/container USER=container \
   /bin/pallet-exec /newroot /home/container 1000 1000 /bin/bash .steamcmd/runtime-dispatcher-v2.sh <&3

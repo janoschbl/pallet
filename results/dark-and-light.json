@@ -1,7 +1,7 @@
 {
   "status": "failed",
-  "reason": "start 1: the server ended before it was ready, it opened no ports",
-  "spec": "226e73e0cc54",
+  "reason": "start 1: not ready after 900 s, it opened udp/30010, tcp/30013, udp/14001",
+  "spec": "4118f86dbc7d",
   "date": "2027-01-01",
   "build": "4376452",
   "files": 40227,
