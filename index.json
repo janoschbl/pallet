@@ -5806,7 +5806,7 @@
     {
       "key": "military-conflict-vietnam",
       "name": "Military Conflict: Vietnam",
-      "status": "draft",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -5897,21 +5897,29 @@
       "terms": null,
       "script": "9227a7a4c5bb",
       "result": {
-        "status": "failed",
-        "reason": "start 1: not ready after 400 s, it opened udp/27005, udp/27020, udp/30010",
-        "spec": "cf9241bc027e",
+        "status": "verified",
+        "spec": "185155b5c431",
         "date": "2027-01-02",
         "build": "27789646",
         "files": 1673,
         "bytes": 26096333210,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
-        "query": null
+        "first_start": 22.766334246,
+        "second_start": 20.764059324,
+        "stop": 3.412432733,
+        "memory_mb": 455,
+        "data_mb": 140,
+        "ready": "answers queries on 30010",
+        "sockets": [
+          "udp/27005",
+          "udp/27020",
+          "udp/30010"
+        ],
+        "query": {
+          "name": "Pallet Military Conflict: Vietnam",
+          "map": "mcv_siege",
+          "players": 12,
+          "max_players": 24
+        }
       }
     },
     {
@@ -9850,7 +9858,7 @@
         "cpus": 4,
         "disk": 20,
         "snapshot": false,
-        "download": 8977718810
+        "download": 9078313954
       },
       "ports": [
         {
@@ -9928,15 +9936,15 @@
         }
       ],
       "terms": null,
-      "script": "bc7f0ef3a8b1",
+      "script": "5212c3454181",
       "result": {
         "status": "failed",
         "reason": "start 1: the server ended before it was ready, it opened no ports",
-        "spec": "e23e910c9415",
-        "date": "2026-12-31",
+        "spec": "2a6074e2dadd",
+        "date": "2027-01-02",
         "build": "26815074",
-        "files": 31219,
-        "bytes": 8977718810,
+        "files": 31220,
+        "bytes": 9078313954,
         "first_start": null,
         "second_start": null,
         "stop": null,

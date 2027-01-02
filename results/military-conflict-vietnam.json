@@ -1,17 +1,25 @@
 {
-  "status": "failed",
-  "reason": "start 1: not ready after 400 s, it opened udp/27005, udp/27020, udp/30010",
-  "spec": "cf9241bc027e",
+  "status": "verified",
+  "spec": "185155b5c431",
   "date": "2027-01-02",
   "build": "27789646",
   "files": 1673,
   "bytes": 26096333210,
-  "first_start": null,
-  "second_start": null,
-  "stop": null,
-  "memory_mb": null,
-  "data_mb": null,
-  "ready": null,
-  "sockets": [],
-  "query": null
+  "first_start": 22.766334246,
+  "second_start": 20.764059324,
+  "stop": 3.412432733,
+  "memory_mb": 455,
+  "data_mb": 140,
+  "ready": "answers queries on 30010",
+  "sockets": [
+    "udp/27005",
+    "udp/27020",
+    "udp/30010"
+  ],
+  "query": {
+    "name": "Pallet Military Conflict: Vietnam",
+    "map": "mcv_siege",
+    "players": 12,
+    "max_players": 24
+  }
 }

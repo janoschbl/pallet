@@ -26,7 +26,12 @@ display = true
 env = { SteamAppId = "244850", WINEDLLOVERRIDES = "mscoree=n,b" }
 
 [[prepare]]
-run = ["bash", "-c", "wine msiexec /i wine-mono.msi /qn && wineserver -w && echo done > .windows-prefix/wine-mono"]
+run = ["bash", "-c", '''
+cd "${root}"
+xvfb-run -a wine msiexec /i wine-mono.msi /qn
+wineserver -w
+[ -d .windows-prefix/drive_c/windows/mono ] && echo done > .windows-prefix/wine-mono
+''']
 creates = ".windows-prefix/wine-mono"
 
 [[file]]
