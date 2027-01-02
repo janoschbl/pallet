@@ -10,17 +10,20 @@ windows = true
 
 [ports]
 game = "udp"
+console = "tcp"
 
 [options]
-public_ip = { default = "", max = 64 }
-owner_name = { default = "", max = 64 }
+public_ip = { default = "127.0.0.1", max = 64, label = "Address players connect to" }
+owner_name = { default = "Pallet", max = 64, label = "Steam name of the owner. The server stops without one" }
 owner_guid = { default = "", max = 64 }
 server_pwd = { secret = true }
 server_name = { default = "Pallet ASTRONEER", max = 60 }
 
 [launch]
-run = ["./Astro/Binaries/Win64/AstroServer-Win64-Shipping.exe"]
+run = ["./Astro/Binaries/Win64/AstroServer-Win64-Shipping.exe", "-log", "-forcelogflush"]
 display = true
+log = "Astro/Saved/Logs/Astro.log"
+env = { SteamAppId = "361420" }
 
 [[file]]
 path = "Astro/Saved/Config/WindowsServer/Engine.ini"
@@ -35,7 +38,7 @@ set = { "net.AllowEncryption" = "false" }
 [[file]]
 path = "Astro/Saved/Config/WindowsServer/AstroServerSettings.ini"
 section = "/Script/Astro.AstroServerSettings"
-set = { PublicIP = "${public_ip}", OwnerName = "${owner_name}", OwnerGuid = "${owner_guid}", PlayerProperties = '(PlayerFirstJoinName="${owner_name}",PlayerCategory=Admin,PlayerGuid="${owner_guid}",PlayerRecentJoinName="")', ServerPassword = "${server_pwd}", ServerName = "${server_name}" }
+set = { ConsolePort = "${port.console}", ConsolePassword = "${secret.admin}", PublicIP = "${public_ip}", OwnerName = "${owner_name}", OwnerGuid = "${owner_guid}", ServerPassword = "${server_pwd}", ServerName = "${server_name}" }
 
 [ready]
 timeout = 400

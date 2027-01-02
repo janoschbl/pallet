@@ -3,24 +3,68 @@ name = "Space Engineers"
 store_app = 244850
 runtime = "wine"
 draft = true
-notes = "config/SpaceEngineers-Dedicated.cfg is XML and has to be edited by hand. config/Saves/World/Sandbox.sbc is XML and has to be edited by hand. config/Saves/World/Sandbox_config.sbc is XML and has to be edited by hand. The egg does not pass the game port to the server, check [ports]."
+source = { steam = 298740, windows = true }
+ports = { game = "udp", steam = { proto = "udp", fixed = 8766 } }
 
-[source]
-steam = 298740
-windows = true
+# The server is a .NET program. Wine Mono is enough for it.
+[[extra]]
+url = "https://dl.winehq.org/wine/wine-mono/9.1.0/wine-mono-9.1.0-x86.msi"
+sha256 = "8a0a1e6837b494df49927e5d759b1c6908e89b8a2f8e3ad025e1c2881882476e"
+archive = "file"
+into = "wine-mono.msi"
 
-[ports]
-game = "udp"
+[options]
+server_name = { default = "Pallet-Space-Engineers", max = 64, word = true }
+world_name = { default = "Pallet", max = 32, word = true }
+max_players = { default = 8, min = 1, max = 64 }
+start = { default = "Star System", choices = ["Star System", "Alien Planet", "Mars", "Moon", "Earth Planet", "Empty World"] }
 
 [launch]
-run = ["./DedicatedServer64/SpaceEngineersDedicated.exe", "-path", 'Z:\home\container\config', "-console", "-ignorelastsession"]
+run = ["./SpaceEngineersDedicated.exe", "-noconsole", "-path", 'Z:\home\container\config']
+dir = "DedicatedServer64"
 display = true
+env = { SteamAppId = "244850", WINEDLLOVERRIDES = "mscoree=n,b" }
+
+[[prepare]]
+run = ["bash", "-c", "wine msiexec /i wine-mono.msi /qn && wineserver -w && echo done > .windows-prefix/wine-mono"]
+creates = ".windows-prefix/wine-mono"
+
+[[file]]
+path = "config/SpaceEngineers-Dedicated.cfg"
+write = '''
+<?xml version="1.0"?>
+<MyConfigDedicated xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SessionSettings>
+    <GameMode>Survival</GameMode>
+    <OnlineMode>PUBLIC</OnlineMode>
+    <MaxPlayers>${max_players}</MaxPlayers>
+    <AutoSaveInMinutes>5</AutoSaveInMinutes>
+    <EnableSaving>true</EnableSaving>
+    <ExperimentalMode>false</ExperimentalMode>
+  </SessionSettings>
+  <LoadWorld />
+  <IP>0.0.0.0</IP>
+  <SteamPort>${port.steam}</SteamPort>
+  <ServerPort>${port.game}</ServerPort>
+  <GroupID>0</GroupID>
+  <ServerName>${server_name}</ServerName>
+  <WorldName>${world_name}</WorldName>
+  <PauseGameWhenEmpty>false</PauseGameWhenEmpty>
+  <AutoRestartEnabled>false</AutoRestartEnabled>
+  <AutoUpdateEnabled>false</AutoUpdateEnabled>
+  <IgnoreLastSession>false</IgnoreLastSession>
+  <PremadeCheckpointPath>../Content/CustomWorlds/${start}</PremadeCheckpointPath>
+  <RemoteApiEnabled>false</RemoteApiEnabled>
+  <NetworkType>steam</NetworkType>
+</MyConfigDedicated>
+'''
 
 [ready]
-timeout = 400
+timeout = 900
 
 [stop]
 signal = "INT"
 
 [size]
-memory = 4096
+memory = 8192
+cpus = 4

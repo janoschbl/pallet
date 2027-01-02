@@ -988,7 +988,7 @@
     {
       "key": "astroneer",
       "name": "ASTRONEER",
-      "status": "failed",
+      "status": "draft",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -999,13 +999,21 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 2921328546
+        "download": 2937299818
       },
       "ports": [
         {
           "name": "game",
           "env": "SERVER_PORT",
           "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        },
+        {
+          "name": "console",
+          "env": "CONSOLE_PORT",
+          "proto": "tcp",
           "fixed": null,
           "offset": null,
           "private": false
@@ -1016,25 +1024,25 @@
           "name": "public_ip",
           "env": "PUBLIC_IP",
           "type": "text",
-          "default": "",
+          "default": "127.0.0.1",
           "min": null,
           "max": 64,
           "choices": [],
           "required": false,
           "secret": false,
-          "label": null
+          "label": "Address players connect to"
         },
         {
           "name": "owner_name",
           "env": "OWNER_NAME",
           "type": "text",
-          "default": "",
+          "default": "Pallet",
           "min": null,
           "max": 64,
           "choices": [],
           "required": false,
           "secret": false,
-          "label": null
+          "label": "Steam name of the owner. The server stops without one"
         },
         {
           "name": "owner_guid",
@@ -1074,15 +1082,15 @@
         }
       ],
       "terms": null,
-      "script": "0c5de5df2474",
+      "script": "57f7b99826c7",
       "result": {
         "status": "failed",
         "reason": "start 1: the server was ready but ended within the next seconds",
-        "spec": "b40535bb3abb",
-        "date": "2026-12-31",
+        "spec": "3baefee4daa2",
+        "date": "2027-01-02",
         "build": "26592664",
         "files": 236,
-        "bytes": 2921328546,
+        "bytes": 2937299818,
         "first_start": null,
         "second_start": null,
         "stop": null,
@@ -3159,11 +3167,11 @@
       "notes": null,
       "store_app": 2184150,
       "size": {
-        "memory": 12288,
+        "memory": 16384,
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 6820743691
+        "download": 6836714963
       },
       "ports": [
         {
@@ -3201,12 +3209,12 @@
       "script": "40c7c9238655",
       "result": {
         "status": "failed",
-        "reason": "start 1: the server ended before it was ready, it opened udp/11111",
-        "spec": "088c8b77c445",
-        "date": "2026-12-31",
+        "reason": "start 1: 12288 MB of memory are not enough, raise size.memory",
+        "spec": "3f5efba54084",
+        "date": "2027-01-02",
         "build": "13806553",
         "files": 212,
-        "bytes": 6820743691,
+        "bytes": 6836714963,
         "first_start": null,
         "second_start": null,
         "stop": null,
@@ -4548,7 +4556,7 @@
     {
       "key": "heat",
       "name": "Heat",
-      "status": "stale",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -4637,16 +4645,16 @@
       "script": "f43558085430",
       "result": {
         "status": "verified",
-        "spec": "8bf3d09bd352",
+        "spec": "502748087f30",
         "date": "2027-01-02",
         "build": "6929872",
         "files": 168,
         "bytes": 11375224840,
-        "first_start": 112.581686619,
-        "second_start": 60.794695251,
-        "stop": 2.917362328,
-        "memory_mb": 3373,
-        "data_mb": 1648,
+        "first_start": 126.840178381,
+        "second_start": 60.294448674,
+        "stop": 2.817838329,
+        "memory_mb": 5041,
+        "data_mb": 1652,
         "ready": "port 30010 is open",
         "sockets": [
           "tcp/11000",
@@ -4654,7 +4662,12 @@
           "tcp/17450",
           "udp/27015"
         ],
-        "query": null
+        "query": {
+          "name": "My Heat Server",
+          "map": "",
+          "players": 0,
+          "max_players": 0
+        }
       }
     },
     {
@@ -5245,7 +5258,7 @@
     {
       "key": "killing-floor-2",
       "name": "Killing Floor 2",
-      "status": "untested",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -5256,7 +5269,7 @@
         "cpus": 2,
         "disk": 40,
         "snapshot": true,
-        "download": null
+        "download": 32200394389
       },
       "ports": [
         {
@@ -5300,7 +5313,30 @@
       ],
       "terms": null,
       "script": "b5ef68857127",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "bea9304fcf7c",
+        "date": "2027-01-02",
+        "build": "14007421",
+        "files": 5808,
+        "bytes": 32200394389,
+        "first_start": 16.512363576,
+        "second_start": 14.010969904,
+        "stop": 0.908065838,
+        "memory_mb": 501,
+        "data_mb": 274,
+        "ready": "answers queries on 27015",
+        "sockets": [
+          "udp/27015",
+          "udp/7777"
+        ],
+        "query": {
+          "name": "Killing Floor 2 Server",
+          "map": "KF-BIOTICSLAB",
+          "players": 0,
+          "max_players": 6
+        }
+      }
     },
     {
       "key": "leap",
@@ -5732,7 +5768,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 26096333210
       },
       "ports": [
         {
@@ -5760,11 +5796,26 @@
         {
           "name": "start_map",
           "env": "START_MAP",
-          "type": "text",
-          "default": "mcv_bunkerhill",
+          "type": "choice",
+          "default": "mcv_siege",
           "min": null,
-          "max": 64,
-          "choices": [],
+          "max": null,
+          "choices": [
+            "mcv_siege",
+            "mcv_bridge",
+            "mcv_camp",
+            "mcv_depot",
+            "mcv_embassy",
+            "mcv_mansion",
+            "mcv_outpost",
+            "mcv_post",
+            "mcv_ruins",
+            "mcv_saigon",
+            "mcv_slums",
+            "mcv_tower",
+            "mcv_training",
+            "mcv_usns_card"
+          ],
           "required": false,
           "secret": false,
           "label": null
@@ -5795,8 +5846,24 @@
         }
       ],
       "terms": null,
-      "script": "1b395ae97dcf",
-      "result": null
+      "script": "9227a7a4c5bb",
+      "result": {
+        "status": "failed",
+        "reason": "start 1: not ready after 400 s, it opened udp/27005, udp/27020, udp/30010",
+        "spec": "cf9241bc027e",
+        "date": "2027-01-02",
+        "build": "27789646",
+        "files": 1673,
+        "bytes": 26096333210,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "minecraft-java",
@@ -9716,15 +9783,15 @@
     {
       "key": "space-engineers",
       "name": "Space Engineers",
-      "status": "failed",
+      "status": "draft",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
-      "notes": "config/SpaceEngineers-Dedicated.cfg is XML and has to be edited by hand. config/Saves/World/Sandbox.sbc is XML and has to be edited by hand. config/Saves/World/Sandbox_config.sbc is XML and has to be edited by hand. The egg does not pass the game port to the server, check [ports].",
+      "notes": null,
       "store_app": 244850,
       "size": {
-        "memory": 4096,
-        "cpus": 2,
+        "memory": 8192,
+        "cpus": 4,
         "disk": 20,
         "snapshot": false,
         "download": 8977718810
@@ -9737,11 +9804,75 @@
           "fixed": null,
           "offset": null,
           "private": false
+        },
+        {
+          "name": "steam",
+          "env": "STEAM_PORT",
+          "proto": "udp",
+          "fixed": 8766,
+          "offset": null,
+          "private": false
         }
       ],
-      "options": [],
+      "options": [
+        {
+          "name": "server_name",
+          "env": "SERVER_NAME",
+          "type": "text",
+          "default": "Pallet-Space-Engineers",
+          "min": null,
+          "max": 64,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "world_name",
+          "env": "WORLD_NAME",
+          "type": "text",
+          "default": "Pallet",
+          "min": null,
+          "max": 32,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "max_players",
+          "env": "MAX_PLAYERS",
+          "type": "number",
+          "default": 8,
+          "min": 1,
+          "max": 64,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "start",
+          "env": "START",
+          "type": "choice",
+          "default": "Star System",
+          "min": null,
+          "max": null,
+          "choices": [
+            "Star System",
+            "Alien Planet",
+            "Mars",
+            "Moon",
+            "Earth Planet",
+            "Empty World"
+          ],
+          "required": false,
+          "secret": false,
+          "label": null
+        }
+      ],
       "terms": null,
-      "script": "ff7f09bba498",
+      "script": "bc7f0ef3a8b1",
       "result": {
         "status": "failed",
         "reason": "start 1: the server ended before it was ready, it opened no ports",
@@ -9881,7 +10012,7 @@
         "cpus": 4,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 35003047737
       },
       "ports": [
         {
@@ -9915,6 +10046,14 @@
           "fixed": null,
           "offset": null,
           "private": false
+        },
+        {
+          "name": "beacon",
+          "env": "BEACON_PORT",
+          "proto": "udp",
+          "fixed": 15000,
+          "offset": null,
+          "private": false
         }
       ],
       "options": [
@@ -9944,8 +10083,24 @@
         }
       ],
       "terms": null,
-      "script": "a008b419a2ce",
-      "result": null
+      "script": "9cf95fb1216d",
+      "result": {
+        "status": "failed",
+        "reason": "start 1: not ready after 400 s, it opened udp/30012",
+        "spec": "117697313b38",
+        "date": "2027-01-02",
+        "build": "21989442",
+        "files": 117,
+        "bytes": 35003047737,
+        "first_start": null,
+        "second_start": null,
+        "stop": null,
+        "memory_mb": null,
+        "data_mb": null,
+        "ready": null,
+        "sockets": [],
+        "query": null
+      }
     },
     {
       "key": "starbound",

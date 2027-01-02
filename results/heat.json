@@ -1,15 +1,15 @@
 {
   "status": "verified",
-  "spec": "8bf3d09bd352",
+  "spec": "502748087f30",
   "date": "2027-01-02",
   "build": "6929872",
   "files": 168,
   "bytes": 11375224840,
-  "first_start": 112.581686619,
-  "second_start": 60.794695251,
-  "stop": 2.917362328,
-  "memory_mb": 3373,
-  "data_mb": 1648,
+  "first_start": 126.840178381,
+  "second_start": 60.294448674,
+  "stop": 2.8178383289999998,
+  "memory_mb": 5041,
+  "data_mb": 1652,
   "ready": "port 30010 is open",
   "sockets": [
     "tcp/11000",
@@ -17,5 +17,10 @@
     "tcp/17450",
     "udp/27015"
   ],
-  "query": null
+  "query": {
+    "name": "My Heat Server",
+    "map": "",
+    "players": 0,
+    "max_players": 0
+  }
 }
