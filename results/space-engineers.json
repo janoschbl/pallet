@@ -1,7 +1,7 @@
 {
   "status": "failed",
   "reason": "start 1: the server ended before it was ready, it opened no ports",
-  "spec": "2a6074e2dadd",
+  "spec": "3ea9d7ac12bb",
   "date": "2027-01-02",
   "build": "26815074",
   "files": 31220,

@@ -1027,7 +1027,7 @@
     {
       "key": "astroneer",
       "name": "ASTRONEER",
-      "status": "draft",
+      "status": "failed",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -1125,7 +1125,7 @@
       "result": {
         "status": "failed",
         "reason": "start 1: the server was ready but ended within the next seconds",
-        "spec": "3baefee4daa2",
+        "spec": "fdd258a8ec6a",
         "date": "2027-01-02",
         "build": "26592664",
         "files": 236,
@@ -1475,7 +1475,7 @@
     {
       "key": "black-mesa-source",
       "name": "Black Mesa",
-      "status": "untested",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -1486,7 +1486,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 34584638365
       },
       "ports": [
         {
@@ -1538,7 +1538,31 @@
       ],
       "terms": null,
       "script": "99e01de6e9be",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "0f55c7d1f075",
+        "date": "2027-01-02",
+        "build": "26690627",
+        "files": 956,
+        "bytes": 34584638365,
+        "first_start": 19.766339175,
+        "second_start": 18.513831155,
+        "stop": 1.511036839,
+        "memory_mb": 355,
+        "data_mb": 140,
+        "ready": "answers queries on 30010",
+        "sockets": [
+          "tcp/30010",
+          "udp/27005",
+          "udp/30010"
+        ],
+        "query": {
+          "name": "Pallet Black Mesa",
+          "map": "dm_gasworks",
+          "players": 0,
+          "max_players": 16
+        }
+      }
     },
     {
       "key": "brickadia",
@@ -9936,11 +9960,11 @@
         }
       ],
       "terms": null,
-      "script": "5212c3454181",
+      "script": "15a04692ef18",
       "result": {
         "status": "failed",
         "reason": "start 1: the server ended before it was ready, it opened no ports",
-        "spec": "2a6074e2dadd",
+        "spec": "3ea9d7ac12bb",
         "date": "2027-01-02",
         "build": "26815074",
         "files": 31220,

@@ -1,0 +1,25 @@
+{
+  "status": "verified",
+  "spec": "0f55c7d1f075",
+  "date": "2027-01-02",
+  "build": "26690627",
+  "files": 956,
+  "bytes": 34584638365,
+  "first_start": 19.766339175,
+  "second_start": 18.513831155,
+  "stop": 1.511036839,
+  "memory_mb": 355,
+  "data_mb": 140,
+  "ready": "answers queries on 30010",
+  "sockets": [
+    "tcp/30010",
+    "udp/27005",
+    "udp/30010"
+  ],
+  "query": {
+    "name": "Pallet Black Mesa",
+    "map": "dm_gasworks",
+    "players": 0,
+    "max_players": 16
+  }
+}
