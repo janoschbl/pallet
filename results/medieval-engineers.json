@@ -1,0 +1,23 @@
+{
+  "status": "verified",
+  "spec": "90b41fb8a30f",
+  "date": "2027-01-02",
+  "build": "24216340",
+  "files": 9267,
+  "bytes": 2333301992,
+  "first_start": 151.860705271,
+  "second_start": 45.038772278,
+  "stop": 8.353346462,
+  "memory_mb": 2114,
+  "data_mb": 2049,
+  "ready": "the log says so",
+  "sockets": [
+    "udp/30010"
+  ],
+  "query": {
+    "name": "Pallet-Medieval-Engineers",
+    "map": "Pallet",
+    "players": 0,
+    "max_players": 8
+  }
+}

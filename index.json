@@ -5700,6 +5700,121 @@
       }
     },
     {
+      "key": "medieval-engineers",
+      "name": "Medieval Engineers",
+      "status": "verified",
+      "runtime": "wine",
+      "source": "steam",
+      "needs": null,
+      "notes": null,
+      "store_app": 333950,
+      "size": {
+        "memory": 8192,
+        "cpus": 4,
+        "disk": 20,
+        "snapshot": false,
+        "download": 2333301992
+      },
+      "ports": [
+        {
+          "name": "game",
+          "env": "SERVER_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        },
+        {
+          "name": "steam",
+          "env": "STEAM_PORT",
+          "proto": "udp",
+          "fixed": 8766,
+          "offset": null,
+          "private": false
+        }
+      ],
+      "options": [
+        {
+          "name": "server_name",
+          "env": "SERVER_NAME",
+          "type": "text",
+          "default": "Pallet-Medieval-Engineers",
+          "min": null,
+          "max": 64,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "world_name",
+          "env": "WORLD_NAME",
+          "type": "text",
+          "default": "Pallet",
+          "min": null,
+          "max": 32,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "max_players",
+          "env": "MAX_PLAYERS",
+          "type": "number",
+          "default": 8,
+          "min": 1,
+          "max": 32,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "start",
+          "env": "START",
+          "type": "choice",
+          "default": "RandomStart",
+          "min": null,
+          "max": null,
+          "choices": [
+            "RandomStart",
+            "SafeAreaStart",
+            "ArenaStart",
+            "SecondEmptyPlanetScenario"
+          ],
+          "required": false,
+          "secret": false,
+          "label": null
+        }
+      ],
+      "terms": null,
+      "script": "43ef0b72ba63",
+      "result": {
+        "status": "verified",
+        "spec": "90b41fb8a30f",
+        "date": "2027-01-02",
+        "build": "24216340",
+        "files": 9267,
+        "bytes": 2333301992,
+        "first_start": 151.860705271,
+        "second_start": 45.038772278,
+        "stop": 8.353346462,
+        "memory_mb": 2114,
+        "data_mb": 2049,
+        "ready": "the log says so",
+        "sockets": [
+          "udp/30010"
+        ],
+        "query": {
+          "name": "Pallet-Medieval-Engineers",
+          "map": "Pallet",
+          "players": 0,
+          "max_players": 8
+        }
+      }
+    },
+    {
       "key": "midnight-ghost-hunt",
       "name": "Midnight Ghost Hunt",
       "status": "verified",
@@ -7396,6 +7511,140 @@
           "map": "Test Map (AAS)",
           "players": 0,
           "max_players": 32
+        }
+      }
+    },
+    {
+      "key": "out-of-action",
+      "name": "Out of Action",
+      "status": "verified",
+      "runtime": "steamrt-debian",
+      "source": "steam",
+      "needs": null,
+      "notes": null,
+      "store_app": 1670780,
+      "size": {
+        "memory": 4096,
+        "cpus": 2,
+        "disk": 20,
+        "snapshot": false,
+        "download": 531788332
+      },
+      "ports": [
+        {
+          "name": "game",
+          "env": "SERVER_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        },
+        {
+          "name": "query",
+          "env": "QUERY_PORT",
+          "proto": "udp",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        }
+      ],
+      "options": [
+        {
+          "name": "server_name",
+          "env": "SERVER_NAME",
+          "type": "text",
+          "default": "Pallet Out of Action",
+          "min": null,
+          "max": 75,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "server_password",
+          "env": "SERVER_PASSWORD",
+          "type": "text",
+          "default": "",
+          "min": null,
+          "max": 25,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "max_players",
+          "env": "MAX_PLAYERS",
+          "type": "number",
+          "default": 12,
+          "min": 2,
+          "max": 12,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "min_players",
+          "env": "MIN_PLAYERS",
+          "type": "number",
+          "default": 2,
+          "min": 1,
+          "max": 12,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "maps",
+          "env": "MAPS",
+          "type": "text",
+          "default": "Construction,Construction_v2,Demo,Facility",
+          "min": null,
+          "max": 200,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "modes",
+          "env": "MODES",
+          "type": "text",
+          "default": "Intel,TeamIntel,Breach,CloneWar,Gridlock",
+          "min": null,
+          "max": 200,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        }
+      ],
+      "terms": null,
+      "script": "50f7e1e428fd",
+      "result": {
+        "status": "verified",
+        "spec": "fd3da02052c4",
+        "date": "2027-01-02",
+        "build": "27641660",
+        "files": 40,
+        "bytes": 531788332,
+        "first_start": 43.031418337,
+        "second_start": 14.761237622,
+        "stop": 14.721242469,
+        "memory_mb": 226,
+        "data_mb": 259,
+        "ready": "answers queries on 30011",
+        "sockets": [
+          "udp/30011"
+        ],
+        "query": {
+          "name": "Pallet Out of Action",
+          "map": "Demo",
+          "players": 0,
+          "max_players": 12
         }
       }
     },

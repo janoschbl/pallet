@@ -1,0 +1,23 @@
+{
+  "status": "verified",
+  "spec": "fd3da02052c4",
+  "date": "2027-01-02",
+  "build": "27641660",
+  "files": 40,
+  "bytes": 531788332,
+  "first_start": 43.031418337,
+  "second_start": 14.761237622,
+  "stop": 14.721242469,
+  "memory_mb": 226,
+  "data_mb": 259,
+  "ready": "answers queries on 30011",
+  "sockets": [
+    "udp/30011"
+  ],
+  "query": {
+    "name": "Pallet Out of Action",
+    "map": "Demo",
+    "players": 0,
+    "max_players": 12
+  }
+}

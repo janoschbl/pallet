@@ -1,0 +1,34 @@
+pallet = 1
+name = "Out of Action"
+store_app = 1670780
+runtime = "steamrt-debian"
+draft = true
+source = { steam = 1677270 }
+ports = { game = "udp", query = "udp" }
+
+[options]
+server_name = { default = "Pallet Out of Action", max = 75 }
+server_password = { default = "", max = 25 }
+max_players = { default = 12, min = 2, max = 12 }
+min_players = { default = 2, min = 1, max = 12 }
+maps = { default = "Construction,Construction_v2,Demo,Facility", max = 200 }
+modes = { default = "Intel,TeamIntel,Breach,CloneWar,Gridlock", max = 200 }
+
+[launch]
+run = ["./OutOfActionServer.sh", "-log", "-Port=${port.game}", "-QueryPort=${port.query}"]
+
+[[file]]
+path = "OutOfAction/Binaries/Linux/ServerSettings.ini"
+copy = "OutOfAction/Binaries/Linux/DefaultServerSettings.ini"
+section = "ServerSettings"
+set = { ServerName = "${server_name}", ServerPassword = "${server_password}", MaxPlayers = "${max_players}", MinPlayers = "${min_players}", MapList = "${maps}", ModeList = "${modes}" }
+
+[ready]
+query = "query"
+timeout = 300
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 4096
