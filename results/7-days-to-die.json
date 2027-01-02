@@ -1,17 +1,27 @@
 {
-  "status": "failed",
-  "reason": "start 1: the server ended before it was ready, it opened tcp/30011",
-  "spec": "fb89acb0c6d8",
+  "status": "verified",
+  "spec": "4a30ee2a5531",
   "date": "2027-01-02",
   "build": "27247313",
   "files": 17664,
   "bytes": 17209287746,
-  "first_start": null,
-  "second_start": null,
-  "stop": null,
-  "memory_mb": null,
-  "data_mb": null,
-  "ready": null,
-  "sockets": [],
-  "query": null
+  "first_start": 87.397135145,
+  "second_start": 71.865545867,
+  "stop": 3.624378273,
+  "memory_mb": 2051,
+  "data_mb": 176,
+  "ready": "answers queries on 30010",
+  "sockets": [
+    "tcp/30011",
+    "udp/30012",
+    "tcp/30010",
+    "udp/11000",
+    "udp/30010"
+  ],
+  "query": {
+    "name": "My Game Host",
+    "map": "Navezgane",
+    "players": 0,
+    "max_players": 8
+  }
 }
