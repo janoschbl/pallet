@@ -3,38 +3,65 @@ name = "Empyrion - Galactic Survival"
 store_app = 383120
 runtime = "wine"
 draft = true
-notes = "The egg stops this server over telnet or RCON, check [stop]."
-
-[source]
-steam = 530870
-windows = true
-
-[ports]
-game = "udp"
-telnet = "tcp"
+source = { steam = 530870, windows = true }
+ports = { game = "both", query = { proto = "both", offset = 1 }, third = { proto = "both", offset = 2 }, fourth = { proto = "both", offset = 3 }, telnet = "tcp" }
 
 [options]
-srv_name = { default = "Pallet Empyrion", max = 34 }
-srv_pwd = { secret = true }
-max_players = { default = 20 }
-telnet_enabled = { default = true }
-srv_desc = { default = "Empyrion Galactic Survival Dedicated Server", max = 127 }
+server_name = { default = "Pallet Empyrion", max = 34 }
+server_password = { secret = true }
+max_players = { default = 8, min = 1, max = 100 }
+description = { default = "Empyrion dedicated server", max = 127 }
 seed = { default = 1011345, min = 1 }
 
 [launch]
-run = ["./DedicatedServer/EmpyrionDedicated.exe", "-batchmode", "-log", "-logFile", "./logs/current.log"]
-dir = "empyrion"
+run = ["./DedicatedServer/EmpyrionDedicated.exe", "-batchmode", "-nographics", "-dedicated", "pallet.yaml", "-logFile", "server.log"]
 display = true
+log = "server.log"
+env = { SteamAppId = "383120" }
 
 [[file]]
-path = "empyrion/dedicated.yaml"
-set = { Srv_Port = "${port.game}", Srv_Name = "${srv_name}", Srv_Password = "${srv_pwd}", Srv_MaxPlayers = "${max_players}", Tel_Enabled = "${telnet_enabled}", Tel_Port = "${port.telnet}", Srv_Description = "${srv_desc}", Seed = "${seed}" }
+path = "pallet.yaml"
+style = "json"
+create = '''
+{
+  "ServerConfig": {
+    "Srv_Port": 30000,
+    "Srv_Name": "",
+    "Srv_Password": "",
+    "Srv_MaxPlayers": 8,
+    "Srv_ReservePlayfields": 1,
+    "Srv_Description": "",
+    "Srv_Public": true,
+    "Srv_StopPeriod": 0,
+    "Tel_Enabled": true,
+    "Tel_Port": 30004,
+    "Tel_Pwd": "",
+    "EACActive": true,
+    "SaveDirectory": "Saves",
+    "MaxAllowedSizeClass": 10,
+    "AllowedBlueprints": "All",
+    "HeartbeatServer": 15,
+    "HeartbeatClient": 30,
+    "TimeoutBootingPfServer": 90
+  },
+  "GameConfig": {
+    "GameName": "Pallet",
+    "Mode": "Survival",
+    "Seed": 1011345,
+    "CustomScenario": "Default Multiplayer"
+  }
+}
+'''
+set = { Srv_Port = "${port.game}", Srv_Name = "${server_name}", Srv_Password = "${server_password}", Srv_MaxPlayers = "${max_players}", Srv_Description = "${description}", Tel_Port = "${port.telnet}", Tel_Pwd = "${secret.admin}", Seed = "${seed}" }
 
 [ready]
-timeout = 400
+log = "Server started listening on port"
+timeout = 900
 
 [stop]
-console = "saveandexit 0"
+tcp = ["${secret.admin}", "saveandexit 0"]
+port = "telnet"
 
 [size]
-memory = 4096
+memory = 8192
+cpus = 4

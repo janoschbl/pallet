@@ -15,7 +15,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": true,
-        "download": 17193316474
+        "download": 17209287746
       },
       "ports": [
         {
@@ -67,10 +67,10 @@
         "status": "failed",
         "reason": "start 1: the server ended before it was ready, it opened tcp/30011",
         "spec": "fb89acb0c6d8",
-        "date": "2026-12-31",
+        "date": "2027-01-02",
         "build": "27247313",
         "files": 17664,
-        "bytes": 17193316474,
+        "bytes": 17209287746,
         "first_start": null,
         "second_start": null,
         "stop": null,
@@ -369,7 +369,7 @@
     {
       "key": "ark-survival-evolved",
       "name": "ARK: Survival Evolved",
-      "status": "untested",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -380,7 +380,7 @@
         "cpus": 4,
         "disk": 20,
         "snapshot": true,
-        "download": null
+        "download": 23053679855
       },
       "ports": [
         {
@@ -448,7 +448,32 @@
       ],
       "terms": null,
       "script": "f94c29408015",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "48c4371231c2",
+        "date": "2027-01-02",
+        "build": "21241282",
+        "files": 135607,
+        "bytes": 23053679855,
+        "first_start": 116.58315183,
+        "second_start": 120.089690405,
+        "stop": 6.915606583,
+        "memory_mb": 5725,
+        "data_mb": 241,
+        "ready": "port 30012 is open",
+        "sockets": [
+          "udp/30011",
+          "udp/30010",
+          "tcp/30012",
+          "udp/30012"
+        ],
+        "query": {
+          "name": "Pallet ARK server - (v361.7)",
+          "map": "TheIsland",
+          "players": 0,
+          "max_players": 20
+        }
+      }
     },
     {
       "key": "ark-survival-of-the-fittest",
@@ -3547,22 +3572,46 @@
       "runtime": "wine",
       "source": "steam",
       "needs": null,
-      "notes": "The egg stops this server over telnet or RCON, check [stop].",
+      "notes": null,
       "store_app": 383120,
       "size": {
-        "memory": 4096,
-        "cpus": 2,
+        "memory": 8192,
+        "cpus": 4,
         "disk": 20,
         "snapshot": false,
-        "download": 19104245378
+        "download": 19120216650
       },
       "ports": [
         {
           "name": "game",
           "env": "SERVER_PORT",
-          "proto": "udp",
+          "proto": "both",
           "fixed": null,
           "offset": null,
+          "private": false
+        },
+        {
+          "name": "query",
+          "env": "QUERY_PORT",
+          "proto": "both",
+          "fixed": null,
+          "offset": 1,
+          "private": false
+        },
+        {
+          "name": "third",
+          "env": "THIRD_PORT",
+          "proto": "both",
+          "fixed": null,
+          "offset": 2,
+          "private": false
+        },
+        {
+          "name": "fourth",
+          "env": "FOURTH_PORT",
+          "proto": "both",
+          "fixed": null,
+          "offset": 3,
           "private": false
         },
         {
@@ -3576,8 +3625,8 @@
       ],
       "options": [
         {
-          "name": "srv_name",
-          "env": "SRV_NAME",
+          "name": "server_name",
+          "env": "SERVER_NAME",
           "type": "text",
           "default": "Pallet Empyrion",
           "min": null,
@@ -3588,8 +3637,8 @@
           "label": null
         },
         {
-          "name": "srv_pwd",
-          "env": "SRV_PWD",
+          "name": "server_password",
+          "env": "SERVER_PASSWORD",
           "type": "text",
           "default": null,
           "min": null,
@@ -3603,31 +3652,19 @@
           "name": "max_players",
           "env": "MAX_PLAYERS",
           "type": "number",
-          "default": 20,
-          "min": null,
-          "max": null,
+          "default": 8,
+          "min": 1,
+          "max": 100,
           "choices": [],
           "required": false,
           "secret": false,
           "label": null
         },
         {
-          "name": "telnet_enabled",
-          "env": "TELNET_ENABLED",
-          "type": "switch",
-          "default": true,
-          "min": null,
-          "max": null,
-          "choices": [],
-          "required": false,
-          "secret": false,
-          "label": null
-        },
-        {
-          "name": "srv_desc",
-          "env": "SRV_DESC",
+          "name": "description",
+          "env": "DESCRIPTION",
           "type": "text",
-          "default": "Empyrion Galactic Survival Dedicated Server",
+          "default": "Empyrion dedicated server",
           "min": null,
           "max": 127,
           "choices": [],
@@ -3649,15 +3686,15 @@
         }
       ],
       "terms": null,
-      "script": "90810f4d34ec",
+      "script": "adfc3f0b7572",
       "result": {
         "status": "failed",
         "reason": "start 1: the server ended before it was ready, it opened no ports",
-        "spec": "67fe0bbbde35",
-        "date": "2026-12-31",
+        "spec": "67650520fd3c",
+        "date": "2027-01-02",
         "build": "27413867",
         "files": 17061,
-        "bytes": 19104245378,
+        "bytes": 19120216650,
         "first_start": null,
         "second_start": null,
         "stop": null,
@@ -9969,7 +10006,7 @@
     {
       "key": "starrupture",
       "name": "StarRupture",
-      "status": "draft",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -9980,7 +10017,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 22376199088
+        "download": 22392170360
       },
       "ports": [
         {
@@ -10065,20 +10102,21 @@
       "terms": null,
       "script": "0993ef75aa4b",
       "result": {
-        "status": "failed",
-        "reason": "start 1: not ready after 400 s, it opened udp/30010",
-        "spec": "4141ce4e2571",
-        "date": "2026-12-31",
+        "status": "verified",
+        "spec": "430310ceb4a1",
+        "date": "2027-01-02",
         "build": "27247824",
         "files": 132,
-        "bytes": 22376199088,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
+        "bytes": 22392170360,
+        "first_start": 104.077159799,
+        "second_start": 32.529881964,
+        "stop": 1.109048231,
+        "memory_mb": 2215,
+        "data_mb": 1644,
+        "ready": "the log says so",
+        "sockets": [
+          "udp/30010"
+        ],
         "query": null
       }
     },

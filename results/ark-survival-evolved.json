@@ -1,0 +1,26 @@
+{
+  "status": "verified",
+  "spec": "48c4371231c2",
+  "date": "2027-01-02",
+  "build": "21241282",
+  "files": 135607,
+  "bytes": 23053679855,
+  "first_start": 116.58315183,
+  "second_start": 120.089690405,
+  "stop": 6.915606583,
+  "memory_mb": 5725,
+  "data_mb": 241,
+  "ready": "port 30012 is open",
+  "sockets": [
+    "udp/30011",
+    "udp/30010",
+    "tcp/30012",
+    "udp/30012"
+  ],
+  "query": {
+    "name": "Pallet ARK server - (v361.7)",
+    "map": "TheIsland",
+    "players": 0,
+    "max_players": 20
+  }
+}
