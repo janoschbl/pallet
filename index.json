@@ -9881,7 +9881,7 @@
     {
       "key": "space-engineers",
       "name": "Space Engineers",
-      "status": "stale",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -9973,25 +9973,25 @@
       "script": "bbcbaf714b61",
       "result": {
         "status": "verified",
-        "spec": "8e2a97eb64dd",
+        "spec": "4535d124407c",
         "date": "2027-01-02",
         "build": "26815074",
         "files": 31221,
         "bytes": 9103949722,
-        "first_start": 83.559421264,
-        "second_start": 14.510499959,
-        "stop": 2.109357391,
-        "memory_mb": 971,
-        "data_mb": 2006,
-        "ready": "port 30010 is open",
+        "first_start": 156.152388488,
+        "second_start": 67.333262014,
+        "stop": 1.710667241,
+        "memory_mb": 2417,
+        "data_mb": 2018,
+        "ready": "the log says so",
         "sockets": [
           "udp/30010"
         ],
         "query": {
           "name": "Pallet-Space-Engineers",
-          "map": "",
+          "map": "Pallet",
           "players": 0,
-          "max_players": 0
+          "max_players": 8
         }
       }
     },
