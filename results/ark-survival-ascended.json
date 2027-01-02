@@ -1,0 +1,19 @@
+{
+  "status": "verified",
+  "spec": "a77e293d98a6",
+  "date": "2027-01-01",
+  "build": "27817903",
+  "files": 163,
+  "bytes": 14925941249,
+  "first_start": 35.024217405,
+  "second_start": 17.512159379,
+  "stop": 63.598475104,
+  "memory_mb": 5465,
+  "data_mb": 984,
+  "ready": "port 30013 is open",
+  "sockets": [
+    "tcp/30013",
+    "udp/30010"
+  ],
+  "query": null
+}

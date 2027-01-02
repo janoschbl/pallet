@@ -4,7 +4,8 @@ store_app = 656240
 runtime = "wine"
 draft = true
 source = { steam = 996600, windows = true }
-ports = { game = "udp", web = { proto = "tcp", offset = 10000 }, query = "udp" }
+# Only the game port can be changed, so one server per address.
+ports = { game = "udp", web = { proto = "tcp", fixed = 17450 }, aux = { proto = "tcp", fixed = 11000 }, query = { proto = "udp", fixed = 27015 } }
 
 [options]
 server_name = { default = "Pallet Heat", max = 64 }
@@ -20,7 +21,7 @@ env = { SteamAppId = "656240" }
 
 [[file]]
 path = "Configuration/ServerSettings.cfg"
-set = { serverName = "'${server_name}'", password = "'${server_password}'", maxPlayers = "${max_players}", portNumber = "${port.game}", pingPort = "${port.query}", restartInterval = -1 }
+set = { serverName = "'${server_name}'", password = "'${server_password}'", maxPlayers = "${max_players}", portNumber = "${port.game}", restartInterval = -1 }
 
 [ready]
 timeout = 900

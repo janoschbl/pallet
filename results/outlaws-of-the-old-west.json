@@ -1,17 +1,24 @@
 {
-  "status": "failed",
-  "reason": "start 1: the server ended before it was ready, it opened udp/30012, udp/30011",
+  "status": "verified",
   "spec": "bc5ab4abb714",
   "date": "2027-01-01",
   "build": "5113531",
   "files": 38,
   "bytes": 1608138853,
-  "first_start": null,
-  "second_start": null,
-  "stop": null,
-  "memory_mb": null,
-  "data_mb": null,
-  "ready": null,
-  "sockets": [],
-  "query": null
+  "first_start": 139.848115645,
+  "second_start": 79.555993368,
+  "stop": 2.108529767,
+  "memory_mb": 6383,
+  "data_mb": 1645,
+  "ready": "answers queries on 30012",
+  "sockets": [
+    "udp/30012",
+    "udp/30011"
+  ],
+  "query": {
+    "name": "Pallet Outlaws",
+    "map": "The Old West",
+    "players": 0,
+    "max_players": 50
+  }
 }

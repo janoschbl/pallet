@@ -256,7 +256,7 @@
     {
       "key": "ark-survival-ascended",
       "name": "ARK: Survival Ascended",
-      "status": "untested",
+      "status": "verified",
       "runtime": "proton-ge8",
       "source": "steam",
       "needs": null,
@@ -267,7 +267,7 @@
         "cpus": 4,
         "disk": 40,
         "snapshot": true,
-        "download": null
+        "download": 14925941249
       },
       "ports": [
         {
@@ -346,7 +346,25 @@
         "label": "ARK server terms"
       },
       "script": "d41d6add0602",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "a77e293d98a6",
+        "date": "2027-01-01",
+        "build": "27817903",
+        "files": 163,
+        "bytes": 14925941249,
+        "first_start": 35.024217405,
+        "second_start": 17.512159379,
+        "stop": 63.598475104,
+        "memory_mb": 5465,
+        "data_mb": 984,
+        "ready": "port 30013 is open",
+        "sockets": [
+          "tcp/30013",
+          "udp/30010"
+        ],
+        "query": null
+      }
     },
     {
       "key": "ark-survival-evolved",
@@ -4493,7 +4511,7 @@
     {
       "key": "heat",
       "name": "Heat",
-      "status": "verified",
+      "status": "stale",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -4519,15 +4537,23 @@
           "name": "web",
           "env": "WEB_PORT",
           "proto": "tcp",
-          "fixed": null,
-          "offset": 10000,
+          "fixed": 17450,
+          "offset": null,
+          "private": false
+        },
+        {
+          "name": "aux",
+          "env": "AUX_PORT",
+          "proto": "tcp",
+          "fixed": 11000,
+          "offset": null,
           "private": false
         },
         {
           "name": "query",
           "env": "QUERY_PORT",
           "proto": "udp",
-          "fixed": null,
+          "fixed": 27015,
           "offset": null,
           "private": false
         }
@@ -4571,18 +4597,18 @@
         }
       ],
       "terms": null,
-      "script": "370fdb48cc70",
+      "script": "f43558085430",
       "result": {
         "status": "verified",
         "spec": "8bf3d09bd352",
-        "date": "2027-01-01",
+        "date": "2027-01-02",
         "build": "6929872",
         "files": 168,
         "bytes": 11375224840,
-        "first_start": 148.60689592,
-        "second_start": 61.046560947,
-        "stop": 2.508252503,
-        "memory_mb": 3113,
+        "first_start": 112.581686619,
+        "second_start": 60.794695251,
+        "stop": 2.917362328,
+        "memory_mb": 3373,
         "data_mb": 1648,
         "ready": "port 30010 is open",
         "sockets": [
@@ -7174,7 +7200,7 @@
     {
       "key": "outlaws-of-the-old-west",
       "name": "Outlaws of the Old West",
-      "status": "failed",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -7270,21 +7296,28 @@
       "terms": null,
       "script": "fab6454d337f",
       "result": {
-        "status": "failed",
-        "reason": "start 1: the server ended before it was ready, it opened udp/30012, udp/30011",
+        "status": "verified",
         "spec": "bc5ab4abb714",
         "date": "2027-01-01",
         "build": "5113531",
         "files": 38,
         "bytes": 1608138853,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
-        "query": null
+        "first_start": 139.848115645,
+        "second_start": 79.555993368,
+        "stop": 2.108529767,
+        "memory_mb": 6383,
+        "data_mb": 1645,
+        "ready": "answers queries on 30012",
+        "sockets": [
+          "udp/30012",
+          "udp/30011"
+        ],
+        "query": {
+          "name": "Pallet Outlaws",
+          "map": "The Old West",
+          "players": 0,
+          "max_players": 50
+        }
       }
     },
     {
@@ -7556,7 +7589,7 @@
     {
       "key": "pixark",
       "name": "PixARK",
-      "status": "untested",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -7644,20 +7677,24 @@
       "terms": null,
       "script": "00b71df2c710",
       "result": {
-        "status": "failed",
-        "reason": "start 1: not ready after 1800 s, it opened udp/30011",
-        "spec": "6e7b99fd814c",
-        "date": "2027-01-01",
+        "status": "verified",
+        "spec": "9dfa52a2ee9a",
+        "date": "2027-01-02",
         "build": "27776636",
         "files": 68634,
         "bytes": 2519753981,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
+        "first_start": 260.932025042,
+        "second_start": 164.11632316,
+        "stop": 72.865254921,
+        "memory_mb": 3327,
+        "data_mb": 1862,
+        "ready": "port 30012 is open",
+        "sockets": [
+          "udp/30011",
+          "udp/30010",
+          "tcp/30012",
+          "tcp/30013"
+        ],
         "query": null
       }
     },
