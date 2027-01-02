@@ -392,6 +392,13 @@ max = { default = 3 }
         assert!(out.contains("ready now") && out.contains("the log says so"), "{out}");
     }
 
+    #[test]
+    fn a_log_file_with_a_date_in_its_name_is_found() {
+        let server = "trap 'exit 0' INT\nsleep 0.7\necho ready now > \"logs/a b_$RANDOM.log\"\nwhile :; do sleep 0.1; done\n";
+        let out = serve("mkdir -p logs; echo old line > 'logs/a b_0.log'; touch -d '1 hour ago' 'logs/a b_0.log'; MIRROR='logs/a b_*.log'", server, "glob");
+        assert!(out.contains("ready now") && out.contains("the log says so") && !out.contains("old line"), "{out}");
+    }
+
     /// A busy host delivers a console line in pieces, further apart than one read.
     #[test]
     fn a_split_stop_line_still_stops() {

@@ -288,6 +288,13 @@ stop_server() {
   else say 'the stop command did not get through, sending a signal'; fi
   finish "$CHILD" INT 30
 }
+follow() { # Print the log file. A name with a * is a new file on every start.
+  local f IFS=
+  [[ $MIRROR == *'*'* ]] || exec tail -n 0 -F -- "$MIRROR"
+  while sleep 0.5; do
+    for f in $MIRROR; do [[ $f -nt /tmp/pallet-start ]] && exec tail -n +1 -F -- "$f"; done
+  done
+}
 serve() { # DIR COMMAND...
   local dir="$1" line part='' rc=0 stop='' in=/dev/null; shift
   [[ -n $TTY ]] && set -- script -qefc "$(printf '%q ' "$@")" /dev/null
@@ -303,6 +310,7 @@ serve() { # DIR COMMAND...
     # Ours and not the server's child: `script` would wait for it at the end.
     exec 5> >(tee >(grep -m1 -E -- "${READY[1]}" > /dev/null && : > /tmp/pallet-ready; cat > /dev/null)); reader=$!
   fi
+  : > /tmp/pallet-start
   # Job control gives the server its own process group and keeps SIGINT deliverable.
   set -m
   if [[ ${READY[0]} == log ]]; then
@@ -314,10 +322,10 @@ serve() { # DIR COMMAND...
   set +m
   trap 'stop=1' INT TERM
   if [[ -n $MIRROR ]]; then
-    mkdir -p -- "$(dirname -- "$MIRROR")"; : >> "$MIRROR"
+    mkdir -p -- "$(dirname -- "$MIRROR")"; [[ $MIRROR == *'*'* ]] || : >> "$MIRROR"
     # The ready line may be in this file only.
-    if [[ -n $reader ]]; then tail -n 0 -F -- "$MIRROR" >&5 2>/dev/null 5>&- &
-    else tail -n 0 -F -- "$MIRROR" 2>/dev/null &
+    if [[ -n $reader ]]; then follow >&5 2>/dev/null 5>&- &
+    else follow 2>/dev/null &
     fi
     OTHERS+=("$!")
   fi

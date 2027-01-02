@@ -101,7 +101,7 @@
         }
       ],
       "terms": null,
-      "script": "0781016d8e3c",
+      "script": "328115940727",
       "result": {
         "status": "failed",
         "reason": "start 1: the server ended before it was ready, it opened tcp/30011",
@@ -205,7 +205,7 @@
         }
       ],
       "terms": null,
-      "script": "12bfc9f48ec2",
+      "script": "b12f67684e24",
       "result": {
         "status": "verified",
         "spec": "c9bdf3f10954",
@@ -267,7 +267,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "da9b6f974083",
+      "script": "33f15db824f3",
       "result": {
         "status": "verified",
         "spec": "b7120b80c1f1",
@@ -384,7 +384,7 @@
         "url": "https://survivetheark.com/index.php?/server-hosting/",
         "label": "ARK server terms"
       },
-      "script": "d41d6add0602",
+      "script": "1ceb85ffa8b9",
       "result": {
         "status": "verified",
         "spec": "a77e293d98a6",
@@ -486,7 +486,7 @@
         }
       ],
       "terms": null,
-      "script": "f94c29408015",
+      "script": "b86a171c41bf",
       "result": {
         "status": "verified",
         "spec": "48c4371231c2",
@@ -591,7 +591,7 @@
         }
       ],
       "terms": null,
-      "script": "aa4691e87634",
+      "script": "a0c280acd388",
       "result": {
         "status": "verified",
         "spec": "69b183923553",
@@ -715,7 +715,7 @@
         }
       ],
       "terms": null,
-      "script": "264d9243ce2f",
+      "script": "b99cbfb09ae6",
       "result": {
         "status": "verified",
         "spec": "611a46118b6a",
@@ -816,7 +816,7 @@
         }
       ],
       "terms": null,
-      "script": "22d3faf6fc0e",
+      "script": "c1d3212fee49",
       "result": {
         "status": "verified",
         "spec": "5114cbad7499",
@@ -915,7 +915,7 @@
         }
       ],
       "terms": null,
-      "script": "f228ccd5bd89",
+      "script": "f4a440ae61e6",
       "result": {
         "status": "verified",
         "spec": "bbca64d6cba4",
@@ -998,7 +998,7 @@
         }
       ],
       "terms": null,
-      "script": "e7ba792940a7",
+      "script": "26e362e43165",
       "result": {
         "status": "verified",
         "spec": "dafb3a39aef1",
@@ -1121,7 +1121,7 @@
         }
       ],
       "terms": null,
-      "script": "57f7b99826c7",
+      "script": "3662111c5d97",
       "result": {
         "status": "failed",
         "reason": "start 1: the server was ready but ended within the next seconds",
@@ -1241,7 +1241,7 @@
         }
       ],
       "terms": null,
-      "script": "8426c69feae3",
+      "script": "325dd3477d0a",
       "result": {
         "status": "verified",
         "spec": "b2b9e0e709a6",
@@ -1315,7 +1315,7 @@
         }
       ],
       "terms": null,
-      "script": "5bbe49b2fa1b",
+      "script": "d167f2f1b310",
       "result": null
     },
     {
@@ -1391,7 +1391,7 @@
         }
       ],
       "terms": null,
-      "script": "4b3f651e0cbe",
+      "script": "9aa9bcda1b12",
       "result": {
         "status": "verified",
         "spec": "23489b52c7e7",
@@ -1447,7 +1447,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "713d7a52adac",
+      "script": "91446a4d00d6",
       "result": {
         "status": "verified",
         "spec": "0b9843bedd8e",
@@ -1537,7 +1537,7 @@
         }
       ],
       "terms": null,
-      "script": "99e01de6e9be",
+      "script": "618f064a9895",
       "result": {
         "status": "verified",
         "spec": "0f55c7d1f075",
@@ -1605,7 +1605,7 @@
         }
       ],
       "terms": null,
-      "script": "4e8fb7ea2a33",
+      "script": "8bd9836a13b3",
       "result": null
     },
     {
@@ -1669,7 +1669,7 @@
         }
       ],
       "terms": null,
-      "script": "64176b2c9992",
+      "script": "815cced29165",
       "result": {
         "status": "verified",
         "spec": "e432c25575de",
@@ -1768,7 +1768,7 @@
         }
       ],
       "terms": null,
-      "script": "123c1246bc19",
+      "script": "69f5a31001a2",
       "result": {
         "status": "verified",
         "spec": "c0ed547c0798",
@@ -1858,7 +1858,7 @@
         }
       ],
       "terms": null,
-      "script": "796b842976a8",
+      "script": "fd4b50f95303",
       "result": {
         "status": "verified",
         "spec": "bdcf7a2f063e",
@@ -1959,7 +1959,7 @@
         }
       ],
       "terms": null,
-      "script": "5c58bdc0f3ac",
+      "script": "2599f67d05ca",
       "result": {
         "status": "verified",
         "spec": "04fadd512e7f",
@@ -2045,7 +2045,7 @@
         }
       ],
       "terms": null,
-      "script": "f2729f1a9d94",
+      "script": "ec05814621d6",
       "result": {
         "status": "verified",
         "spec": "ada89fec8d03",
@@ -2167,7 +2167,7 @@
         }
       ],
       "terms": null,
-      "script": "8a183ee7d0d9",
+      "script": "4476217cb35b",
       "result": null
     },
     {
@@ -2255,7 +2255,7 @@
         }
       ],
       "terms": null,
-      "script": "082d1dc6244c",
+      "script": "f31f4eb55d9d",
       "result": null
     },
     {
@@ -2323,7 +2323,7 @@
         }
       ],
       "terms": null,
-      "script": "aa039142220c",
+      "script": "bfe5ec06657c",
       "result": {
         "status": "verified",
         "spec": "b278dc95c0b6",
@@ -2403,7 +2403,7 @@
         }
       ],
       "terms": null,
-      "script": "1bf1d4143297",
+      "script": "b580fec656a1",
       "result": {
         "status": "verified",
         "spec": "5ae83d3f6bc3",
@@ -2451,7 +2451,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "31b29657d5e0",
+      "script": "90aa58d246e3",
       "result": {
         "status": "verified",
         "spec": "a3e2b0a4f8a0",
@@ -2624,7 +2624,7 @@
         }
       ],
       "terms": null,
-      "script": "29f65f131e92",
+      "script": "55eba1258754",
       "result": {
         "status": "verified",
         "spec": "b3194a80b48f",
@@ -2731,7 +2731,7 @@
         }
       ],
       "terms": null,
-      "script": "832a1a46b1d5",
+      "script": "3b655149cc83",
       "result": {
         "status": "verified",
         "spec": "1463859513a9",
@@ -2818,7 +2818,7 @@
         }
       ],
       "terms": null,
-      "script": "558e69df9470",
+      "script": "84ec7a1deff7",
       "result": {
         "status": "verified",
         "spec": "3c3ad01e5da6",
@@ -2906,7 +2906,7 @@
         }
       ],
       "terms": null,
-      "script": "8973702c4ebc",
+      "script": "31fb902298f0",
       "result": {
         "status": "verified",
         "spec": "584c0a26ff13",
@@ -3008,7 +3008,7 @@
         }
       ],
       "terms": null,
-      "script": "3da60d07879b",
+      "script": "9dea1b77f79d",
       "result": {
         "status": "verified",
         "spec": "4ce2655af1a6",
@@ -3096,7 +3096,7 @@
         }
       ],
       "terms": null,
-      "script": "a4f6e319a4e7",
+      "script": "646989e95898",
       "result": {
         "status": "verified",
         "spec": "883c2eb75eda",
@@ -3200,7 +3200,7 @@
         }
       ],
       "terms": null,
-      "script": "d445f911bd18",
+      "script": "93d69c184ea0",
       "result": {
         "status": "verified",
         "spec": "c978e8e01615",
@@ -3269,7 +3269,7 @@
         }
       ],
       "terms": null,
-      "script": "40c7c9238655",
+      "script": "259375808cc7",
       "result": {
         "status": "failed",
         "reason": "start 1: 12288 MB of memory are not enough, raise size.memory",
@@ -3373,7 +3373,7 @@
         }
       ],
       "terms": null,
-      "script": "b65d4d03edbf",
+      "script": "ebaf5d212e61",
       "result": {
         "status": "verified",
         "spec": "dfacd554e7c2",
@@ -3470,7 +3470,7 @@
         }
       ],
       "terms": null,
-      "script": "9117a41d9832",
+      "script": "24a0474d0066",
       "result": {
         "status": "verified",
         "spec": "966f8b60bd12",
@@ -3540,7 +3540,7 @@
         }
       ],
       "terms": null,
-      "script": "714fbf02e123",
+      "script": "e607be39cd6d",
       "result": {
         "status": "verified",
         "spec": "b7225945ec6a",
@@ -3614,7 +3614,7 @@
         }
       ],
       "terms": null,
-      "script": "bb57d5694653",
+      "script": "913fd04d0297",
       "result": {
         "status": "verified",
         "spec": "87c20a15feab",
@@ -3757,7 +3757,7 @@
         }
       ],
       "terms": null,
-      "script": "adfc3f0b7572",
+      "script": "9a5be2cfa714",
       "result": {
         "status": "verified",
         "spec": "1499809f81c6",
@@ -3857,7 +3857,7 @@
         }
       ],
       "terms": null,
-      "script": "9238b5a82a80",
+      "script": "8025c3be44b8",
       "result": {
         "status": "verified",
         "spec": "8f84d7581fec",
@@ -3918,7 +3918,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "1dfe892b8a0c",
+      "script": "1f747f0f1289",
       "result": {
         "status": "verified",
         "spec": "1c20bf946491",
@@ -4008,7 +4008,7 @@
         }
       ],
       "terms": null,
-      "script": "afcc3eaf5b99",
+      "script": "fba64a3f58ca",
       "result": {
         "status": "verified",
         "spec": "ef5469076d0c",
@@ -4081,7 +4081,7 @@
         }
       ],
       "terms": null,
-      "script": "68b292297385",
+      "script": "23f6577b3fa7",
       "result": {
         "status": "verified",
         "spec": "6ceefa6361a0",
@@ -4254,7 +4254,7 @@
         }
       ],
       "terms": null,
-      "script": "83a1580beb4b",
+      "script": "29165a346457",
       "result": {
         "status": "verified",
         "spec": "290633947f02",
@@ -4329,7 +4329,7 @@
         }
       ],
       "terms": null,
-      "script": "1a4315f0344d",
+      "script": "7976aa61ed49",
       "result": {
         "status": "verified",
         "spec": "34e7dc6ba846",
@@ -4426,7 +4426,7 @@
         }
       ],
       "terms": null,
-      "script": "5b691e9bad64",
+      "script": "d0fc07147e36",
       "result": {
         "status": "verified",
         "spec": "def7d5c73257",
@@ -4514,7 +4514,7 @@
         }
       ],
       "terms": null,
-      "script": "feb905fd0b32",
+      "script": "4b392ac43892",
       "result": {
         "status": "verified",
         "spec": "0609659be0f8",
@@ -4599,7 +4599,7 @@
         }
       ],
       "terms": null,
-      "script": "4df14e7965a5",
+      "script": "13af6ea7ad88",
       "result": {
         "status": "verified",
         "spec": "c73f57a041e8",
@@ -4715,7 +4715,7 @@
         }
       ],
       "terms": null,
-      "script": "f43558085430",
+      "script": "8e794875e520",
       "result": {
         "status": "verified",
         "spec": "502748087f30",
@@ -4812,7 +4812,7 @@
         }
       ],
       "terms": null,
-      "script": "e246648fe4a6",
+      "script": "a04e082fe17d",
       "result": {
         "status": "verified",
         "spec": "03218e572bf7",
@@ -4918,7 +4918,7 @@
         }
       ],
       "terms": null,
-      "script": "50ea04db0f98",
+      "script": "32bccfd5555e",
       "result": {
         "status": "verified",
         "spec": "366ed1f916a7",
@@ -4994,7 +4994,7 @@
         }
       ],
       "terms": null,
-      "script": "d3582d63737a",
+      "script": "eda2315dae5f",
       "result": {
         "status": "verified",
         "spec": "ec1c70829cc2",
@@ -5084,7 +5084,7 @@
         }
       ],
       "terms": null,
-      "script": "48dfe4744135",
+      "script": "e537b66e287b",
       "result": {
         "status": "verified",
         "spec": "36f6b113fe66",
@@ -5196,7 +5196,7 @@
         }
       ],
       "terms": null,
-      "script": "681103c7be3c",
+      "script": "f0887d128c17",
       "result": {
         "status": "verified",
         "spec": "e3c35b34918a",
@@ -5300,7 +5300,7 @@
         }
       ],
       "terms": null,
-      "script": "37735934450e",
+      "script": "3fe42f4540bf",
       "result": {
         "status": "verified",
         "spec": "c4b921ab185b",
@@ -5385,7 +5385,7 @@
         }
       ],
       "terms": null,
-      "script": "b5ef68857127",
+      "script": "97c69f1bbb52",
       "result": {
         "status": "verified",
         "spec": "bea9304fcf7c",
@@ -5447,7 +5447,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "2e75ac992187",
+      "script": "7623fd8c5cba",
       "result": {
         "status": "verified",
         "spec": "55010d842775",
@@ -5515,7 +5515,7 @@
         }
       ],
       "terms": null,
-      "script": "71be97d501bf",
+      "script": "0584872000bf",
       "result": {
         "status": "verified",
         "spec": "2ad30e38fc97",
@@ -5582,7 +5582,7 @@
         }
       ],
       "terms": null,
-      "script": "99605d8a6370",
+      "script": "2a6d4da1684b",
       "result": {
         "status": "verified",
         "spec": "b97e47e50494",
@@ -5669,7 +5669,7 @@
         }
       ],
       "terms": null,
-      "script": "3edd15b1d725",
+      "script": "28d3b9c561bd",
       "result": {
         "status": "verified",
         "spec": "b21525f15a95",
@@ -5806,7 +5806,7 @@
         }
       ],
       "terms": null,
-      "script": "a9c945e22094",
+      "script": "160ee3aaa764",
       "result": {
         "status": "verified",
         "spec": "d87d5f21aa95",
@@ -5919,7 +5919,7 @@
         }
       ],
       "terms": null,
-      "script": "9227a7a4c5bb",
+      "script": "3f9f79077c25",
       "result": {
         "status": "verified",
         "spec": "185155b5c431",
@@ -6002,7 +6002,7 @@
         "url": "https://aka.ms/MinecraftEULA",
         "label": "Minecraft EULA"
       },
-      "script": "8974151b81c4",
+      "script": "cdbb6e40ef47",
       "result": {
         "status": "verified",
         "spec": "21606760f75c",
@@ -6107,7 +6107,7 @@
         }
       ],
       "terms": null,
-      "script": "65b6b554b291",
+      "script": "6c495f93ba6a",
       "result": {
         "status": "verified",
         "spec": "904888a6bfd5",
@@ -6195,7 +6195,7 @@
         }
       ],
       "terms": null,
-      "script": "e806f395f429",
+      "script": "4f6d9be649da",
       "result": {
         "status": "verified",
         "spec": "d4e4658d102b",
@@ -6301,7 +6301,7 @@
         }
       ],
       "terms": null,
-      "script": "ff69acda25f5",
+      "script": "44d094a126e7",
       "result": {
         "status": "verified",
         "spec": "dde8b99dae58",
@@ -6363,7 +6363,7 @@
         }
       ],
       "terms": null,
-      "script": "76e33991bd10",
+      "script": "020326424fa6",
       "result": null
     },
     {
@@ -6510,7 +6510,7 @@
         }
       ],
       "terms": null,
-      "script": "f543bfe477d1",
+      "script": "3502a6f44dec",
       "result": {
         "status": "verified",
         "spec": "3b8b9f34df1f",
@@ -6589,7 +6589,7 @@
         }
       ],
       "terms": null,
-      "script": "742e6e671b18",
+      "script": "b11a741f2346",
       "result": {
         "status": "verified",
         "spec": "5c36ccb8c9b1",
@@ -6727,7 +6727,7 @@
         }
       ],
       "terms": null,
-      "script": "9775736c150d",
+      "script": "6af8c64cec96",
       "result": {
         "status": "verified",
         "spec": "2cffa7833a56",
@@ -6796,7 +6796,7 @@
         }
       ],
       "terms": null,
-      "script": "254bbe629bc5",
+      "script": "ce813002fa32",
       "result": {
         "status": "verified",
         "spec": "b532feb2f4fd",
@@ -6866,7 +6866,7 @@
         }
       ],
       "terms": null,
-      "script": "0ecbd1757045",
+      "script": "382eadd7c788",
       "result": {
         "status": "verified",
         "spec": "c73752598cc8",
@@ -6940,7 +6940,7 @@
         }
       ],
       "terms": null,
-      "script": "0385dd11e5a9",
+      "script": "a2ec10f5bc6d",
       "result": {
         "status": "verified",
         "spec": "3f9eccfd6846",
@@ -7115,7 +7115,7 @@
         }
       ],
       "terms": null,
-      "script": "dcfde5654595",
+      "script": "e9de90a8aed1",
       "result": {
         "status": "verified",
         "spec": "59ed24a88988",
@@ -7195,7 +7195,7 @@
         }
       ],
       "terms": null,
-      "script": "711d4d31273f",
+      "script": "da76d3671fcd",
       "result": {
         "status": "verified",
         "spec": "81d092853e8d",
@@ -7269,7 +7269,7 @@
         }
       ],
       "terms": null,
-      "script": "90846ddebf27",
+      "script": "66ee9b2dc37e",
       "result": {
         "status": "verified",
         "spec": "cf5bd2b8c6a0",
@@ -7364,7 +7364,7 @@
         }
       ],
       "terms": null,
-      "script": "5258e6968770",
+      "script": "4a18bd457278",
       "result": {
         "status": "verified",
         "spec": "9a11899b0521",
@@ -7486,7 +7486,7 @@
         }
       ],
       "terms": null,
-      "script": "fab6454d337f",
+      "script": "76e92c5fe7de",
       "result": {
         "status": "verified",
         "spec": "bc5ab4abb714",
@@ -7573,7 +7573,7 @@
         }
       ],
       "terms": null,
-      "script": "35c75ba92c7b",
+      "script": "02e38132661c",
       "result": {
         "status": "verified",
         "spec": "3ed5ab4a525c",
@@ -7661,7 +7661,7 @@
         }
       ],
       "terms": null,
-      "script": "f8392d3d4784",
+      "script": "e821a53c5a46",
       "result": {
         "status": "verified",
         "spec": "13736618726d",
@@ -7756,7 +7756,7 @@
         }
       ],
       "terms": null,
-      "script": "1e46d117d9fc",
+      "script": "4afa45d9c5bc",
       "result": {
         "status": "verified",
         "spec": "0c0d776353b0",
@@ -7867,7 +7867,7 @@
         }
       ],
       "terms": null,
-      "script": "00b71df2c710",
+      "script": "823edb775c4d",
       "result": {
         "status": "verified",
         "spec": "9dfa52a2ee9a",
@@ -7987,7 +7987,7 @@
         }
       ],
       "terms": null,
-      "script": "f29841f12ca5",
+      "script": "60ceada65a9a",
       "result": {
         "status": "verified",
         "spec": "0f03900b8a89",
@@ -8109,7 +8109,7 @@
         }
       ],
       "terms": null,
-      "script": "3a7ffa0f6f6c",
+      "script": "3d2a4cc9a8e8",
       "result": null
     },
     {
@@ -8173,7 +8173,7 @@
         }
       ],
       "terms": null,
-      "script": "7eaf587f16c1",
+      "script": "e8a8068cf00f",
       "result": {
         "status": "verified",
         "spec": "1903f1b3debe",
@@ -8264,7 +8264,7 @@
         }
       ],
       "terms": null,
-      "script": "197813d32fe9",
+      "script": "0e4285a054b7",
       "result": {
         "status": "verified",
         "spec": "051b38a8b957",
@@ -8346,7 +8346,7 @@
         }
       ],
       "terms": null,
-      "script": "27f5df7f5427",
+      "script": "0c4062ea7046",
       "result": {
         "status": "verified",
         "spec": "55e13c953add",
@@ -8424,7 +8424,7 @@
         }
       ],
       "terms": null,
-      "script": "fe242edc6341",
+      "script": "89d58d1672ba",
       "result": {
         "status": "verified",
         "spec": "c2e851f77067",
@@ -8545,7 +8545,7 @@
         }
       ],
       "terms": null,
-      "script": "1bbb364881d4",
+      "script": "9a583e3306e7",
       "result": {
         "status": "verified",
         "spec": "69ab8cec7fee",
@@ -8660,7 +8660,7 @@
         }
       ],
       "terms": null,
-      "script": "0cf03b8b5b42",
+      "script": "1b96bbbed581",
       "result": {
         "status": "failed",
         "reason": "start 1: the server ended before it was ready, it opened no ports",
@@ -8744,7 +8744,7 @@
         }
       ],
       "terms": null,
-      "script": "73a8b81fb742",
+      "script": "c90f9f9102f3",
       "result": {
         "status": "verified",
         "spec": "387fd4fcd010",
@@ -8829,7 +8829,7 @@
         }
       ],
       "terms": null,
-      "script": "7e65b049b3ed",
+      "script": "0d9c67384131",
       "result": null
     },
     {
@@ -8969,7 +8969,7 @@
         }
       ],
       "terms": null,
-      "script": "bb340802510b",
+      "script": "f67ac4ca7a38",
       "result": {
         "status": "verified",
         "spec": "7cb1a4448f05",
@@ -9032,7 +9032,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "507781c1de6b",
+      "script": "93d059c86885",
       "result": {
         "status": "verified",
         "spec": "a1fdf8b3199e",
@@ -9103,7 +9103,7 @@
         }
       ],
       "terms": null,
-      "script": "3dda3e4d572e",
+      "script": "ba900f382adf",
       "result": {
         "status": "verified",
         "spec": "1fd1376c786a",
@@ -9159,7 +9159,7 @@
         "url": "https://scpslgame.com/eula",
         "label": "SCP: Secret Laboratory EULA"
       },
-      "script": "cba29d7d3c24",
+      "script": "0c1d9e8e3ab2",
       "result": {
         "status": "verified",
         "spec": "b1d31ddb562e",
@@ -9265,7 +9265,7 @@
         }
       ],
       "terms": null,
-      "script": "31c8e71557a0",
+      "script": "adf0f411d82c",
       "result": {
         "status": "verified",
         "spec": "8f0a824f96dd",
@@ -9368,7 +9368,7 @@
         }
       ],
       "terms": null,
-      "script": "4e57da300d60",
+      "script": "a5567bd79db0",
       "result": {
         "status": "verified",
         "spec": "16198fe55f91",
@@ -9449,7 +9449,7 @@
         }
       ],
       "terms": null,
-      "script": "1022fc28e73a",
+      "script": "88c5c65aaf9a",
       "result": {
         "status": "verified",
         "spec": "b8d797f88193",
@@ -9554,7 +9554,7 @@
         }
       ],
       "terms": null,
-      "script": "aa27e0976c30",
+      "script": "392c5e6295b5",
       "result": {
         "status": "verified",
         "spec": "305b87e6a797",
@@ -9645,7 +9645,7 @@
         }
       ],
       "terms": null,
-      "script": "b0f8b28689e5",
+      "script": "7c470a894c52",
       "result": {
         "status": "verified",
         "spec": "061296fbed38",
@@ -9736,7 +9736,7 @@
         }
       ],
       "terms": null,
-      "script": "d3e0ba09a2f1",
+      "script": "584437393a72",
       "result": {
         "status": "verified",
         "spec": "7e0a811d13da",
@@ -9845,7 +9845,7 @@
         }
       ],
       "terms": null,
-      "script": "9b9db46bbc28",
+      "script": "50c504653e1a",
       "result": {
         "status": "verified",
         "spec": "9f2862e21e1b",
@@ -9871,7 +9871,7 @@
     {
       "key": "space-engineers",
       "name": "Space Engineers",
-      "status": "draft",
+      "status": "stale",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -9882,7 +9882,7 @@
         "cpus": 4,
         "disk": 20,
         "snapshot": false,
-        "download": 9078313954
+        "download": 9103949722
       },
       "ports": [
         {
@@ -9960,23 +9960,29 @@
         }
       ],
       "terms": null,
-      "script": "15a04692ef18",
+      "script": "bbcbaf714b61",
       "result": {
-        "status": "failed",
-        "reason": "start 1: the server ended before it was ready, it opened no ports",
-        "spec": "3ea9d7ac12bb",
+        "status": "verified",
+        "spec": "8e2a97eb64dd",
         "date": "2027-01-02",
         "build": "26815074",
-        "files": 31220,
-        "bytes": 9078313954,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
-        "query": null
+        "files": 31221,
+        "bytes": 9103949722,
+        "first_start": 83.559421264,
+        "second_start": 14.510499959,
+        "stop": 2.109357391,
+        "memory_mb": 971,
+        "data_mb": 2006,
+        "ready": "port 30010 is open",
+        "sockets": [
+          "udp/30010"
+        ],
+        "query": {
+          "name": "Pallet-Space-Engineers",
+          "map": "",
+          "players": 0,
+          "max_players": 0
+        }
       }
     },
     {
@@ -10064,7 +10070,7 @@
         }
       ],
       "terms": null,
-      "script": "2586de32b4a5",
+      "script": "6445ef3c8785",
       "result": {
         "status": "verified",
         "spec": "3a249d9953bf",
@@ -10089,7 +10095,7 @@
     {
       "key": "squad-44",
       "name": "Squad 44",
-      "status": "untested",
+      "status": "verified",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -10171,23 +10177,29 @@
         }
       ],
       "terms": null,
-      "script": "9cf95fb1216d",
+      "script": "480c5b149ed3",
       "result": {
-        "status": "failed",
-        "reason": "start 1: not ready after 400 s, it opened udp/30012",
-        "spec": "117697313b38",
+        "status": "verified",
+        "spec": "44399f76dad5",
         "date": "2027-01-02",
         "build": "21989442",
         "files": 117,
         "bytes": 35003047737,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
-        "query": null
+        "first_start": 71.197233858,
+        "second_start": 64.935924082,
+        "stop": 5.403559526,
+        "memory_mb": 3022,
+        "data_mb": 141,
+        "ready": "the log says so",
+        "sockets": [
+          "udp/30012"
+        ],
+        "query": {
+          "name": "Pallet Squad 44",
+          "map": "Veghel Offensive Random 01",
+          "players": 0,
+          "max_players": 80
+        }
       }
     },
     {
@@ -10243,7 +10255,7 @@
         }
       ],
       "terms": null,
-      "script": "c90a6d483564",
+      "script": "f18dfe350762",
       "result": null
     },
     {
@@ -10343,7 +10355,7 @@
         }
       ],
       "terms": null,
-      "script": "0993ef75aa4b",
+      "script": "6246808538ff",
       "result": {
         "status": "verified",
         "spec": "430310ceb4a1",
@@ -10460,7 +10472,7 @@
         }
       ],
       "terms": null,
-      "script": "84fdb23671fd",
+      "script": "3db9be7e70cd",
       "result": {
         "status": "verified",
         "spec": "d6eb9df87d1a",
@@ -10508,7 +10520,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "60618aa63277",
+      "script": "95675f36beef",
       "result": {
         "status": "failed",
         "reason": "start 1: not ready after 400 s, it opened no ports",
@@ -10772,7 +10784,7 @@
         }
       ],
       "terms": null,
-      "script": "c80ddc28c62c",
+      "script": "d4adca23a463",
       "result": {
         "status": "verified",
         "spec": "f8076db7b6cc",
@@ -10873,7 +10885,7 @@
         }
       ],
       "terms": null,
-      "script": "20bfe8bfd391",
+      "script": "4df3d1854c5f",
       "result": {
         "status": "verified",
         "spec": "7d131f524133",
@@ -10954,7 +10966,7 @@
         }
       ],
       "terms": null,
-      "script": "c08b7c660b30",
+      "script": "0471f27ef7ba",
       "result": {
         "status": "verified",
         "spec": "df4ad719c6ba",
@@ -11069,7 +11081,7 @@
         }
       ],
       "terms": null,
-      "script": "3e73de05e5f4",
+      "script": "072248a9bf3b",
       "result": {
         "status": "verified",
         "spec": "be3c27342cc7",
@@ -11175,7 +11187,7 @@
         }
       ],
       "terms": null,
-      "script": "8330c224c4b7",
+      "script": "2549e5e18573",
       "result": {
         "status": "verified",
         "spec": "6fb1a125709e",
@@ -11292,7 +11304,7 @@
         }
       ],
       "terms": null,
-      "script": "eb7a30ac0aae",
+      "script": "fab313f49763",
       "result": {
         "status": "verified",
         "spec": "3eee8832f999",
@@ -11366,7 +11378,7 @@
         }
       ],
       "terms": null,
-      "script": "d57589b59e41",
+      "script": "4eb937ab33f8",
       "result": {
         "status": "verified",
         "spec": "ba089c7c52f2",
@@ -11439,7 +11451,7 @@
         }
       ],
       "terms": null,
-      "script": "4780599b1619",
+      "script": "60c91b114fe5",
       "result": {
         "status": "verified",
         "spec": "6f656fcb000d",
@@ -11536,7 +11548,7 @@
         }
       ],
       "terms": null,
-      "script": "84bdc02e22e1",
+      "script": "cb3ef89deda9",
       "result": {
         "status": "verified",
         "spec": "f54bd823d920",
@@ -11693,7 +11705,7 @@
         }
       ],
       "terms": null,
-      "script": "ab9c38a7d265",
+      "script": "76cdf52fd26e",
       "result": {
         "status": "verified",
         "spec": "ec3b63baff91",
@@ -11808,7 +11820,7 @@
         }
       ],
       "terms": null,
-      "script": "e3c4a28f1901",
+      "script": "e3b27ec7a29a",
       "result": {
         "status": "verified",
         "spec": "6a79186d76fa",
@@ -11928,7 +11940,7 @@
         }
       ],
       "terms": null,
-      "script": "1788592006e8",
+      "script": "16e8875ec9fa",
       "result": {
         "status": "verified",
         "spec": "828dc94c3d18",
@@ -11989,7 +12001,7 @@
         }
       ],
       "terms": null,
-      "script": "4abef44b1b47",
+      "script": "0714a168d3d6",
       "result": {
         "status": "verified",
         "spec": "c881af85af1d",
@@ -12062,7 +12074,7 @@
         }
       ],
       "terms": null,
-      "script": "78e2814bf772",
+      "script": "8d3d5cfc29d1",
       "result": {
         "status": "verified",
         "spec": "ddeed6a6d18d",
@@ -12210,7 +12222,7 @@
         }
       ],
       "terms": null,
-      "script": "2527c6ab9fa7",
+      "script": "af9ac122748a",
       "result": {
         "status": "verified",
         "spec": "e2399d3ea584",
@@ -12304,7 +12316,7 @@
         }
       ],
       "terms": null,
-      "script": "5a5fffef11b6",
+      "script": "fb58b2d6dede",
       "result": {
         "status": "verified",
         "spec": "ddb3e97795fa",
@@ -12379,7 +12391,7 @@
         }
       ],
       "terms": null,
-      "script": "c95bbb08d7ea",
+      "script": "f0b1cda7f1ab",
       "result": {
         "status": "verified",
         "spec": "2f8554d71c04",
@@ -12473,7 +12485,7 @@
         }
       ],
       "terms": null,
-      "script": "e5f07d51b1bc",
+      "script": "311d977ce887",
       "result": {
         "status": "verified",
         "spec": "90091a59dfc3",
@@ -12535,7 +12547,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "1f2486e75b29",
+      "script": "2c34c7bba1f0",
       "result": {
         "status": "verified",
         "spec": "6b3d1fd2ede0",
@@ -12615,7 +12627,7 @@
         }
       ],
       "terms": null,
-      "script": "5db6a5446ca9",
+      "script": "9528a7db923c",
       "result": {
         "status": "verified",
         "spec": "1999223e0c2c",
@@ -12672,7 +12684,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "58a369c2ec0c",
+      "script": "8b25f091a62a",
       "result": {
         "status": "verified",
         "spec": "59be645e1676",
@@ -12807,7 +12819,7 @@
         }
       ],
       "terms": null,
-      "script": "7fc87d2fdeb0",
+      "script": "e7713b5c6a76",
       "result": {
         "status": "verified",
         "spec": "4a5882d86b4e",
@@ -12861,7 +12873,7 @@
       ],
       "options": [],
       "terms": null,
-      "script": "7e664ec770bf",
+      "script": "da51bba71e6b",
       "result": null
     },
     {
@@ -12933,7 +12945,7 @@
         }
       ],
       "terms": null,
-      "script": "60ba0f05bcc2",
+      "script": "23349cf73b86",
       "result": {
         "status": "verified",
         "spec": "7a69f7c59a9f",
@@ -13008,7 +13020,7 @@
         }
       ],
       "terms": null,
-      "script": "13f50fa4cdab",
+      "script": "ad1d1d15e213",
       "result": {
         "status": "verified",
         "spec": "41d285a0c64e",
@@ -13149,7 +13161,7 @@
         }
       ],
       "terms": null,
-      "script": "1a2910a38b4d",
+      "script": "4629fa26a86d",
       "result": {
         "status": "verified",
         "spec": "361e57029cad",
@@ -13328,7 +13340,7 @@
         }
       ],
       "terms": null,
-      "script": "b8c19d7c0172",
+      "script": "af59742d61c9",
       "result": {
         "status": "verified",
         "spec": "04fdeee72f35",

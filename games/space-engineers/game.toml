@@ -30,6 +30,7 @@ start = { default = "Star System", choices = ["Star System", "Alien Planet", "Ma
 run = ["./SpaceEngineersDedicated.exe", "-noconsole", "-path", 'Z:\home\container\config']
 dir = "DedicatedServer64"
 display = true
+log = "config/SpaceEngineersDedicated_*.log"
 env = { SteamAppId = "244850", WINEDLLOVERRIDES = "mscoree=n,b" }
 
 [[prepare]]
@@ -74,6 +75,7 @@ write = '''
 '''
 
 [ready]
+log = "Game ready"
 timeout = 900
 
 [stop]

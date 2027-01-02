@@ -104,7 +104,7 @@ The start script checks every value again and does not start with a bad one.
 | `env` | Extra variables |
 | `lib` | Folders for `LD_LIBRARY_PATH` |
 | `display` | `true` gives the program a virtual screen |
-| `log` | A log file to copy to the console |
+| `log` | A log file to copy to the console. With a `*` in the name, the new file of this start |
 | `tty` | `true` for servers that refuse to run without a terminal |
 
 ## file
