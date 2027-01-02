@@ -4,7 +4,7 @@
     {
       "key": "7-days-to-die",
       "name": "7 Days to Die",
-      "status": "failed",
+      "status": "untested",
       "runtime": "steamrt-debian",
       "source": "steam",
       "needs": null,
@@ -37,6 +37,45 @@
       ],
       "options": [
         {
+          "name": "crossplatform",
+          "env": "CROSSPLATFORM",
+          "type": "choice",
+          "default": "None",
+          "min": null,
+          "max": null,
+          "choices": [
+            "None",
+            "EOS"
+          ],
+          "required": false,
+          "secret": false,
+          "label": "Epic Online Services"
+        },
+        {
+          "name": "anticheat",
+          "env": "ANTICHEAT",
+          "type": "switch",
+          "default": false,
+          "min": null,
+          "max": null,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": "Easy Anti-Cheat, needs EOS"
+        },
+        {
+          "name": "server_password",
+          "env": "SERVER_PASSWORD",
+          "type": "text",
+          "default": null,
+          "min": null,
+          "max": 64,
+          "choices": [],
+          "required": false,
+          "secret": true,
+          "label": null
+        },
+        {
           "name": "max_players",
           "env": "MAX_PLAYERS",
           "type": "number",
@@ -62,7 +101,7 @@
         }
       ],
       "terms": null,
-      "script": "222aa7cc174f",
+      "script": "0781016d8e3c",
       "result": {
         "status": "failed",
         "reason": "start 1: the server ended before it was ready, it opened tcp/30011",
@@ -3576,7 +3615,7 @@
     {
       "key": "empyrion-galactic-survival",
       "name": "Empyrion - Galactic Survival",
-      "status": "draft",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -3696,21 +3735,31 @@
       "terms": null,
       "script": "adfc3f0b7572",
       "result": {
-        "status": "failed",
-        "reason": "start 1: the server ended before it was ready, it opened no ports",
-        "spec": "67650520fd3c",
+        "status": "verified",
+        "spec": "1499809f81c6",
         "date": "2027-01-02",
         "build": "27413867",
         "files": 17061,
         "bytes": 19120216650,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
-        "query": null
+        "first_start": 89.314491226,
+        "second_start": 23.767537859,
+        "stop": 66.064840087,
+        "memory_mb": 1769,
+        "data_mb": 1660,
+        "ready": "the log says so",
+        "sockets": [
+          "local-tcp/30013",
+          "tcp/30014",
+          "udp/30011",
+          "tcp/30010",
+          "udp/30010"
+        ],
+        "query": {
+          "name": "Pallet Empyrion",
+          "map": "",
+          "players": 0,
+          "max_players": 8
+        }
       }
     },
     {
@@ -6288,7 +6337,7 @@
     {
       "key": "myth-of-empires",
       "name": "Myth of Empires",
-      "status": "draft",
+      "status": "verified",
       "runtime": "wine",
       "source": "steam",
       "needs": null,
@@ -6299,7 +6348,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": 8429886638
+        "download": 8445857910
       },
       "ports": [
         {
@@ -6431,21 +6480,28 @@
       "terms": null,
       "script": "f543bfe477d1",
       "result": {
-        "status": "failed",
-        "reason": "start 1: 8192 MB of memory are not enough, raise size.memory",
-        "spec": "e4323d5295b9",
-        "date": "2026-12-31",
+        "status": "verified",
+        "spec": "3b8b9f34df1f",
+        "date": "2027-01-02",
         "build": "27622012",
         "files": 207,
-        "bytes": 8429886638,
-        "first_start": null,
-        "second_start": null,
-        "stop": null,
-        "memory_mb": null,
-        "data_mb": null,
-        "ready": null,
-        "sockets": [],
-        "query": null
+        "bytes": 8445857910,
+        "first_start": 216.148657115,
+        "second_start": 158.36204857,
+        "stop": 5.02057777,
+        "memory_mb": 9138,
+        "data_mb": 1757,
+        "ready": "answers queries on 30011",
+        "sockets": [
+          "udp/30011",
+          "udp/30010"
+        ],
+        "query": {
+          "name": "90300926569778195",
+          "map": "LargeTerrain_Central_Main",
+          "players": 0,
+          "max_players": 0
+        }
       }
     },
     {

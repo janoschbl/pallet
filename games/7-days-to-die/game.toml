@@ -5,12 +5,19 @@ runtime = "steamrt-debian"
 source = { steam = 294420 }
 ports = { game = "both", telnet = "tcp" }
 
+# Since late December 2026 Epic refuses servers it has not seen before, and the game then
+# quits with "NoLoginTicket". So it starts without Epic: Steam players only, no anti-cheat,
+# and only Steam IDs are checked, so name admins by Steam ID.
+# Once Epic works again: crossplatform = EOS, anticheat = true.
 [options]
+crossplatform = { default = "None", choices = ["None", "EOS"], label = "Epic Online Services" }
+anticheat = { default = false, label = "Easy Anti-Cheat, needs EOS" }
+server_password = { secret = true, max = 64 }
 max_players = { default = 8, min = 1, max = 64 }
 difficulty = { default = 2, min = 0, max = 5 }
 
 [launch]
-run = ["./7DaysToDieServer.x86_64", "-configfile=serverconfig.xml", "-quit", "-batchmode", "-nographics", "-dedicated", "-ServerPort=${port.game}", "-ServerMaxPlayerCount=${max_players}", "-GameDifficulty=${difficulty}", "-ControlPanelEnabled=false", "-TelnetEnabled=true", "-TelnetPort=${port.telnet}", "-TelnetPassword=${secret.admin}", "-logfile", "-"]
+run = ["./7DaysToDieServer.x86_64", "-configfile=serverconfig.xml", "-quit", "-batchmode", "-nographics", "-dedicated", "-ServerPort=${port.game}", "-ServerMaxPlayerCount=${max_players}", "-GameDifficulty=${difficulty}", "-crossplatform=${crossplatform}", "-serverplatforms=Steam,LAN", "-EACEnabled=${anticheat}", "-ServerAllowCrossplay=false", "-ServerPassword=${server_password}", "-TelnetEnabled=true", "-TelnetPort=${port.telnet}", "-TelnetPassword=${secret.admin}", "-logfile", "-"]
 
 [ready]
 query = "game"
