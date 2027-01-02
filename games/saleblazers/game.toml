@@ -1,0 +1,166 @@
+pallet = 1
+name = "Saleblazers"
+store_app = 1419850
+runtime = "wine"
+draft = true
+source = { steam = 3099600, windows = true }
+ports = { game = "both", query = { proto = "both", offset = 1 } }
+
+[options]
+server_name = { default = "Pallet-Saleblazers", max = 64, word = true }
+server_password = { default = "", max = 32, word = true }
+max_players = { default = 8, min = 1, max = 20 }
+# It does not save when it stops, so this is the most that can get lost.
+autosave_seconds = { default = 120, min = 15, max = 3600 }
+
+# The server does not ship Steam's server library, so it comes from Valve's own client package.
+[[extra]]
+url = "https://media.steampowered.com/client/bins_win64.zip.ce2fc7b3b3d461621668b4de36bf9ba59ffdd956"
+sha256 = "ae4f05b1baf411d7f560621f664fcdf23946a7b5e984e316bf93b449bbde6f7c"
+archive = "zip"
+into = "steam-client"
+
+[[image]]
+move = { from = "steam-client/steamclient64.dll", to = "Default/steamclient64.dll" }
+
+[[image]]
+move = { from = "steam-client/tier0_s64.dll", to = "Default/tier0_s64.dll" }
+
+[[image]]
+move = { from = "steam-client/vstdlib_s64.dll", to = "Default/vstdlib_s64.dll" }
+
+[[image]]
+remove = { path = "steam-client" }
+
+# This plugin needs a newer Windows than Wine offers. The server does not use it.
+[[image]]
+remove = { path = "Default/Saleblazers_Data/Plugins/x86_64/AppUINativePlugin.dll" }
+
+# The config file says whether to start a new world or to load one. So look for the newest save first.
+[launch]
+run = ["bash", "-c", '''
+saves="$WINEPREFIX/drive_c/users/container/AppData/LocalLow/Airstrafe Interactive/Saleblazers/Saves/AnonymousServerAccount"
+mkdir -p "$saves"
+newest=$(ls -t "$saves" | sed -n 's/^PersistentSave_\([0-9]*\)_.*/\1/p' | head -n 1)
+if [ -n "$newest" ]; then
+  echo "[pallet] loading save $newest"
+  sed -i -e 's/"Lobby_Mode": "2"/"Lobby_Mode": "1"/' -e "s/\"Lobby_Save\": \"0\"/\"Lobby_Save\": \"$newest\"/" ../DedicatedServerConfig.json
+else
+  echo "[pallet] no save yet, starting a new world"
+fi
+ls -l "$saves"
+exec xvfb-run -a wine ./Saleblazers.exe "$@"
+''', "saleblazers", "-logFile", "-", "-headless", "-batchmode", "-nographics", "-config", "../DedicatedServerConfig.json"]
+dir = "Default"
+env = { SteamAppId = "1419850", WINEDEBUG = "-all" }
+
+[[file]]
+path = "DedicatedServerConfig.json"
+write = '''
+{
+  "LoginConfig": {
+    "HostingPort": ${port.game},
+    "bUpnpPortForwarding": false,
+    "bAnonymousAccount": true,
+    "GSLT": ""
+  },
+  "AdminConfig": {
+    "AdminSteamIDs": []
+  },
+  "LobbyConfig": {
+    "HostOptions": {
+      "Lobby_Mode": "2",
+      "Lobby_Save": "0",
+      "Lobby_Name": "${server_name}",
+      "Lobby_Map": "2",
+      "Lobby_Password": "${server_password}",
+      "Lobby_SaveName": "Pallet",
+      "Lobby_Capacity": "${max_players}",
+      "Lobby_FriendlyFire": "False",
+      "Lobby_PermissionsActive": "False",
+      "Lobby_CloudCharacters": "False",
+      "Lobby_NoDeathboxDrop": "False",
+      "Lobby_PacifistMode": "False",
+      "Lobby_EnemyDamageMod": "0.68",
+      "Lobby_PlayerDamageMod": "1.6",
+      "Lobby_HitStunModifier": "1.35",
+      "Lobby_ItemDensityMod": "0.5",
+      "Lobby_PlayerXPGainMod": "1",
+      "Lobby_TotemUnlockMod": "2",
+      "Lobby_RebirthCostMod": "15",
+      "Lobby_LocalMapDiscovery": "False",
+      "Lobby_PeacefulNight": "False",
+      "Lobby_InvincibleShop": "True",
+      "Lobby_ShopDifficulty": "1",
+      "Lobby_ShopXPGainMod": "1",
+      "Lobby_CustomerBudgetMod": "1",
+      "Lobby_CustomerNeedMod": "1",
+      "Lobby_CustomerRatingMod": "1",
+      "Lobby_HungerThirstRateMod": "1",
+      "Lobby_LethalHungerThirst": "False",
+      "Lobby_LethalCold": "False",
+      "Lobby_BuildingIntegrity": "True",
+      "Lobby_ResearchCost": "1",
+      "Lobby_ItemDurability": "True",
+      "Lobby_ArmorDurability": "False",
+      "Lobby_RandomPlayerSpawning": "0",
+      "Lobby_Difficulty": "2"
+    },
+    "AutoSaveIntervalSeconds": ${autosave_seconds},
+    "bAdvertiseServer": true
+  },
+  "GlobalPermissionConfig": {
+    "DefaulPermissions": {
+      "bCanKick": true,
+      "bCanBan": true,
+      "bCanUnBan": true,
+      "bCanManageAreas": true,
+      "bCanClaimAreas": true,
+      "bBanTotemTeleportation": false,
+      "totemTeleportationCooldown": 0,
+      "bannedCraftStations": 0,
+      "bBanMapPing": false,
+      "bBanWorldPing": false,
+      "bCanManagePermissions": true,
+      "bCanManageAssignments": true
+    },
+    "bOverrideControllability": false,
+    "ControllablePermissions": []
+  },
+  "AreaPermissionConfig": {
+    "DefaulPermissions": {
+      "bCanInteract": true,
+      "bCanPickup": true,
+      "bCanPlace": true,
+      "bCanBuild": true,
+      "bCanDismantle": true,
+      "bCanAccessContainer": true,
+      "bCanFastTravel": true,
+      "bCanThrow": true,
+      "bCanDamagePlayer": true,
+      "bCanDamageAI": true,
+      "bCanDamageItem": true,
+      "bCanDamageShop": true,
+      "shopManagementLevel": 5,
+      "bCanManagePermissions": true,
+      "bCanManageAssignments": true
+    },
+    "bOverrideControllability": false,
+    "ControllablePermissions": []
+  },
+  "MessageConfig": {
+    "AutoBroadcastMessages": []
+  }
+}
+'''
+
+[ready]
+log = "Game State Changed from Loading to InGame"
+timeout = 600
+
+[stop]
+signal = "INT"
+
+[size]
+memory = 8192
+cpus = 4

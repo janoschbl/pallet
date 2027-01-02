@@ -1,0 +1,23 @@
+{
+  "status": "verified",
+  "spec": "4d5a83982478",
+  "date": "2027-01-02",
+  "build": "26629054",
+  "files": 9491,
+  "bytes": 4379675602,
+  "first_start": 108.200420098,
+  "second_start": 45.110634275,
+  "stop": 3.409589991,
+  "memory_mb": 3607,
+  "data_mb": 1645,
+  "ready": "the log says so",
+  "sockets": [
+    "udp/30011"
+  ],
+  "query": {
+    "name": "Pallet-Saleblazers",
+    "map": "The Island",
+    "players": 0,
+    "max_players": 8
+  }
+}

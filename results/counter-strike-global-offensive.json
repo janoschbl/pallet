@@ -1,0 +1,26 @@
+{
+  "status": "verified",
+  "spec": "19bde53c147b",
+  "date": "2027-01-02",
+  "build": "12426148",
+  "files": 3114,
+  "bytes": 34816799382,
+  "first_start": 16.262703378,
+  "second_start": 15.265319315,
+  "stop": 3.4080363670000002,
+  "memory_mb": 338,
+  "data_mb": 140,
+  "ready": "answers queries on 30010",
+  "sockets": [
+    "tcp/30010",
+    "udp/27005",
+    "udp/30010",
+    "udp/30011"
+  ],
+  "query": {
+    "name": "Pallet CS:GO",
+    "map": "de_dust2",
+    "players": 0,
+    "max_players": 16
+  }
+}

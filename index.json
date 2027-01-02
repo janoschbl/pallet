@@ -2183,7 +2183,7 @@
     {
       "key": "counter-strike-global-offensive",
       "name": "Counter-Strike: Global Offensive",
-      "status": "draft",
+      "status": "verified",
       "runtime": "srcds",
       "source": "steam",
       "needs": null,
@@ -2194,7 +2194,7 @@
         "cpus": 2,
         "disk": 20,
         "snapshot": false,
-        "download": null
+        "download": 34816799382
       },
       "ports": [
         {
@@ -2266,7 +2266,32 @@
       ],
       "terms": null,
       "script": "f31f4eb55d9d",
-      "result": null
+      "result": {
+        "status": "verified",
+        "spec": "19bde53c147b",
+        "date": "2027-01-02",
+        "build": "12426148",
+        "files": 3114,
+        "bytes": 34816799382,
+        "first_start": 16.262703378,
+        "second_start": 15.265319315,
+        "stop": 3.408036367,
+        "memory_mb": 338,
+        "data_mb": 140,
+        "ready": "answers queries on 30010",
+        "sockets": [
+          "tcp/30010",
+          "udp/27005",
+          "udp/30010",
+          "udp/30011"
+        ],
+        "query": {
+          "name": "Pallet CS:GO",
+          "map": "de_dust2",
+          "players": 0,
+          "max_players": 16
+        }
+      }
     },
     {
       "key": "counter-strike-source",
@@ -9252,6 +9277,116 @@
           "map": "Procedural Map",
           "players": 0,
           "max_players": 50
+        }
+      }
+    },
+    {
+      "key": "saleblazers",
+      "name": "Saleblazers",
+      "status": "verified",
+      "runtime": "wine",
+      "source": "steam",
+      "needs": null,
+      "notes": null,
+      "store_app": 1419850,
+      "size": {
+        "memory": 8192,
+        "cpus": 4,
+        "disk": 20,
+        "snapshot": false,
+        "download": 4379675602
+      },
+      "ports": [
+        {
+          "name": "game",
+          "env": "SERVER_PORT",
+          "proto": "both",
+          "fixed": null,
+          "offset": null,
+          "private": false
+        },
+        {
+          "name": "query",
+          "env": "QUERY_PORT",
+          "proto": "both",
+          "fixed": null,
+          "offset": 1,
+          "private": false
+        }
+      ],
+      "options": [
+        {
+          "name": "server_name",
+          "env": "SERVER_NAME",
+          "type": "text",
+          "default": "Pallet-Saleblazers",
+          "min": null,
+          "max": 64,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "server_password",
+          "env": "SERVER_PASSWORD",
+          "type": "text",
+          "default": "",
+          "min": null,
+          "max": 32,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "max_players",
+          "env": "MAX_PLAYERS",
+          "type": "number",
+          "default": 8,
+          "min": 1,
+          "max": 20,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        },
+        {
+          "name": "autosave_seconds",
+          "env": "AUTOSAVE_SECONDS",
+          "type": "number",
+          "default": 120,
+          "min": 15,
+          "max": 3600,
+          "choices": [],
+          "required": false,
+          "secret": false,
+          "label": null
+        }
+      ],
+      "terms": null,
+      "script": "c7f515990e2f",
+      "result": {
+        "status": "verified",
+        "spec": "4d5a83982478",
+        "date": "2027-01-02",
+        "build": "26629054",
+        "files": 9491,
+        "bytes": 4379675602,
+        "first_start": 108.200420098,
+        "second_start": 45.110634275,
+        "stop": 3.409589991,
+        "memory_mb": 3607,
+        "data_mb": 1645,
+        "ready": "the log says so",
+        "sockets": [
+          "udp/30011"
+        ],
+        "query": {
+          "name": "Pallet-Saleblazers",
+          "map": "The Island",
+          "players": 0,
+          "max_players": 8
         }
       }
     },
